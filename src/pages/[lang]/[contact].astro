@@ -1,0 +1,10 @@
+---
+import { staticPathsFor } from '../../i18n/routing';
+import ContactView from '../../views/ContactView.astro';
+
+export const getStaticPaths = () => staticPathsFor('contact');
+
+const { lang } = Astro.props;
+---
+
+<ContactView lang={lang} />

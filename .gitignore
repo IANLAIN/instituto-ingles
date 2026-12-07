@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+.astro/
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# Logs and environment
+*.log
+.env
+.env.*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

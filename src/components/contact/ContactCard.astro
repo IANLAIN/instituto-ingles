@@ -1,0 +1,43 @@
+---
+import type { ContactChannel } from '../../data/contact';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  channel: ContactChannel;
+  newTabLabel: string;
+}
+
+const { channel, newTabLabel } = Astro.props;
+const isPrimary = channel.id === 'whatsapp';
+---
+
+<Card class="justify-between">
+  <div class="flex min-w-0 flex-col gap-4">
+    <div class="flex items-center gap-3">
+      <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-blue/8 text-blue">
+        <Icon name={channel.icon} class="size-6" />
+      </span>
+      <h2 class="text-2xl">{channel.title}</h2>
+    </div>
+    <div class="flex min-w-0 flex-col gap-1 text-blue/85 wrap-anywhere">
+      {channel.lines.map((line) => (
+        <p>{line}</p>
+      ))}
+    </div>
+  </div>
+
+  <div class="pt-2">
+    <Button
+      href={channel.href}
+      variant={isPrimary ? 'primary' : 'secondary'}
+      icon={isPrimary ? 'whatsapp' : 'arrow-right'}
+      newTab={channel.external ? newTabLabel : undefined}
+      class="w-full sm:w-auto"
+    >
+      {channel.action}
+      <span class="sr-only"> ({channel.title})</span>
+    </Button>
+  </div>
+</Card>

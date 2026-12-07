@@ -1,0 +1,55 @@
+---
+import { Picture } from 'astro:assets';
+import banner from '../../assets/images/banner_instituto.jpg';
+import { INSTITUTE } from '../../data/institute';
+import type { Locale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import { pathFor } from '../../i18n/routing';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import WhatsAppButton from '../ui/WhatsAppButton.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+const { city, region } = INSTITUTE.address;
+---
+
+<section aria-labelledby="hero-title" class="section-space border-b border-blue/10">
+  <div class="container-page grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+    <div class="flex flex-col items-start gap-6">
+      <p class="eyebrow inline-flex items-center gap-2">
+        <Icon name="map-pin" class="size-4 shrink-0" />
+        <span>
+          {city}, {region}
+        </span>
+      </p>
+      <h1 id="hero-title" class="text-hero">
+        {INSTITUTE.name}
+      </h1>
+      <p class="text-lead max-w-2xl text-blue/85">{t.pages.home.description}</p>
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <WhatsAppButton lang={lang} />
+        <Button href={pathFor('courses', lang)} variant="secondary" icon="arrow-right">
+          {t.home.hero.secondaryCta}
+        </Button>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-blue/12 bg-white p-3 shadow-soft sm:p-5">
+      <Picture
+        src={banner}
+        formats={['avif', 'webp']}
+        widths={[480, 768, 1120, 1600, 2200]}
+        sizes="(min-width: 1024px) 46vw, 92vw"
+        alt={t.images.banner}
+        loading="eager"
+        fetchpriority="high"
+        class="h-auto w-full rounded-2xl"
+      />
+    </div>
+  </div>
+</section>

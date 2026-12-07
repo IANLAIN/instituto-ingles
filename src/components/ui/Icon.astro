@@ -1,0 +1,28 @@
+---
+import { ICONS, type IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const icon: { paths: readonly string[]; fill?: boolean } = ICONS[name];
+const filled = icon.fill === true;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  class={className}
+  fill={filled ? 'currentColor' : 'none'}
+  stroke={filled ? 'none' : 'currentColor'}
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {icon.paths.map((d) => (
+    <path d={d} />
+  ))}
+</svg>

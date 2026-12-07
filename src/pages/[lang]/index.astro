@@ -1,0 +1,10 @@
+---
+import { staticPathsFor } from '../../i18n/routing';
+import HomeView from '../../views/HomeView.astro';
+
+export const getStaticPaths = () => staticPathsFor('home');
+
+const { lang } = Astro.props;
+---
+
+<HomeView lang={lang} />

@@ -1,0 +1,31 @@
+/*
+ * Design tokens — the ONLY place where colors, fonts and shadows are defined.
+ * Tailwind's default palette and shadows are reset so nothing else can leak in.
+ * Transparencies are allowed through Tailwind's opacity modifier (bg-blue/10).
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-blue: #052779;
+  --color-wine: #7c091a;
+
+  --font-*: initial;
+  --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --shadow-soft:
+    0 1px 2px color-mix(in oklab, var(--color-blue) 6%, transparent),
+    0 18px 40px -20px color-mix(in oklab, var(--color-blue) 30%, transparent);
+  --shadow-cta: 0 10px 24px -10px color-mix(in oklab, var(--color-wine) 60%, transparent);
+
+  --text-hero: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
+  --text-hero--line-height: 1.05;
+  --text-title: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  --text-title--line-height: 1.15;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+}

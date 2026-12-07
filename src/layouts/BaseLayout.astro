@@ -1,0 +1,35 @@
+---
+import WhatsAppFloat from '../components/layout/WhatsAppFloat.astro';
+import SeoHead from '../components/layout/SeoHead.astro';
+import type { Locale } from '../i18n/config';
+import '../styles/global.css';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  alternates?: Record<Locale, string> | undefined;
+  noindex?: boolean | undefined;
+}
+
+const { lang, title, description, alternates, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <SeoHead
+      lang={lang}
+      title={title}
+      description={description}
+      alternates={alternates}
+      noindex={noindex}
+    />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <slot />
+    <WhatsAppFloat lang={lang} />
+  </body>
+</html>

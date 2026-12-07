@@ -1,0 +1,18 @@
+---
+import { whatsappHref } from '../../data/links';
+import type { Locale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import Button from './Button.astro';
+
+interface Props {
+  lang: Locale;
+  class?: string | undefined;
+}
+
+const { lang, class: className } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<Button href={whatsappHref(t.whatsapp.message)} icon="whatsapp" newTab={t.a11y.newTab} class={className}>
+  <slot>{t.whatsapp.cta}</slot>
+</Button>

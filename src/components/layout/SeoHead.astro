@@ -1,0 +1,59 @@
+---
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import nunitoLatin from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import banner from '../../assets/images/banner_instituto.jpg';
+import { INSTITUTE } from '../../data/institute';
+import { LOCALES, type Locale } from '../../i18n/config';
+import { getDictionary, otherLocales } from '../../i18n';
+import Favicons from './Favicons.astro';
+import StructuredData from './StructuredData.astro';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  /** Same page in every locale; enables hreflang links. */
+  alternates?: Record<Locale, string> | undefined;
+  noindex?: boolean | undefined;
+}
+
+const { lang, title, description, alternates, noindex = false } = Astro.props;
+const t = getDictionary(lang);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(Astro.url.pathname);
+const ogImage = await getImage({ src: banner, width: 1200, format: 'jpg' });
+const ogImageUrl = absolute(ogImage.src);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+{alternates && (
+  <>
+    {LOCALES.map((locale) => (
+      <link rel="alternate" hreflang={locale} href={absolute(alternates[locale])} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={absolute('/')} />
+  </>
+)}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={INSTITUTE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={t.meta.ogLocale} />
+{otherLocales(lang).map((locale) => (
+  <meta property="og:locale:alternate" content={getDictionary(locale).meta.ogLocale} />
+))}
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content={String(ogImage.attributes.width)} />
+<meta property="og:image:height" content={String(ogImage.attributes.height)} />
+<meta property="og:image:alt" content={t.images.banner} />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preload" href={nunitoLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+<Favicons />
+<StructuredData lang={lang} image={ogImageUrl} />

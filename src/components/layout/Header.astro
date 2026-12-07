@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/images/logo_instituto.png';
+import { INSTITUTE } from '../../data/institute';
+import type { PageKey } from '../../data/routes';
+import type { Locale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import { alternatesFor, pathFor } from '../../i18n/routing';
+import Icon from '../ui/Icon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import NavLinks from './NavLinks.astro';
+
+interface Props {
+  lang: Locale;
+  page?: PageKey | undefined;
+}
+
+const { lang, page } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<a
+  href="#main"
+  class="sr-only z-50 rounded-full bg-wine px-5 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+>
+  {t.a11y.skipToContent}
+</a>
+
+<header class="sticky top-0 z-40 border-b border-blue/10 bg-white/95 backdrop-blur">
+  <div class="container-page flex flex-wrap items-center justify-between gap-3 py-2.5">
+    <a href={pathFor('home', lang)} class="flex min-w-0 items-center gap-3 rounded-full">
+      <Image
+        src={logo}
+        alt={t.images.logo}
+        width={56}
+        height={56}
+        densities={[1, 2, 3]}
+        class="size-12 shrink-0 lg:size-14"
+      />
+      <span class="sr-only">{t.a11y.home}:</span>
+      <span class="font-display text-lg leading-tight font-semibold max-sm:sr-only lg:text-xl">
+        {INSTITUTE.name}
+      </span>
+    </a>
+
+    <div class="flex flex-wrap items-center gap-2 lg:gap-4">
+      <NavLinks
+        lang={lang}
+        current={page}
+        id="site-menu"
+        label={t.a11y.mainNav}
+        class="max-md:data-collapsible:absolute max-md:data-collapsible:inset-x-0 max-md:data-collapsible:top-full max-md:data-collapsible:hidden max-md:data-collapsible:border-b max-md:data-collapsible:border-blue/10 max-md:data-collapsible:bg-white max-md:data-collapsible:shadow-soft max-md:data-open:block"
+        listClass="flex flex-wrap gap-1 max-md:data-collapsible:container-page max-md:data-collapsible:flex-col max-md:data-collapsible:py-3"
+        linkClass="flex min-h-12 items-center rounded-full px-4 font-bold transition-colors hover:bg-blue/5 aria-[current=page]:bg-blue aria-[current=page]:text-white motion-reduce:transition-none"
+      />
+      <LanguageSwitcher lang={lang} alternates={alternatesFor(page ?? 'home')} />
+      <button
+        type="button"
+        class="group size-12 items-center justify-center rounded-full border border-blue/20 [&:not([hidden])]:inline-flex md:hidden"
+        aria-controls="site-menu"
+        aria-expanded="false"
+        data-menu-toggle
+        hidden
+      >
+        <Icon name="menu" class="size-6 group-aria-expanded:hidden" />
+        <Icon name="close" class="hidden size-6 group-aria-expanded:block" />
+        <span class="sr-only">{t.a11y.menu}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '../../scripts/mobile-menu';
+</script>

@@ -1,0 +1,37 @@
+---
+import ContactCard from '../components/contact/ContactCard.astro';
+import SectionTitle from '../components/ui/SectionTitle.astro';
+import { getContactChannels } from '../data/contact';
+import type { Locale } from '../i18n/config';
+import { getDictionary } from '../i18n';
+import PageLayout from '../layouts/PageLayout.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+const channels = getContactChannels(t);
+---
+
+<PageLayout lang={lang} page="contact">
+  <div class="section-space container-page flex flex-col gap-12">
+    <SectionTitle
+      id="contact-title"
+      level="h1"
+      align="start"
+      eyebrow={t.contact.eyebrow}
+      title={t.pages.contact.label}
+      intro={t.contact.intro}
+    />
+
+    <ul class="grid gap-6 md:grid-cols-2">
+      {channels.map((channel) => (
+        <li>
+          <ContactCard channel={channel} newTabLabel={t.a11y.newTab} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</PageLayout>

@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | undefined;
+  icon?: IconName | undefined;
+  /** When set, the link opens in a new tab and this text is announced to screen readers. */
+  newTab?: string | undefined;
+  hreflang?: string | undefined;
+  lang?: string | undefined;
+  dataLocaleLink?: string | undefined;
+  class?: string | undefined;
+}
+
+const {
+  href,
+  variant = 'primary',
+  icon,
+  newTab,
+  hreflang,
+  lang,
+  dataLocaleLink,
+  class: className,
+} = Astro.props;
+
+const variants = {
+  primary: 'bg-wine text-white shadow-cta hover:bg-wine/90',
+  secondary: 'border-2 border-blue/80 text-blue hover:bg-blue/5',
+};
+const external = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a
+  href={href}
+  hreflang={hreflang}
+  lang={lang}
+  data-locale-link={dataLocaleLink}
+  class:list={[
+    'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center font-bold',
+    'transition duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+    variants[variant],
+    className,
+  ]}
+  {...external}
+>
+  {icon && <Icon name={icon} class="size-5 shrink-0" />}
+  <span>
+    <slot />
+  </span>
+  {newTab && <span class="sr-only">{newTab}</span>}
+</a>

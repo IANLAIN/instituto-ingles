@@ -1,0 +1,10 @@
+---
+import { staticPathsFor } from '../../i18n/routing';
+import CoursesView from '../../views/CoursesView.astro';
+
+export const getStaticPaths = () => staticPathsFor('courses');
+
+const { lang } = Astro.props;
+---
+
+<CoursesView lang={lang} />

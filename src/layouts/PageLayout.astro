@@ -1,0 +1,31 @@
+---
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import { INSTITUTE } from '../data/institute';
+import type { PageKey } from '../data/routes';
+import type { Locale } from '../i18n/config';
+import { getDictionary } from '../i18n';
+import { alternatesFor } from '../i18n/routing';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  lang: Locale;
+  page: PageKey;
+}
+
+const { lang, page } = Astro.props;
+const { title, description } = getDictionary(lang).pages[page];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} | ${INSTITUTE.name}`}
+  description={description}
+  alternates={alternatesFor(page)}
+>
+  <Header lang={lang} page={page} />
+  <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+    <slot />
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>

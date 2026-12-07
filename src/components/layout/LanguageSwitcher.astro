@@ -1,0 +1,35 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getDictionary, otherLocales } from '../../i18n';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lang: Locale;
+  /** URL of the current page in every locale. */
+  alternates: Record<Locale, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<ul class="flex items-center gap-2">
+  {otherLocales(lang).map((locale) => (
+    <li>
+      <a
+        href={alternates[locale]}
+        hreflang={locale}
+        data-locale-link={locale}
+        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-blue/20 px-3.5 font-bold transition-colors hover:bg-blue/5 motion-reduce:transition-none"
+      >
+        <Icon name="globe" class="size-5 shrink-0" />
+        <span class="sr-only">{t.language.switchTo}</span>
+        <span lang={locale}>{getDictionary(locale).language.name}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<script>
+  import '../../scripts/locale-preference';
+</script>

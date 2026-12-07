@@ -1,0 +1,36 @@
+---
+import type { PageKey } from '../../data/routes';
+import { PAGES } from '../../data/routes';
+import type { Locale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import { pathFor } from '../../i18n/routing';
+
+interface Props {
+  lang: Locale;
+  current?: PageKey | undefined;
+  id?: string | undefined;
+  label: string;
+  class?: string | undefined;
+  listClass?: string | undefined;
+  linkClass?: string | undefined;
+}
+
+const { lang, current, id, label, class: className, listClass, linkClass } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<nav id={id} aria-label={label} class={className}>
+  <ul class={listClass}>
+    {PAGES.map((page) => (
+      <li>
+        <a
+          href={pathFor(page, lang)}
+          aria-current={page === current ? 'page' : undefined}
+          class={linkClass}
+        >
+          {t.pages[page].label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

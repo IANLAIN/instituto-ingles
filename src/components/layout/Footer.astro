@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/images/logo_instituto.png';
+import { getContactChannels } from '../../data/contact';
+import { INSTITUTE } from '../../data/institute';
+import type { Locale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import Icon from '../ui/Icon.astro';
+import NavLinks from './NavLinks.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+const channels = getContactChannels(t);
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto bg-blue text-white">
+  <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.6fr]">
+    <div class="flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <Image
+          src={logo}
+          alt={t.images.logo}
+          width={64}
+          height={64}
+          densities={[1, 2, 3]}
+          class="size-16 shrink-0"
+        />
+        <p class="font-display text-2xl font-semibold">{INSTITUTE.name}</p>
+      </div>
+      <p class="max-w-sm text-white/85">{t.pages.home.description}</p>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <h2 class="font-display text-lg font-semibold text-white">{t.footer.navTitle}</h2>
+      <NavLinks
+        lang={lang}
+        label={t.a11y.footerNav}
+        listClass="flex flex-col gap-1"
+        linkClass="inline-flex min-h-11 items-center text-white/90 underline-offset-4 hover:text-white hover:underline"
+      />
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-3 sm:col-span-2 lg:col-span-1">
+      <h2 class="font-display text-lg font-semibold text-white">{t.footer.contactTitle}</h2>
+      <ul class="flex flex-col gap-3">
+        {channels.map((channel) => (
+          <li class="min-w-0">
+            <a
+              href={channel.href}
+              class="inline-flex max-w-full min-h-11 items-start gap-3 text-white/90 underline-offset-4 hover:text-white hover:underline"
+              {...(channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              <Icon name={channel.icon} class="mt-0.5 size-5 shrink-0" />
+              <span class="min-w-0 wrap-anywhere">
+                <span class="sr-only">{channel.title}: </span>
+                {channel.lines.join(', ')}
+                {channel.external && <span class="sr-only"> {t.a11y.newTab}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/15">
+    <p class="container-page pt-6 pb-28 text-sm text-white/80">
+      © {year} {INSTITUTE.name}. {t.footer.rights}
+    </p>
+  </div>
+</footer>

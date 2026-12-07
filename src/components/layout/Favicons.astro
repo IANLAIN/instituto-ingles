@@ -1,0 +1,13 @@
+---
+import { getImage } from 'astro:assets';
+import logo from '../../assets/images/logo_instituto.png';
+
+/** Favicons generated at build time from the logo — no manual copies. */
+const [icon32, icon192, appleTouch] = await Promise.all(
+  [32, 192, 180].map((size) => getImage({ src: logo, width: size, height: size, format: 'png' })),
+);
+---
+
+<link rel="icon" type="image/png" sizes="32x32" href={icon32?.src} />
+<link rel="icon" type="image/png" sizes="192x192" href={icon192?.src} />
+<link rel="apple-touch-icon" sizes="180x180" href={appleTouch?.src} />
