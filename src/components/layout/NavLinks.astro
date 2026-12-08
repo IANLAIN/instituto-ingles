@@ -13,14 +13,24 @@ interface Props {
   class?: string | undefined;
   listClass?: string | undefined;
   linkClass?: string | undefined;
+  collapsible?: boolean | undefined;
 }
 
-const { lang, current, id, label, class: className, listClass, linkClass } = Astro.props;
+const {
+  lang,
+  current,
+  id,
+  label,
+  class: className,
+  listClass,
+  linkClass,
+  collapsible = false,
+} = Astro.props;
 const t = getDictionary(lang);
 ---
 
-<nav id={id} aria-label={label} class={className}>
-  <ul class={listClass}>
+<nav id={id} aria-label={label} class={className} data-collapsible={collapsible ? '' : undefined}>
+  <ul class={listClass} data-collapsible={collapsible ? '' : undefined}>
     {PAGES.map((page) => (
       <li>
         <a

@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<section aria-labelledby="courses-title" class="section-space reveal bg-blue text-white">
+  <div class="container-page flex flex-col items-center gap-4 text-center">
+    <p class="eyebrow text-white/85">{t.courses.audiences}</p>
+    <h1 id="courses-title" class="text-title sm:text-hero max-w-4xl text-white">
+      {t.courses.heading}
+    </h1>
+  </div>
+</section>

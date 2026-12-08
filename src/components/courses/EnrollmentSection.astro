@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import WhatsAppButton from '../ui/WhatsAppButton.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+const { enrollment } = t.courses;
+const steps = [enrollment.steps.idCopy, enrollment.steps.photo, enrollment.steps.form];
+---
+
+<section aria-labelledby="enrollment-title" class="section-space reveal bg-white text-blue">
+  <div class="container-page flex flex-col items-center gap-8 sm:gap-10">
+    <h2 id="enrollment-title" class="text-title text-center text-blue">
+      {enrollment.title}
+    </h2>
+
+    <ol class="grid w-full max-w-4xl gap-4 md:grid-cols-3 md:auto-rows-fr">
+      {steps.map((step, index) => (
+        <li class="flex flex-col gap-4 rounded-card border-2 border-blue/16 bg-white p-6 shadow-card">
+          <span class="grid size-11 shrink-0 place-items-center rounded-pill bg-wine font-display text-xl font-bold text-white">
+            {index + 1}
+          </span>
+          <p class="text-lg font-semibold text-blue">{step}</p>
+        </li>
+      ))}
+    </ol>
+
+    <WhatsAppButton lang={lang} message={t.whatsapp.messages.enrollment}>
+      {enrollment.cta}
+    </WhatsAppButton>
+  </div>
+</section>

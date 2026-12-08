@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../../assets/images/logo_instituto.png';
-import { getContactChannels } from '../../data/contact';
+import { getFooterContact, getFooterSocials } from '../../data/contact';
 import { INSTITUTE } from '../../data/institute';
 import type { Locale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
@@ -14,63 +14,97 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getDictionary(lang);
-const channels = getContactChannels(t);
+const contact = getFooterContact(t);
+const socials = getFooterSocials(t);
 const year = new Date().getFullYear();
+const linkStyle =
+  'inline-flex min-h-11 items-center justify-center gap-2.5 text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline motion-reduce:transition-none';
 ---
 
 <footer class="mt-auto bg-blue text-white">
-  <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.6fr]">
-    <div class="flex flex-col gap-4">
-      <div class="flex items-center gap-3">
-        <Image
-          src={logo}
-          alt={t.images.logo}
-          width={64}
-          height={64}
-          densities={[1, 2, 3]}
-          class="size-16 shrink-0"
-        />
-        <p class="font-display text-2xl font-semibold">{INSTITUTE.name}</p>
-      </div>
-      <p class="max-w-sm text-white/85">{t.pages.home.description}</p>
-    </div>
-
-    <div class="flex flex-col gap-3">
-      <h2 class="font-display text-lg font-semibold text-white">{t.footer.navTitle}</h2>
-      <NavLinks
-        lang={lang}
-        label={t.a11y.footerNav}
-        listClass="flex flex-col gap-1"
-        linkClass="inline-flex min-h-11 items-center text-white/90 underline-offset-4 hover:text-white hover:underline"
+  <div class="container-page flex flex-col items-center gap-6 py-12 text-center sm:py-14">
+    <div class="flex flex-wrap items-center justify-center gap-3.5">
+      <Image
+        src={logo}
+        alt={t.images.logo}
+        width={56}
+        height={56}
+        densities={[1, 2, 3]}
+        class="size-14 shrink-0"
       />
+      <p class="font-display text-2xl font-semibold text-white sm:text-3xl">{INSTITUTE.name}</p>
     </div>
 
-    <div class="flex min-w-0 flex-col gap-3 sm:col-span-2 lg:col-span-1">
-      <h2 class="font-display text-lg font-semibold text-white">{t.footer.contactTitle}</h2>
-      <ul class="flex flex-col gap-3">
-        {channels.map((channel) => (
-          <li class="min-w-0">
-            <a
-              href={channel.href}
-              class="inline-flex max-w-full min-h-11 items-start gap-3 text-white/90 underline-offset-4 hover:text-white hover:underline"
-              {...(channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              <Icon name={channel.icon} class="mt-0.5 size-5 shrink-0" />
-              <span class="min-w-0 wrap-anywhere">
-                <span class="sr-only">{channel.title}: </span>
-                {channel.lines.join(', ')}
-                {channel.external && <span class="sr-only"> {t.a11y.newTab}</span>}
+    <p class="max-w-xl text-lg text-white/90">{t.institute.motto}</p>
+
+    <NavLinks
+      lang={lang}
+      label={t.a11y.footerNav}
+      listClass="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:gap-x-10"
+      linkClass="inline-flex min-h-11 items-center font-bold text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline motion-reduce:transition-none"
+    />
+
+    <div class="flex flex-col items-center gap-1.5">
+      <a
+        href={contact.address.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class:list={[linkStyle, 'max-w-3xl']}
+      >
+        <Icon name="map-pin" class="size-5 shrink-0" />
+        <span class="min-w-0 text-balance wrap-anywhere">
+          <span class="sr-only">{contact.address.title}: </span>
+          {contact.address.text}
+          <span class="sr-only"> {t.a11y.newTab}</span>
+        </span>
+      </a>
+
+      <ul class="flex flex-wrap items-center justify-center gap-x-7 gap-y-1">
+        {contact.phones.map((phone) => (
+          <li>
+            <a href={phone.href} class={linkStyle}>
+              <Icon name="phone" class="size-5 shrink-0" />
+              <span>
+                <span class="text-white/75">{phone.label}:</span> {phone.display}
               </span>
             </a>
           </li>
         ))}
       </ul>
+
+      <a href={contact.email.href} class={linkStyle}>
+        <Icon name="mail" class="size-5 shrink-0" />
+        <span class="wrap-anywhere">
+          <span class="sr-only">{contact.email.title}: </span>
+          {contact.email.display}
+        </span>
+      </a>
     </div>
+
+    <ul class="flex items-center justify-center gap-4 pt-1">
+      {socials.map((social) => (
+        <li>
+          <a
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex size-12 items-center justify-center rounded-pill border-2 border-white/25 bg-white/8 text-white transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-blue motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          >
+            <Icon name={social.icon} class="size-5" />
+            <span class="sr-only">
+              {social.label} {t.a11y.newTab}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 
   <div class="border-t border-white/15">
-    <p class="container-page pt-6 pb-28 text-sm text-white/80">
-      © {year} {INSTITUTE.name}. {t.footer.rights}
-    </p>
+    <div class="container-page pt-6 pb-26 text-center lg:pb-10">
+      <p class="mx-auto max-w-xl text-sm text-white/80">
+        {`© ${String(year)} ${INSTITUTE.name}. ${t.footer.rights}`}
+      </p>
+    </div>
   </div>
 </footer>

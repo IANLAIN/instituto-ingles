@@ -1,0 +1,104 @@
+.photo-carousel {
+  --carousel-height: clamp(14rem, 35vw, 24rem);
+  width: 100%;
+}
+
+.photo-carousel--home {
+  --carousel-height: clamp(12.5rem, 45vh, 28.75rem);
+  height: var(--carousel-height);
+}
+
+.photo-carousel--program {
+  height: var(--carousel-height);
+}
+
+.photo-carousel__track {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding: var(--space-3) 0.5rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+
+.photo-carousel__slide {
+  flex: 0 0 min(82vw, 38rem);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  scroll-snap-align: center;
+  border: 1px solid color-mix(in oklab, var(--color-blue) 18%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  box-shadow: var(--shadow-gallery);
+}
+
+.photo-carousel__picture,
+.photo-carousel__picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-carousel__picture img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo-carousel__controls {
+  display: none;
+}
+
+.photo-carousel[data-enhanced='true'] .photo-carousel__track {
+  position: relative;
+  display: block;
+  height: calc(var(--carousel-height) - 3.5rem);
+  overflow: hidden;
+  padding: 0;
+  perspective: 70rem;
+  scrollbar-width: none;
+}
+
+.photo-carousel[data-enhanced='true'] .photo-carousel__slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(80%, 38rem, calc((var(--carousel-height) - 3.5rem) * 4 / 3));
+  height: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  transform-origin: center;
+  transition:
+    transform var(--duration-carousel) var(--ease-standard),
+    opacity var(--duration-carousel) var(--ease-standard);
+}
+
+.photo-carousel[data-enhanced='true'] .photo-carousel__slide[data-position='active'] {
+  z-index: 3;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.photo-carousel[data-enhanced='true'] .photo-carousel__slide[data-position='left'] {
+  z-index: 2;
+  transform: translate(-110%, -50%) scale(0.78) rotateY(10deg);
+  opacity: 0.58;
+}
+
+.photo-carousel[data-enhanced='true'] .photo-carousel__slide[data-position='right'] {
+  z-index: 2;
+  transform: translate(10%, -50%) scale(0.78) rotateY(-10deg);
+  opacity: 0.58;
+}
+
+.photo-carousel[data-enhanced='true'] .photo-carousel__slide[data-position='hidden'] {
+  z-index: 1;
+  transform: translate(-50%, -50%) scale(0.68);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.photo-carousel[data-simple='true'][data-enhanced='true']
+  .photo-carousel__slide[data-position='hidden'] {
+  transform: translate(-50%, -50%) scale(1);
+}

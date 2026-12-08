@@ -20,9 +20,9 @@ const t = getDictionary(lang);
         href={alternates[locale]}
         hreflang={locale}
         data-locale-link={locale}
-        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-blue/20 px-3.5 font-bold transition-colors hover:bg-blue/5 motion-reduce:transition-none"
+        class="inline-flex min-h-11 items-center gap-2 rounded-pill border-2 border-blue/20 px-4 font-bold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white motion-reduce:transition-none"
       >
-        <Icon name="globe" class="size-5 shrink-0" />
+        <Icon name="globe" class="size-4 shrink-0" />
         <span class="sr-only">{t.language.switchTo}</span>
         <span lang={locale}>{getDictionary(locale).language.name}</span>
       </a>

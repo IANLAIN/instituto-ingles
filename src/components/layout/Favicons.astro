@@ -1,13 +1,11 @@
 ---
-import { getImage } from 'astro:assets';
-import logo from '../../assets/images/logo_instituto.png';
-
-/** Favicons generated at build time from the logo — no manual copies. */
-const [icon32, icon192, appleTouch] = await Promise.all(
-  [32, 192, 180].map((size) => getImage({ src: logo, width: size, height: size, format: 'png' })),
-);
+/** Stable root icon links generated reproducibly by `npm run icons` into `public/`. */
 ---
 
-<link rel="icon" type="image/png" sizes="32x32" href={icon32?.src} />
-<link rel="icon" type="image/png" sizes="192x192" href={icon192?.src} />
-<link rel="apple-touch-icon" sizes="180x180" href={appleTouch?.src} />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />

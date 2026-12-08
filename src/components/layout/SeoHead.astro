@@ -2,8 +2,8 @@
 import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 import nunitoLatin from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
-import banner from '../../assets/images/banner_instituto.jpg';
-import { INSTITUTE } from '../../data/institute';
+import banner from '../../assets/images/banner_instituto.png';
+import { formatPageTitle, INSTITUTE } from '../../data/institute';
 import { LOCALES, type Locale } from '../../i18n/config';
 import { getDictionary, otherLocales } from '../../i18n';
 import Favicons from './Favicons.astro';
@@ -11,22 +11,23 @@ import StructuredData from './StructuredData.astro';
 
 interface Props {
   lang: Locale;
-  title: string;
+  sectionLabel: string;
   description: string;
   /** Same page in every locale; enables hreflang links. */
   alternates?: Record<Locale, string> | undefined;
   noindex?: boolean | undefined;
 }
 
-const { lang, title, description, alternates, noindex = false } = Astro.props;
+const { lang, sectionLabel, description, alternates, noindex = false } = Astro.props;
 const t = getDictionary(lang);
+const fullTitle = formatPageTitle(sectionLabel);
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const canonical = absolute(Astro.url.pathname);
 const ogImage = await getImage({ src: banner, width: 1200, format: 'jpg' });
 const ogImageUrl = absolute(ogImage.src);
 ---
 
-<title>{title}</title>
+<title>{fullTitle}</title>
 <meta name="description" content={description} />
 {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 {alternates && (
@@ -40,7 +41,7 @@ const ogImageUrl = absolute(ogImage.src);
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={INSTITUTE.name} />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content={t.meta.ogLocale} />
@@ -56,4 +57,4 @@ const ogImageUrl = absolute(ogImage.src);
 <link rel="preload" href={nunitoLatin} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
 <Favicons />
-<StructuredData lang={lang} image={ogImageUrl} />
+{!noindex && <StructuredData lang={lang} image={ogImageUrl} />}

@@ -1,9 +1,9 @@
 ---
-import AudiencesBanner from '../components/courses/AudiencesBanner.astro';
+import CoursesHero from '../components/courses/CoursesHero.astro';
+import EnrollmentSection from '../components/courses/EnrollmentSection.astro';
 import LevelsGrid from '../components/courses/LevelsGrid.astro';
-import SectionTitle from '../components/ui/SectionTitle.astro';
+import ProgramsSection from '../components/courses/ProgramsSection.astro';
 import type { Locale } from '../i18n/config';
-import { getDictionary } from '../i18n';
 import PageLayout from '../layouts/PageLayout.astro';
 
 interface Props {
@@ -11,20 +11,11 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const t = getDictionary(lang);
 ---
 
 <PageLayout lang={lang} page="courses">
-  <div class="section-space container-page flex flex-col gap-12">
-    <SectionTitle
-      id="courses-title"
-      level="h1"
-      align="start"
-      eyebrow={t.courses.eyebrow}
-      title={t.pages.courses.label}
-      intro={t.courses.intro}
-    />
-    <AudiencesBanner lang={lang} />
-    <LevelsGrid lang={lang} />
-  </div>
+  <CoursesHero lang={lang} />
+  <ProgramsSection lang={lang} />
+  <LevelsGrid lang={lang} />
+  <EnrollmentSection lang={lang} />
 </PageLayout>

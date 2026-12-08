@@ -1,7 +1,7 @@
 ---
 import ContactCard from '../components/contact/ContactCard.astro';
-import SectionTitle from '../components/ui/SectionTitle.astro';
-import { getContactChannels } from '../data/contact';
+import DirectorHero from '../components/contact/DirectorHero.astro';
+import { getContactCards } from '../data/contact';
 import type { Locale } from '../i18n/config';
 import { getDictionary } from '../i18n';
 import PageLayout from '../layouts/PageLayout.astro';
@@ -12,26 +12,21 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getDictionary(lang);
-const channels = getContactChannels(t);
+const cards = getContactCards(t);
 ---
 
 <PageLayout lang={lang} page="contact">
-  <div class="section-space container-page flex flex-col gap-12">
-    <SectionTitle
-      id="contact-title"
-      level="h1"
-      align="start"
-      eyebrow={t.contact.eyebrow}
-      title={t.pages.contact.label}
-      intro={t.contact.intro}
-    />
+  <DirectorHero lang={lang} />
 
-    <ul class="grid gap-6 md:grid-cols-2">
-      {channels.map((channel) => (
-        <li>
-          <ContactCard channel={channel} newTabLabel={t.a11y.newTab} />
-        </li>
-      ))}
-    </ul>
-  </div>
+  <section aria-label={t.pages.contact.label} class="section-space reveal bg-white text-blue">
+    <div class="container-page">
+      <ul class="mx-auto grid max-w-5xl gap-6 md:grid-cols-4 md:auto-rows-fr">
+        {cards.map((channel) => (
+          <li class="md:col-span-2 md:last:col-start-2">
+            <ContactCard channel={channel} newTabLabel={t.a11y.newTab} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </PageLayout>

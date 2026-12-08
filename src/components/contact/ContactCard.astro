@@ -1,43 +1,69 @@
 ---
-import type { ContactChannel } from '../../data/contact';
+import type { ContactCardChannel } from '../../data/contact';
 import Button from '../ui/Button.astro';
 import Card from '../ui/Card.astro';
 import Icon from '../ui/Icon.astro';
 
 interface Props {
-  channel: ContactChannel;
+  channel: ContactCardChannel;
   newTabLabel: string;
 }
 
 const { channel, newTabLabel } = Astro.props;
-const isPrimary = channel.id === 'whatsapp';
 ---
 
 <Card class="justify-between">
   <div class="flex min-w-0 flex-col gap-4">
-    <div class="flex items-center gap-3">
-      <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-blue/8 text-blue">
+    <div class="flex items-center gap-3.5">
+      <span class="grid size-12 shrink-0 place-items-center rounded-sm bg-blue text-white">
         <Icon name={channel.icon} class="size-6" />
       </span>
-      <h2 class="text-2xl">{channel.title}</h2>
+      <h2 class="text-card text-blue">{channel.title}</h2>
     </div>
-    <div class="flex min-w-0 flex-col gap-1 text-blue/85 wrap-anywhere">
-      {channel.lines.map((line) => (
-        <p>{line}</p>
-      ))}
-    </div>
+
+    {channel.kind === 'cta' ? (
+      <div class="flex min-w-0 flex-col gap-1 text-lg text-blue/85 wrap-anywhere">
+        {channel.lines.map((line) => (
+          <p>{line}</p>
+        ))}
+      </div>
+    ) : (
+      <ul class="flex flex-col gap-3 pt-1">
+        {channel.phones.map((phone) => (
+          <li>
+            <a
+              href={phone.href}
+              class="group flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-sm border-2 border-blue/16 bg-white px-4 py-2.5 transition-colors hover:border-blue hover:bg-blue/4 motion-reduce:transition-none"
+            >
+              <span class="flex flex-col">
+                <span class="text-xs font-extrabold tracking-wider text-blue/75 uppercase">
+                  {phone.label}
+                </span>
+                <span class="text-lg font-bold text-blue">{phone.display}</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-pill bg-wine px-3.5 py-1.5 text-sm font-bold text-white transition-colors group-hover:bg-wine/90 motion-reduce:transition-none">
+                <Icon name="phone" class="size-4 shrink-0" />
+                <span>{phone.action}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 
-  <div class="pt-2">
-    <Button
-      href={channel.href}
-      variant={isPrimary ? 'primary' : 'secondary'}
-      icon={isPrimary ? 'whatsapp' : 'arrow-right'}
-      newTab={channel.external ? newTabLabel : undefined}
-      class="w-full sm:w-auto"
-    >
-      {channel.action}
-      <span class="sr-only"> ({channel.title})</span>
-    </Button>
-  </div>
+  {channel.kind === 'cta' && (
+    <div class="pt-2">
+      <Button
+        href={channel.href}
+        variant="primary"
+        icon="arrow-right"
+        newTab={channel.external ? newTabLabel : undefined}
+        class="w-full"
+      >
+        {channel.action}
+        <span class="sr-only"> ({channel.title})</span>
+      </Button>
+    </div>
+  )}
 </Card>

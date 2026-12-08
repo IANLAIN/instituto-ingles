@@ -1,7 +1,6 @@
 /*
- * Design tokens — the ONLY place where colors, fonts and shadows are defined.
- * Tailwind's default palette and shadows are reset so nothing else can leak in.
- * Transparencies are allowed through Tailwind's opacity modifier (bg-blue/10).
+ * Design tokens — single source of truth for palette, typography, radii,
+ * shadows, borders and spacing. Tailwind defaults are reset so nothing leaks.
  */
 @theme {
   --color-*: initial;
@@ -13,19 +12,39 @@
   --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
 
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+
   --shadow-*: initial;
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
   --text-shadow-*: initial;
-  --shadow-soft:
-    0 1px 2px color-mix(in oklab, var(--color-blue) 6%, transparent),
-    0 18px 40px -20px color-mix(in oklab, var(--color-blue) 30%, transparent);
-  --shadow-cta: 0 10px 24px -10px color-mix(in oklab, var(--color-wine) 60%, transparent);
+  --shadow-card:
+    0 2px 6px color-mix(in oklab, var(--color-blue) 6%, transparent),
+    0 20px 42px -24px color-mix(in oklab, var(--color-blue) 32%, transparent);
+  --shadow-cta: 0 12px 28px -12px color-mix(in oklab, var(--color-wine) 58%, transparent);
+  --shadow-gallery:
+    0 3px 8px color-mix(in oklab, var(--color-blue) 10%, transparent),
+    0 26px 56px -28px color-mix(in oklab, var(--color-blue) 42%, transparent);
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-carousel: 500ms;
 
-  --text-hero: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
-  --text-hero--line-height: 1.05;
-  --text-title: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
-  --text-title--line-height: 1.15;
-  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
-  --text-lead--line-height: 1.6;
+  --text-hero: clamp(2.4rem, 1.55rem + 3.8vw, 4.6rem);
+  --text-hero--line-height: 1.04;
+  --text-title: clamp(1.85rem, 1.35rem + 1.9vw, 3rem);
+  --text-title--line-height: 1.12;
+  --text-card: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+  --text-card--line-height: 1.2;
+  --text-lead: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  --text-lead--line-height: 1.55;
+}
+
+:root {
+  --space-section: clamp(3.25rem, 2.2rem + 3.4vw, 5.25rem);
+  --space-gutter: clamp(1.25rem, 0.6rem + 2.5vw, 3rem);
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
 }

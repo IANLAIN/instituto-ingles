@@ -6,13 +6,13 @@ import '../styles/global.css';
 
 interface Props {
   lang: Locale;
-  title: string;
+  sectionLabel: string;
   description: string;
   alternates?: Record<Locale, string> | undefined;
   noindex?: boolean | undefined;
 }
 
-const { lang, title, description, alternates, noindex } = Astro.props;
+const { lang, sectionLabel, description, alternates, noindex } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,7 +22,7 @@ const { lang, title, description, alternates, noindex } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <SeoHead
       lang={lang}
-      title={title}
+      sectionLabel={sectionLabel}
       description={description}
       alternates={alternates}
       noindex={noindex}

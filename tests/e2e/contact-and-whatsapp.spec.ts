@@ -1,60 +1,134 @@
 import { expect, test } from '@playwright/test';
 
-const WA_ES = 'https://wa.me/573165365863?text=Hola%2C%20me%20gustar%C3%ADa%20aprender%20ingl%C3%A9s';
-const WA_EN = 'https://wa.me/573165365863?text=Hello%2C%20I%20would%20like%20to%20learn%20English';
+const WA_BASE = 'https://wa.me/573165365863?text=';
+const wa = (msg: string) => `${WA_BASE}${encodeURIComponent(msg)}`;
+const IG_URL = 'https://www.instagram.com/institutoinglescartago/';
+const YT_URL = 'https://youtube.com/@institutodeingles3131';
 
-test.describe('courses, contact channels and floating WhatsApp button', () => {
-  test('renders all five CEFR courses from A1 to C1 with WhatsApp CTAs', async ({ page }) => {
-    await page.goto('/es/cursos/');
-    for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) {
-      await expect(page.locator('main').getByText(level, { exact: true })).toBeVisible();
-    }
-    const courseButtons = page.locator(`main a[href="${WA_ES}"]`);
-    await expect(courseButtons).toHaveCount(5);
-
-    await page.goto('/en/courses/');
-    await expect(page.locator(`main a[href="${WA_EN}"]`)).toHaveCount(5);
-  });
-
-  test('exposes official contact links without server forms or invented coordinates', async ({
+test.describe('courses programs/CEFR/enrollment, contact pyramid, footer and WhatsApp float', () => {
+  test('renders both official programs, five CEFR levels and three enrollment steps with exact WhatsApp links', async ({
     page,
   }) => {
-    await page.goto('/es/contacto/');
-    await expect(page.locator('form')).toHaveCount(0);
-
-    const mapsLink = page.locator('main a[href*="google.com/maps/search/"]');
-    await expect(mapsLink).toBeVisible();
-    const mapsHref = await mapsLink.getAttribute('href');
-    expect(mapsHref).toContain(encodeURIComponent('Cra. 8 Bis #3 A - 52'));
-    expect(mapsHref).not.toMatch(/-?\d+\.\d+,-?\d+\.\d+/);
-
-    await expect(page.locator('main a[href="tel:+573165365863"]')).toBeVisible();
-    await expect(page.locator(`main a[href="${WA_ES}"]`)).toBeVisible();
+    await page.goto('/es/cursos/');
+    await expect(page.locator('main')).toContainText('Programa General Niños');
+    await expect(page.locator('main')).toContainText('Programa General Jóvenes y Adultos');
     await expect(
-      page.locator('main a[href="https://youtube.com/@institutodeingles3131"]'),
+      page.locator(`main a[href="${wa('Hola, quiero información del programa para niños')}"]`),
+    ).toBeVisible();
+    await expect(
+      page.locator(
+        `main a[href="${wa('Hola, quiero información del programa para jóvenes y adultos')}"]`,
+      ),
+    ).toBeVisible();
+
+    await expect(page.locator('main h2#levels-title')).toHaveText(
+      'Marco Común Europeo de Referencia (MCER)',
+    );
+    for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) {
+      await expect(
+        page.locator(`main a[href="${wa(`Hola, quiero información del nivel ${level}`)}"]`),
+      ).toBeVisible();
+    }
+
+    await expect(page.locator('main h2#enrollment-title')).toHaveText('Requisitos de inscripción');
+    await expect(page.locator('main ol > li')).toHaveCount(3);
+    await expect(
+      page.locator(`main a[href="${wa('Hola, quiero consultar valores, horarios y formas de pago')}"]`),
+    ).toContainText('Consulta valores, horarios y formas de pago');
+
+    await page.goto('/en/courses/');
+    await expect(
+      page.locator(
+        `main a[href="${wa("Hello, I would like information about the children's program")}"]`,
+      ),
+    ).toBeVisible();
+    await expect(
+      page.locator(`main a[href="${wa('Hello, I would like information about level C1')}"]`),
     ).toBeVisible();
   });
 
-  test('renders animated floating WhatsApp button in bottom-right and respects reduced motion', async ({
+  test('renders director header, inverted pyramid with mobile + landline phones and centered footer', async ({
     page,
   }) => {
-    await page.goto('/en/');
-    const floatBtn = page.locator('[data-whatsapp-float]');
-    await expect(floatBtn).toBeVisible();
-    await expect(floatBtn).toHaveAttribute('href', WA_EN);
-    await expect(floatBtn).toHaveAttribute('target', '_blank');
-    await expect(floatBtn).toHaveAttribute('rel', 'noopener noreferrer');
-    await expect(floatBtn).toContainText('Message us!');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/es/contacto/');
+    await expect(page.locator('main h1')).toHaveText('Sandra Baldión Franco');
+    await expect(page.locator('main')).toContainText('Calle 8 Bis # 3A - 52');
 
-    const box = await floatBtn.boundingBox();
-    const viewport = page.viewportSize();
-    expect(box).not.toBeNull();
-    expect(viewport).not.toBeNull();
-    if (box && viewport) {
-      expect(box.x + box.width).toBeGreaterThan(viewport.width - 64);
-      expect(box.y + box.height).toBeGreaterThan(viewport.height - 64);
+    const cards = page.locator('main section[aria-label] > div > ul > li');
+    await expect(cards).toHaveCount(3);
+
+    const b0 = await cards.nth(0).boundingBox();
+    const b1 = await cards.nth(1).boundingBox();
+    const b2 = await cards.nth(2).boundingBox();
+    expect(b0 && b1 && b2).toBeTruthy();
+    if (b0 && b1 && b2) {
+      expect(Math.abs(b0.y - b1.y)).toBeLessThan(2);
+      expect(b2.y).toBeGreaterThan(b0.y + b0.height);
+      expect(b2.x).toBeGreaterThan(b0.x + 20);
+      expect(b2.x).toBeLessThan(b1.x - 20);
     }
 
+    await expect(page.locator('main a[href*="google.com/maps/search/"]')).toBeVisible();
+    await expect(page.locator('main a[href="tel:+573165365863"]')).toContainText('Celular');
+    await expect(page.locator('main a[href="tel:+576022138596"]')).toContainText('Teléfono fijo');
+    await expect(page.locator(`main a[href="${IG_URL}"]`)).toBeVisible();
+
+    const footer = page.locator('footer');
+    const footerNavItems = footer.locator('nav ul > li');
+    const navY = await footerNavItems.evaluateAll((els) =>
+      els.map((el) => Math.round(el.getBoundingClientRect().top)),
+    );
+    expect(new Set(navY).size).toBe(1);
+    await expect(footer).toContainText('Inglés personalizado para tu vida desde 1994');
+    await expect(footer.locator('a[href*="wa.me"]')).toHaveCount(0);
+    await expect(footer.locator('a[href*="google.com/maps/search/"]')).toContainText(
+      'Calle 8 Bis # 3A - 52',
+    );
+    await expect(footer.locator('a[href="tel:+573165365863"]')).toBeVisible();
+    await expect(footer.locator('a[href="tel:+576022138596"]')).toBeVisible();
+    await expect(footer.locator('a[href="mailto:instituto.aeiweb@gmail.com"]')).toBeVisible();
+    await expect(footer.locator(`a[href="${IG_URL}"]`)).toHaveAccessibleName(/Instagram/);
+    await expect(footer.locator(`a[href="${YT_URL}"]`)).toHaveAccessibleName(/YouTube/);
+    await expect(footer).not.toContainText('youtube.com');
+    await expect(footer).not.toContainText('instagram.com');
+
+    await page.setViewportSize({ width: 375, height: 667 });
+    const mobileNavY = await footerNavItems.evaluateAll((els) =>
+      els.map((el) => Math.round(el.getBoundingClientRect().top)),
+    );
+    expect(new Set(mobileNavY).size).toBe(1);
+  });
+
+  test('keeps floating WhatsApp button animated, reduced-motion safe and non-overlapping with footer', async ({
+    page,
+  }) => {
+    for (const path of ['/es/', '/en/']) {
+      for (const width of [320, 375, 768, 1024, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(path);
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+
+        const overlaps = await page.evaluate(() => {
+          const waRect = document.querySelector('[data-whatsapp-float]')?.getBoundingClientRect();
+          if (!waRect) return true;
+          const targets = document.querySelectorAll('footer a, footer p');
+          return [...targets].some((el) => {
+            const r = el.getBoundingClientRect();
+            return !(
+              r.right <= waRect.left ||
+              r.left >= waRect.right ||
+              r.bottom <= waRect.top ||
+              r.top >= waRect.bottom
+            );
+          });
+        });
+        expect(overlaps, `WhatsApp float overlapped footer on ${path} at ${width}px`).toBe(false);
+      }
+    }
+
+    const floatBtn = page.locator('[data-whatsapp-float]');
+    await expect(floatBtn).toHaveAttribute('href', wa('Hello, I would like to learn English'));
     const activeAnim = await floatBtn
       .locator('.wa-icon')
       .evaluate((el) => getComputedStyle(el, '::before').animationName);

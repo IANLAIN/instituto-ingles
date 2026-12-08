@@ -2,9 +2,11 @@
 import Icon from './Icon.astro';
 import type { IconName } from './icons';
 
+export type ButtonVariant = 'primary' | 'secondary';
+
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary' | undefined;
+  variant?: ButtonVariant | undefined;
   icon?: IconName | undefined;
   /** When set, the link opens in a new tab and this text is announced to screen readers. */
   newTab?: string | undefined;
@@ -25,9 +27,9 @@ const {
   class: className,
 } = Astro.props;
 
-const variants = {
+const variants: Record<ButtonVariant, string> = {
   primary: 'bg-wine text-white shadow-cta hover:bg-wine/90',
-  secondary: 'border-2 border-blue/80 text-blue hover:bg-blue/5',
+  secondary: 'border-2 border-blue bg-white text-blue hover:bg-blue hover:text-white',
 };
 const external = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
@@ -38,8 +40,8 @@ const external = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
   lang={lang}
   data-locale-link={dataLocaleLink}
   class:list={[
-    'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center font-bold',
-    'transition duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+    'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pill px-6 py-3 text-center font-bold',
+    'transition duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
     variants[variant],
     className,
   ]}

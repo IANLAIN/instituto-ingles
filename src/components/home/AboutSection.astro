@@ -1,0 +1,58 @@
+---
+import { INSTITUTE } from '../../data/institute';
+import type { Locale } from '../../i18n/config';
+import { format, getDictionary } from '../../i18n';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+const aboutText = format(t.home.about.text, {
+  year: String(INSTITUTE.foundingYear),
+  operating: INSTITUTE.licenses.operating,
+  program: INSTITUTE.licenses.program,
+  ntc1: INSTITUTE.standards.ntc[0],
+  ntc2: INSTITUTE.standards.ntc[1],
+});
+const licenses = [
+  { label: t.institute.operatingLicenseLabel, number: INSTITUTE.licenses.operating },
+  { label: t.institute.programLicenseLabel, number: INSTITUTE.licenses.program },
+] as const;
+---
+
+<section aria-labelledby="about-title" class="section-space reveal bg-white text-blue">
+  <div class="container-page flex flex-col items-center gap-8 sm:gap-10">
+    <div class="flex max-w-3xl flex-col items-center gap-4 text-center">
+      <h2 id="about-title" class="text-title text-blue">
+        {t.home.about.title}
+      </h2>
+      <p class="text-lead text-blue/85">{aboutText}</p>
+    </div>
+
+    <div class="flex w-full max-w-3xl flex-col gap-4">
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {licenses.map((license) => (
+          <li class="flex items-center gap-4 rounded-card border-2 border-blue/16 bg-white p-6 shadow-card">
+            <span class="grid size-13 shrink-0 place-items-center rounded-sm bg-wine text-white">
+              <Icon name="award" class="size-6.5" />
+            </span>
+            <div class="flex min-w-0 flex-col">
+              <span class="text-sm font-extrabold tracking-wide text-blue/80 uppercase">
+                {license.label}
+              </span>
+              <span class="font-display text-3xl font-bold text-blue">{license.number}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex flex-col items-center gap-1 rounded-card bg-blue px-6 py-4 text-center text-white">
+        <span class="eyebrow text-white/80">{t.institute.issuedByLabel}</span>
+        <p class="font-display text-xl font-semibold text-white">{t.institute.issuingAuthority}</p>
+      </div>
+    </div>
+  </div>
+</section>

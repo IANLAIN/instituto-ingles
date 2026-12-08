@@ -1,6 +1,6 @@
 import type { Dictionary } from '../i18n/types';
 
-export type CourseLevel = keyof Dictionary['courses']['levels']['items'];
+export type CourseLevel = keyof Dictionary['courses']['cefr']['items'];
 
 /**
  * Courses shown on the Courses page, in display order.

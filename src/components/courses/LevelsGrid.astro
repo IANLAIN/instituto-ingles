@@ -2,7 +2,6 @@
 import { COURSES } from '../../data/courses';
 import type { Locale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
-import SectionTitle from '../ui/SectionTitle.astro';
 import CourseCard from './CourseCard.astro';
 
 interface Props {
@@ -10,17 +9,27 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const { title, intro } = getDictionary(lang).courses.levels;
+const { cefr } = getDictionary(lang).courses;
 ---
 
-<section aria-labelledby="levels-title" class="flex flex-col gap-10">
-  <SectionTitle id="levels-title" title={title} intro={intro} align="start" />
+<section
+  aria-labelledby="levels-title"
+  class="section-space reveal border-y border-blue/12 bg-blue/4 text-blue"
+>
+  <div class="container-page flex flex-col gap-8 sm:gap-10">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
+      <h2 id="levels-title" class="text-title text-blue">
+        {cefr.title}
+      </h2>
+      <p class="text-lead text-blue/85">{cefr.intro}</p>
+    </div>
 
-  <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-    {COURSES.map((level) => (
-      <li>
-        <CourseCard lang={lang} level={level} />
-      </li>
-    ))}
-  </ul>
+    <ul class="grid gap-6 md:grid-cols-4 md:auto-rows-fr lg:grid-cols-6">
+      {COURSES.map((level) => (
+        <li class="md:col-span-2 md:last:col-start-2 lg:last:col-start-auto lg:nth-[4]:col-start-2">
+          <CourseCard lang={lang} level={level} />
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>

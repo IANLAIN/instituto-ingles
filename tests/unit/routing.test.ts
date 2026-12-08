@@ -40,12 +40,17 @@ describe('route map and localized URL helpers', () => {
     }
   });
 
-  it('generates hreflang links including x-default for sitemap entries', () => {
+  it('generates reciprocal hreflang links including root / and excludes unknown paths', () => {
     expect(sitemapAlternates('https://example.com/es/cursos/')).toEqual([
       { url: 'https://example.com/es/cursos/', lang: 'es' },
       { url: 'https://example.com/en/courses/', lang: 'en' },
       { url: 'https://example.com/', lang: 'x-default' },
     ]);
-    expect(sitemapAlternates('https://example.com/')).toBeUndefined();
+    expect(sitemapAlternates('https://example.com/')).toEqual([
+      { url: 'https://example.com/es/', lang: 'es' },
+      { url: 'https://example.com/en/', lang: 'en' },
+      { url: 'https://example.com/', lang: 'x-default' },
+    ]);
+    expect(sitemapAlternates('https://example.com/404')).toBeUndefined();
   });
 });

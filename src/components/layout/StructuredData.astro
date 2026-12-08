@@ -1,6 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
-import logo from '../../assets/images/logo_instituto.png';
 import { INSTITUTE } from '../../data/institute';
 import type { Locale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
@@ -15,17 +13,27 @@ interface Props {
 const { lang, image } = Astro.props;
 const t = getDictionary(lang);
 const site = Astro.site;
-const logoImage = await getImage({ src: logo, width: 512, height: 512, format: 'png' });
+const isRoot = Astro.url.pathname === '/';
 
-const schema = {
+const webSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: INSTITUTE.name,
+  url: new URL('/', site).href,
+};
+
+const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
   name: INSTITUTE.name,
+  slogan: t.institute.motto,
+  foundingDate: String(INSTITUTE.foundingYear),
   description: t.pages.home.description,
-  url: new URL(pathFor('home', lang), site).href,
-  logo: new URL(logoImage.src, site).href,
+  url: new URL(isRoot ? '/' : pathFor('home', lang), site).href,
+  logo: new URL('/favicon-512x512.png', site).href,
   image,
-  telephone: INSTITUTE.phone.e164,
+  telephone: [INSTITUTE.phones.mobile.e164, INSTITUTE.phones.landline.e164],
+  email: INSTITUTE.email,
   address: {
     '@type': 'PostalAddress',
     streetAddress: INSTITUTE.address.street,
@@ -36,10 +44,11 @@ const schema = {
   employee: {
     '@type': 'Person',
     name: INSTITUTE.director,
-    jobTitle: t.home.director.role,
+    jobTitle: t.contact.directorRole,
   },
-  sameAs: [INSTITUTE.youtube],
+  sameAs: [INSTITUTE.instagram, INSTITUTE.youtube],
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{isRoot && <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />}
+<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />

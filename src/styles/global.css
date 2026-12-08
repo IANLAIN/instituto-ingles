@@ -5,10 +5,9 @@
 
 @layer base {
   html {
-    /* Fluid root size: 16px on phones/laptops, grows gently on 2K–4K screens. */
     font-size: clamp(100%, 0.6rem + 0.35vw, 137.5%);
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -27,7 +26,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-semibold text-blue;
+    @apply font-display font-semibold tracking-[-0.015em];
     text-wrap: balance;
   }
 
@@ -38,7 +37,7 @@
   :focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 3px;
-    border-radius: 0.375rem;
+    border-radius: var(--radius-sm);
   }
 
   ::selection {
@@ -46,20 +45,57 @@
   }
 }
 
-/* Centered page column that respects notches in landscape. */
 @utility container-page {
   width: 100%;
-  max-width: 80rem;
+  max-width: 78rem;
   margin-inline: auto;
-  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
-  padding-left: max(var(--gutter), env(safe-area-inset-left));
-  padding-right: max(var(--gutter), env(safe-area-inset-right));
+  padding-left: max(var(--space-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--space-gutter), env(safe-area-inset-right));
 }
 
 @utility section-space {
-  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  padding-block: var(--space-section);
 }
 
 @utility eyebrow {
-  @apply text-sm font-extrabold tracking-[0.14em] text-wine uppercase;
+  @apply text-xs font-extrabold tracking-[0.18em] uppercase sm:text-sm;
+}
+
+@utility reveal {
+  transition:
+    opacity 480ms var(--ease-standard),
+    transform 480ms var(--ease-standard);
+  &[data-reveal='pending'] {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
+  &[data-reveal='visible'] {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &[data-reveal='pending'] {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
+@utility card-interactive {
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) ease;
+  &:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: var(--shadow-card);
+    border-color: color-mix(in oklab, var(--color-blue) 42%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
 }

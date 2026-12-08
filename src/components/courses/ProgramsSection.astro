@@ -1,0 +1,77 @@
+---
+import { PROGRAMS } from '../../data/programs';
+import type { Locale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import PhotoCarousel from '../ui/PhotoCarousel.astro';
+import WhatsAppButton from '../ui/WhatsAppButton.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+const { programs } = t.courses;
+---
+
+<section aria-labelledby="programs-title" class="section-space reveal bg-white text-blue">
+  <div class="container-page flex flex-col gap-8 sm:gap-10">
+    <h2 id="programs-title" class="text-title text-center text-blue">
+      {programs.title}
+    </h2>
+
+    <ul class="program-list mx-auto flex w-full max-w-6xl flex-col gap-10 md:gap-16">
+      {PROGRAMS.map((program, index) => {
+        const name = programs.items[program.id];
+        return (
+          <li class:list={['program-row', index === 1 && 'program-row--reverse']}>
+            <div class="program-copy flex flex-col items-start gap-5">
+              <h3 class="text-title text-blue">{name}</h3>
+              <p class="text-lead text-blue/85">{programs.descriptions[program.id]}</p>
+              <WhatsAppButton lang={lang} message={t.whatsapp.messages[program.messageKey]}>
+                {programs.cta}
+                <span class="sr-only"> ({name})</span>
+              </WhatsAppButton>
+            </div>
+            <div class="program-gallery">
+              <PhotoCarousel
+                gallery={program.id === 'children' ? 'children' : 'teens-adults'}
+                lang={lang}
+              />
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .program-row {
+    display: grid;
+    grid-template-areas: 'copy' 'gallery';
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .program-copy {
+    grid-area: copy;
+  }
+
+  .program-gallery {
+    grid-area: gallery;
+    min-width: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .program-row {
+      grid-template-areas: 'copy gallery';
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    .program-row--reverse {
+      grid-template-areas: 'gallery copy';
+    }
+  }
+</style>

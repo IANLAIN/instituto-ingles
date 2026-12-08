@@ -1,3 +1,4 @@
+import { coursesEn } from './courses-en';
 import type { Dictionary } from './types';
 
 /** English dictionary. `satisfies` makes the check fail on missing or extra keys. */
@@ -17,30 +18,53 @@ export const en = {
     menu: 'Menu',
     home: 'Go to home page',
   },
+  institute: {
+    motto: 'Personalized English for your life since 1994',
+    operatingLicenseLabel: 'Operating License',
+    programLicenseLabel: 'Program License',
+    issuedByLabel: 'Issued by',
+    issuingAuthority: 'Secretariat of Education of Cartago, Valle del Cauca',
+  },
   images: {
     logo: 'Instituto de Inglés logo',
     banner:
-      'Instituto de Inglés: Institution for Teaching English as a Foreign Language. Operating License 0857 - Program License 0858',
+      'Instituto de Inglés emblem alongside the text: Institution for Teaching English as a Foreign Language, Operating License 0857 - Program License 699',
     director: 'Photo of Sandra Baldión Franco, director of Instituto de Inglés',
+  },
+  carousel: {
+    role: 'carousel',
+    slide: 'slide',
+    previous: 'Previous photo',
+    next: 'Next photo',
+    pause: 'Pause automatic rotation',
+    play: 'Resume automatic rotation',
+    goTo: 'Go to photo {number}',
+    labels: {
+      home: 'Instituto de Inglés photos',
+      children: "Children's program photos",
+      'teens-adults': 'Youth and adult program photos',
+    },
+    alts: {
+      home: 'Instituto de Inglés, photo {current} of {total}',
+      children: "Children's class, photo {current} of {total}",
+      'teens-adults': 'Youth and adult class, photo {current} of {total}',
+    },
   },
   pages: {
     home: {
       label: 'Home',
-      title: 'English courses in Cartago',
       description:
-        'English language school. We offer personalized courses for children, teenagers and adults, from beginner A1 to advanced C1, with certification.',
+        'Personalized English for your life since 1994 in Cartago, Valle del Cauca. Courses for children, teenagers and adults from A1 to C1, under Operating License 0857 and Program License 699.',
     },
     courses: {
       label: 'Courses',
-      title: 'English courses from A1 to C1',
       description:
-        'Personalized English courses for children, teenagers and adults in Cartago, from beginner A1 to advanced C1, with certification.',
+        'English courses from basic (A1) to advanced (C1) level for children, teenagers and adults, based on the Common European Framework of Reference (CEFR).',
     },
     contact: {
       label: 'Contact',
-      title: 'Contact',
       description:
-        'Visit us next to the Church of Guadalupe in Cartago, Valle del Cauca, call us or message us on WhatsApp.',
+        'Visit us at Calle 8 Bis # 3A - 52, next to the Church of Guadalupe, Cartago, Valle del Cauca. Call 316 536 5863 or (602) 213 8596, or reach us by email or WhatsApp.',
     },
   },
   notFound: {
@@ -49,74 +73,47 @@ export const en = {
     action: 'Go to the English home page',
   },
   whatsapp: {
-    message: 'Hello, I would like to learn English',
+    messages: {
+      general: 'Hello, I would like to learn English',
+      childrenProgram: "Hello, I would like information about the children's program",
+      youthAdultsProgram: 'Hello, I would like information about the youth and adult program',
+      level: 'Hello, I would like information about level {nivel}',
+      enrollment: 'Hello, I would like to ask about fees, schedules and payment methods',
+    },
     cta: 'Message us on WhatsApp',
+    inquireScheduleFees: 'Ask about fees and schedules on WhatsApp',
     floatLabel: 'Message us!',
     channel: 'on WhatsApp',
   },
   home: {
     hero: { secondaryCta: 'See courses' },
-    offer: {
-      eyebrow: 'What we offer',
-      title: 'English for every stage',
-      items: {
-        audiences: { title: 'Children, teens and adults', text: 'Courses for all ages.' },
-        levels: { title: 'Levels A1 to C1', text: 'From beginner A1 to advanced C1.' },
-        personalized: { title: 'Personalized courses', text: 'Classes adapted to each student.' },
-        certification: { title: 'Certification', text: 'Courses with certification.' },
-      },
+    intro: {
+      title: 'Your future starts now!',
+      subtitle: 'Study English with us',
+      text: 'With over 30 years of experience, we train students through a practical, personalized method tailored to your pace. Learn English to travel, study or advance professionally with dynamic classes and certified teachers.',
     },
-    director: { eyebrow: 'Leadership', title: 'Our director', role: 'Director' },
+    about: {
+      title: 'Who we are',
+      text: 'Since {year} we have taught English in a personalized way, under Operating License {operating} and Program License {program}, based on the Common European Framework of Reference for Languages, levels A1 to C1, and Colombian Technical Standards NTC {ntc1} and {ntc2}.',
+    },
   },
-  courses: {
-    eyebrow: 'Personalized courses',
-    intro:
-      'Courses for children, teenagers and adults, from beginner A1 to advanced C1, with certification.',
-    audiences: {
-      title: 'For all ages',
-      items: { children: 'Children', teens: 'Teenagers', adults: 'Adults' },
-    },
-    levels: {
-      title: 'Levels',
-      intro: 'Levels follow the Common European Framework of Reference for Languages (CEFR).',
-      items: {
-        A1: {
-          name: 'Beginner',
-          description:
-            'Understand and use everyday expressions and basic phrases to introduce yourself, ask simple questions and interact in a simple way.',
-        },
-        A2: {
-          name: 'Elementary',
-          description:
-            'Understand frequently used phrases on familiar topics and communicate in simple, routine tasks.',
-        },
-        B1: {
-          name: 'Intermediate',
-          description:
-            'Understand the main points of familiar topics, handle travel situations and describe experiences, plans and opinions.',
-        },
-        B2: {
-          name: 'Upper intermediate',
-          description:
-            'Understand complex texts and communicate fluently and naturally on a wide range of topics.',
-        },
-        C1: {
-          name: 'Advanced',
-          description:
-            'Understand long, demanding texts and express yourself fluently and precisely in social, academic and professional contexts.',
-        },
-      },
-    },
-    cta: 'Request information',
-    ctaContext: 'about level {level} on WhatsApp',
-  },
+  courses: coursesEn,
   contact: {
-    eyebrow: 'Find us in Cartago',
-    intro: 'Visit us, call us or message us.',
-    address: { title: 'Address', landmark: 'Next to the Church of Guadalupe', action: 'Get directions' },
-    phone: { title: 'Phone', action: 'Call' },
-    whatsapp: { title: 'WhatsApp', action: 'Message' },
-    youtube: { title: 'YouTube', action: 'Watch channel' },
+    directorRole: 'Director',
+    address: {
+      title: 'Address',
+      landmark: 'next to the Church of Guadalupe',
+      action: 'Get directions',
+    },
+    phone: {
+      title: 'Phone',
+      mobileLabel: 'Mobile',
+      landlineLabel: 'Landline',
+      action: 'Call',
+    },
+    emailTitle: 'Email',
+    instagram: { title: 'Instagram', action: 'View profile' },
+    youtubeTitle: 'YouTube',
   },
-  footer: { navTitle: 'Sections', contactTitle: 'Contact', rights: 'All rights reserved.' },
+  footer: { rights: 'All rights reserved.' },
 } satisfies Dictionary;
