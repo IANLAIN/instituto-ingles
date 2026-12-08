@@ -13,7 +13,7 @@ export function whatsappHref(message: string): string {
 
 /** Google Maps search by the street address (no coordinates). */
 export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${address.street}, ${address.city}, ${address.region}, ${address.country}`,
+  `${INSTITUTE.name}, ${address.street}, ${address.city}, ${address.region}, ${address.country}`,
 )}`;
 
 /** Instagram `@handle` derived from the official profile URL. */

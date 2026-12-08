@@ -22,34 +22,44 @@ const t = getDictionary(lang);
     {INSTITUTE.name}
   </h1>
 
-  <div class="w-full bg-white">
-    <Picture
-      src={banner}
-      formats={['avif', 'webp']}
-      fallbackFormat="png"
-      width={1679}
-      height={500}
-      fit="cover"
-      position="center"
-      widths={[640, 960, 1280, 1679]}
-      sizes="(min-width: 1679px) 1679px, 100vw"
-      alt={t.images.banner}
-      loading="eager"
-      fetchpriority="high"
-      class="mx-auto block h-auto w-full max-w-[1679px]"
-    />
+  <div class="container-page pt-[var(--space-2)] sm:pt-6">
+    <div class="overflow-hidden rounded-card border border-blue">
+      <Picture
+        src={banner}
+        formats={['avif', 'webp']}
+        fallbackFormat="png"
+        width={1679}
+        height={440}
+        fit="cover"
+        position="center"
+        widths={[640, 960, 1280, 1679]}
+        sizes="(min-width: 78rem) 78rem, calc(100vw - 2.5rem)"
+        alt={t.images.banner}
+        loading="eager"
+        fetchpriority="high"
+        class="mx-auto block h-auto w-full object-contain"
+      />
+    </div>
   </div>
 
-  <div class="mx-auto w-[90%] max-w-6xl">
-    <PhotoCarousel gallery="home" lang={lang} context="home" />
+  <div class="mx-auto w-[96%] max-w-5xl pt-[var(--space-3)]">
+    <PhotoCarousel gallery="home" lang={lang} context="home" showControls={false} />
   </div>
 
-  <div class="container-page reveal pt-4 pb-10 sm:pt-5 sm:pb-14">
-    <div class="mx-auto flex max-w-sm flex-col items-stretch justify-center gap-3.5 sm:max-w-none sm:flex-row sm:items-center">
-      <WhatsAppButton lang={lang} />
-      <Button href={pathFor('courses', lang)} variant="secondary" icon="arrow-right">
-        {t.home.hero.secondaryCta}
-      </Button>
+  <div class="container-page reveal pt-[var(--space-2)] pb-6 sm:pt-5 sm:pb-10">
+    <div
+      data-home-cta
+      class="mx-auto flex max-w-3xl flex-col items-center gap-2 rounded-card border border-blue/16 bg-white p-2 text-center shadow-card sm:gap-6 sm:p-8"
+    >
+      <h2 class="font-display text-card text-blue sm:text-title">{t.institute.motto}</h2>
+      <div class="flex w-full flex-col items-stretch justify-center gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+        <WhatsAppButton lang={lang} message={t.whatsapp.messages.enrollment}>
+          {t.whatsapp.inquireScheduleFees}
+        </WhatsAppButton>
+        <Button href={pathFor('courses', lang)} variant="secondary" icon="arrow-right">
+          {t.home.hero.secondaryCta}
+        </Button>
+      </div>
     </div>
   </div>
 </section>

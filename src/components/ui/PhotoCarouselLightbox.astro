@@ -1,0 +1,28 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import '../../styles/photo-carousel-lightbox.css';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<dialog class="photo-carousel__dialog" data-carousel-dialog aria-label={t.carousel.zoomDialog}>
+  <button
+    class="photo-carousel__dialog-close"
+    type="button"
+    data-carousel-dialog-close
+    aria-label={t.carousel.closeZoom}
+  >
+    ×
+  </button>
+  <img data-carousel-dialog-image alt="" decoding="async" />
+</dialog>
+
+<script>
+  import '../../scripts/photo-carousel-lightbox';
+</script>

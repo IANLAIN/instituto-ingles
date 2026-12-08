@@ -4,8 +4,7 @@
 }
 
 .photo-carousel--home {
-  --carousel-height: clamp(12.5rem, 45vh, 28.75rem);
-  height: var(--carousel-height);
+  aspect-ratio: 4 / 3;
 }
 
 .photo-carousel--program {
@@ -73,6 +72,17 @@
     opacity var(--duration-carousel) var(--ease-standard);
 }
 
+.photo-carousel--home[data-enhanced='true'] .photo-carousel__track {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
+
+.photo-carousel--home[data-enhanced='true'] .photo-carousel__slide {
+  width: min(96%, 64rem);
+  aspect-ratio: 4 / 3;
+}
+
 .photo-carousel[data-enhanced='true'] .photo-carousel__slide[data-position='active'] {
   z-index: 3;
   transform: translate(-50%, -50%) scale(1);
@@ -96,6 +106,10 @@
   transform: translate(-50%, -50%) scale(0.68);
   opacity: 0;
   pointer-events: none;
+}
+
+.photo-carousel--home .photo-carousel__picture img {
+  object-position: top center;
 }
 
 .photo-carousel[data-simple='true'][data-enhanced='true']

@@ -41,6 +41,9 @@ export const es = {
     pause: 'Pausar el cambio automático',
     play: 'Reanudar el cambio automático',
     goTo: 'Ir a la foto {number}',
+    zoom: 'Ampliar foto: {alt}',
+    zoomDialog: 'Foto ampliada',
+    closeZoom: 'Cerrar foto ampliada',
     labels: {
       home: 'Fotos del Instituto de Inglés',
       children: 'Fotos del programa para niños',

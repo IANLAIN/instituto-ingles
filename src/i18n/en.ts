@@ -39,6 +39,9 @@ export const en = {
     pause: 'Pause automatic rotation',
     play: 'Resume automatic rotation',
     goTo: 'Go to photo {number}',
+    zoom: 'Zoom photo: {alt}',
+    zoomDialog: 'Enlarged photo',
+    closeZoom: 'Close enlarged photo',
     labels: {
       home: 'Instituto de Inglés photos',
       children: "Children's program photos",
@@ -86,7 +89,7 @@ export const en = {
     channel: 'on WhatsApp',
   },
   home: {
-    hero: { secondaryCta: 'See courses' },
+    hero: { secondaryCta: 'View courses' },
     intro: {
       title: 'Your future starts now!',
       subtitle: 'Study English with us',

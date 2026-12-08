@@ -34,16 +34,16 @@ institutodeingles/
 │   ├── assets/images/       # Imágenes institucionales y galerías descubiertas por astro:assets/import.meta.glob
 │   ├── components/
 │   │   ├── layout/          # Cabecera, pie centrado, selector de idioma, metadatos SEO, JSON-LD, favicons y botón flotante
-│   │   ├── ui/              # Primitivas reutilizables: Button, Card, Icon, WhatsAppButton, PhotoCarousel
-│   │   ├── home/            # Bloques de Inicio (HeroSection, IntroSection, AboutSection, ClosingSection)
+│   │   ├── ui/              # Primitivas reutilizables: Button, Card, Icon, WhatsAppButton y piezas del PhotoCarousel
+│   │   ├── home/            # Bloques de Inicio (HeroSection, IntroSection, AboutSection)
 │   │   ├── courses/         # Bloques de Cursos (CoursesHero, ProgramsSection, CourseCard, LevelsGrid, EnrollmentSection)
 │   │   └── contact/         # Bloques de Contacto (DirectorHero y ContactCard en pirámide invertida)
 │   ├── data/                # Fuente única de datos oficiales, galerías, programas, niveles MCER, contactos y rutas
 │   ├── i18n/                # Configuración de idiomas, diccionarios tipados (es/en), detección, rutas y sitemap
 │   ├── layouts/             # BaseLayout (documento HTML + SEO + botón flotante) y PageLayout (Header + main + Footer)
 │   ├── pages/               # Rutas delgadas de Astro (/index, /404, /robots.txt y /[lang]/*)
-│   ├── scripts/             # Módulos TypeScript de cliente mínimos; carrusel solo en sus páginas
-│   ├── styles/              # tokens.css, global.css y estilos aislados del carrusel
+│   ├── scripts/             # Módulos TypeScript de cliente mínimos; carrusel y zoom solo en sus páginas
+│   ├── styles/              # tokens.css, global.css y estilos aislados del carrusel y su diálogo
 │   └── views/               # Composición por página: HomeView, CoursesView, ContactView, RootRedirectView, NotFoundView
 ├── tests/
 │   ├── unit/                # Pruebas unitarias de i18n, rutas, enlaces, íconos estables e higiene del código
@@ -65,10 +65,12 @@ flowchart LR
   Tokens["src/styles/tokens.css"] --> Components
 ```
 
-1. **Datos puros (`src/data/`):** `institute.ts` concentra nombre, año de fundación (`1994`), directora, licencias (`0857` y `699`), normas NTC (`5555` y `5580`), celular, teléfono fijo, correo electrónico, dirección, Instagram, YouTube y la función única de título `formatPageTitle`; `links.ts` deriva `tel:`, `mailto:`, la función única `whatsappHref` (`wa.me`), `@handle` y la búsqueda de Google Maps; `programs.ts` y `courses.ts` enumeran programas oficiales y niveles MCER; `contact.ts` expone las tres tarjetas de Contacto (`getContactCards`) y los enlaces del pie (`getFooterContact`, `getFooterSocials`).
+1. **Datos puros (`src/data/`):** `institute.ts` concentra nombre, año de fundación (`1994`), directora, licencias (`0857` y `699`), normas NTC (`5555` y `5580`), celular, teléfono fijo, correo electrónico, dirección, Instagram, YouTube y la función única de título `formatPageTitle`; `links.ts` deriva `tel:`, `mailto:`, la función única `whatsappHref` (`wa.me`), `@handle` y una búsqueda de Google Maps compuesta con el nombre oficial y la dirección, sin coordenadas; `programs.ts` y `courses.ts` enumeran programas oficiales y niveles MCER; `contact.ts` expone las tres tarjetas de Contacto (`getContactCards`) y los enlaces del pie (`getFooterContact`, `getFooterSocials`).
 2. **Textos (`src/i18n/`):** `es.ts` define la estructura canónica de `Dictionary` (`types.ts`) y `en.ts` la implementa con `satisfies Dictionary`. Si falta o sobra una clave en cualquier idioma, `astro check` falla en compilación.
 3. **Páginas delgadas (`src/pages/`):** cada ruta obtiene `lang` mediante `staticPathsFor(page)` y delega toda la presentación a su vista en `src/views/`.
 4. **Galerías (`src/data/galleries.ts`):** tres `import.meta.glob` ordenan las fotos de Inicio, Niños y Jóvenes/Adultos por nombre. `PhotoCarousel.astro` procesa cada elemento con `astro:assets` (AVIF/WebP, srcset y dimensiones) sin mantener listas de archivos en código.
+
+`HomeView` compone Inicio en este orden: `HeroSection` (banner, carrusel y un único bloque con lema y CTA), `IntroSection` y `AboutSection`. El CTA de matrícula se presenta junto al enlace a Cursos; no hay una segunda llamada a WhatsApp más abajo en la página.
 
 ## Enrutamiento, internacionalización y SEO técnico
 
@@ -89,4 +91,5 @@ flowchart LR
 2. **Favicons en URL estables generados por `scripts/generate-favicons.ts` + Open Graph con `getImage()`:** garantiza URL fijas en la raíz (`/favicon.ico`, `/favicon-*.png`, `/apple-touch-icon.png`, `/site.webmanifest`) exigidas por rastreadores como Google Search sin ampliar `logo_instituto.png`, mientras las imágenes de contenido aprovechan `astro:assets`.
 3. **Configuración de Prettier en `package.json` con `--ignore-path .gitignore`:** reduce archivos de configuración en la raíz sin perder reglas explícitas para `.astro`.
 4. **Menú móvil con mejora progresiva (`data-collapsible` + `max-md:[&:not([hidden])]:inline-flex`):** en escritorio el botón permanece siempre oculto; en móvil con JavaScript colapsa en menú desplegable accesible por teclado (`Escape`, `aria-expanded`, clic exterior), y sin JavaScript los enlaces permanecen visibles.
-5. **Hoja de estilos crítica en línea y precarga de fuentes (`inlineStylesheets: 'always'` + `rel="preload"`):** elimina viajes de red bloqueantes de renderizado y sirve variantes `1x/2x/3x` del logo para pantallas de alta densidad.
+5. **Zoom de galerías con `<dialog>` nativo:** cada diapositiva expone una imagen WebP de resolución original para la vista ampliada. El diálogo bilingüe devuelve el foco a su activador y emite eventos que detienen/reanudan el temporizador; Escape y el fondo permiten cerrarlo. `PhotoCarouselControls.astro` deja ocultables los controles sin desactivar el autoplay.
+6. **Hoja de estilos crítica en línea y precarga de fuentes (`inlineStylesheets: 'always'` + `rel="preload"`):** elimina viajes de red bloqueantes de renderizado y sirve variantes `1x/2x/3x` del logo para pantallas de alta densidad.

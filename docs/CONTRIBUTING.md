@@ -47,8 +47,9 @@ Instrucciones para preparar el entorno en Fedora Linux, ejecutar las herramienta
 ## Galerías fotográficas
 
 - Organiza las imágenes en `src/assets/images/gallery/home/`, `children/` o `teens-adults/`. Usa nombres secuenciales en minúsculas y añade copias sin mover los originales.
-- `src/data/galleries.ts` descubre los archivos automáticamente; `PhotoCarousel.astro` genera variantes modernas con `astro:assets`. Revisa el encuadre 4:3, el texto alternativo bilingüe y los permisos antes de publicar.
+- `src/data/galleries.ts` descubre los archivos automáticamente; `PhotoCarousel.astro` genera variantes modernas con `astro:assets` y usa un diálogo nativo para el zoom. Revisa encuadre, texto alternativo y controles en ambos idiomas; agrega las claves de cierre/zoom a `src/i18n/es.ts` y `src/i18n/en.ts`.
 - Añadir o quitar una foto no requiere editar código. Para los pasos de copia y limpieza consulta [`../AGENTS.md`](../AGENTS.md).
+- El enlace de Maps se deriva de `src/data/institute.ts`; conserva el nombre oficial y la nomenclatura exacta en la consulta y nunca agregues coordenadas no verificadas.
 
 ## Reglas DRY y de limpieza
 
@@ -59,7 +60,7 @@ Instrucciones para preparar el entorno en Fedora Linux, ejecutar las herramienta
 ## Pruebas
 
 - **Unitarias (`tests/unit/`):** validan detección de idioma, mapa de rutas, generación de enlaces oficiales, simetría y uso real de claves de traducción, ausencia de colores fuera de `tokens.css` y límite de tamaño de archivos.
-- **Extremo a extremo (`tests/e2e/`):** validan las 6 rutas localizadas, detección y persistencia de idioma, degradación sin JavaScript en `/`, carruseles (autoplay, pausa, controles, movimiento reducido y galerías), enlaces de contacto, diseño responsive (320 px a 3840 px y móvil horizontal) y WCAG 2.2 AA con `axe-core`.
+- **Extremo a extremo (`tests/e2e/`):** validan las 6 rutas localizadas, detección y persistencia de idioma, degradación sin JavaScript en `/`, orden, enlaces y traducciones del CTA de Inicio, proporción y borde del banner, carruseles (autoplay, pausa, controles, movimiento reducido y galerías), enlaces de contacto, diseño responsive (320 px a 3840 px y móvil horizontal) y WCAG 2.2 AA con `axe-core`.
 
 ## Formato de commits
 

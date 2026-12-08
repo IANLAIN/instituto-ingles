@@ -1,3 +1,6 @@
+export const CAROUSEL_ZOOM_OPEN_EVENT = 'photo-carousel:zoom-open';
+export const CAROUSEL_ZOOM_CLOSE_EVENT = 'photo-carousel:zoom-close';
+
 export interface CarouselState {
   active: number;
   manualPause: boolean;
@@ -7,12 +10,13 @@ export interface CarouselState {
   inView: boolean;
   pageVisible: boolean;
   reduced: boolean;
+  zoomOpen: boolean;
   timer: number | undefined;
 }
 
 interface EventOptions {
   root: HTMLElement;
-  toggle: HTMLButtonElement;
+  toggle: HTMLButtonElement | null;
   motion: MediaQueryList;
   state: CarouselState;
   show: (index: number) => void;
@@ -48,6 +52,14 @@ export function bindCarouselEvents({
       state.focus = root.contains(document.activeElement);
       syncTimer();
     }, 0);
+  });
+  root.addEventListener(CAROUSEL_ZOOM_OPEN_EVENT, () => {
+    state.zoomOpen = true;
+    syncTimer();
+  });
+  root.addEventListener(CAROUSEL_ZOOM_CLOSE_EVENT, () => {
+    state.zoomOpen = false;
+    syncTimer();
   });
   root.addEventListener('pointerdown', (event) => {
     if (event.pointerType !== 'touch') return;
@@ -85,7 +97,7 @@ export function bindCarouselEvents({
   });
   root.querySelector('[data-carousel-previous]')?.addEventListener('click', () => move(-1));
   root.querySelector('[data-carousel-next]')?.addEventListener('click', () => move(1));
-  toggle.addEventListener('click', () => {
+  toggle?.addEventListener('click', () => {
     state.manualPause = !state.manualPause;
     updateToggle();
     syncTimer();

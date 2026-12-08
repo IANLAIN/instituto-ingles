@@ -1,6 +1,5 @@
 ---
 import AboutSection from '../components/home/AboutSection.astro';
-import ClosingSection from '../components/home/ClosingSection.astro';
 import HeroSection from '../components/home/HeroSection.astro';
 import IntroSection from '../components/home/IntroSection.astro';
 import type { Locale } from '../i18n/config';
@@ -17,5 +16,4 @@ const { lang } = Astro.props;
   <HeroSection lang={lang} />
   <IntroSection lang={lang} />
   <AboutSection lang={lang} />
-  <ClosingSection lang={lang} />
 </PageLayout>

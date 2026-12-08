@@ -16,6 +16,7 @@ Guía operativa para modificar este repositorio sin romper su arquitectura, acce
 | Slugs de rutas por idioma (`/es/cursos/`, `/en/courses/`, etc.)                 | `src/data/routes.ts`                                                                                  |
 | Cualquier texto visible, mensaje de WhatsApp, `alt`, `aria` o metadato SEO      | `src/i18n/{es,en}.ts` y `src/i18n/courses-{es,en}.ts`                                                 |
 | Idiomas soportados o idioma por defecto                                         | `src/i18n/config.ts`                                                                                  |
+| Banner, carrusel y CTA unificado de Inicio                                      | `src/components/home/HeroSection.astro` + `src/views/HomeView.astro`                                  |
 | Colores, tipografías, sombras o escala tipográfica fluida                       | `src/styles/tokens.css`                                                                               |
 | Estilos base y utilidades de layout (`container-page`, `section-space`)         | `src/styles/global.css`                                                                               |
 | Logo, banner o fotografía de la directora                                       | `src/assets/images/` (`logo_instituto.png`, `banner_instituto.png`, `sandra.png`)                     |
@@ -30,7 +31,7 @@ Guía operativa para modificar este repositorio sin romper su arquitectura, acce
 
 1. Actualiza el valor correspondiente en `src/data/institute.ts` (`phones.mobile`, `phones.landline`, `email`, `address.*`, `licenses.*`, `instagram` o `youtube`).
 2. Si cambia la referencia de ubicación traducible (por ejemplo, «al lado de la Iglesia de Guadalupe»), actualízala en `contact.address.landmark` dentro de `src/i18n/es.ts` y `src/i18n/en.ts`.
-3. Verifica que `src/data/links.ts` siga generando enlaces limpios sin parámetros de rastreo y ajusta las aserciones correspondientes en `tests/`.
+3. Verifica que `src/data/links.ts` genere la búsqueda de Maps con el nombre oficial y la dirección exacta, sin coordenadas ni parámetros de rastreo, y ajusta las aserciones correspondientes en `tests/`.
 
 ### 2. Editar o agregar un texto en ambos idiomas
 
@@ -58,14 +59,14 @@ Guía operativa para modificar este repositorio sin romper su arquitectura, acce
 
 1. Ubícalo según su alcance: `src/components/ui/` si es genérico, `layout/` si pertenece al armazón global, o `home/`, `courses/`, `contact/` si pertenece a una sección.
 2. Tipa explícitamente `interface Props`, recibe `lang: Locale` cuando necesite traducciones, usa solo clases derivadas de `tokens.css` y mantén el archivo por debajo de ~150 líneas.
-3. Si requiere interacción en el navegador, crea un módulo independiente en `src/scripts/` e impórtalo con `<script>` para preservar el code splitting.
+3. Si requiere interacción en el navegador, crea un módulo independiente en `src/scripts/` e impórtalo con `<script>` para preservar el code splitting. El zoom de galerías usa `photo-carousel-lightbox.ts` y el diálogo nativo reutilizable.
 
 ### 7. Agregar o reemplazar fotos de carrusel
 
 1. Copia las imágenes autorizadas a `src/assets/images/gallery/home/`, `children/` o `teens-adults/` con nombres secuenciales en minúsculas (`home-03.jpg`, `children-06.jpg`). No muevas los originales.
 2. Elimina metadatos personales de las copias y conserva su orientación. El componente `PhotoCarousel.astro` descubre los archivos automáticamente; no edites `src/data/galleries.ts` al añadir o quitar una foto.
 3. Revisa cada foto en su encuadre 4:3. Si una imagen panorámica corta rostros o contenido importante, cambia su punto focal en los datos de imagen y comprueba ambos idiomas; no retoques ni inventes contenido.
-4. Actualiza las pruebas de recuento solo si cambia el conjunto intencional de fotos y verifica la navegación, alternativas, movimiento reducido y degradación sin JavaScript.
+4. Actualiza las pruebas de recuento solo si cambia el conjunto intencional de fotos y verifica controles configurables, zoom con diálogo nativo, foco, alternativas, movimiento reducido y degradación sin JavaScript.
 5. Si ajustas la lógica de carga o el ritmo, modifica `src/scripts/photo-carousel.ts` y su prueba E2E; la transición visual se controla desde `src/styles/tokens.css`.
 
 ## Reglas obligatorias y prohibiciones

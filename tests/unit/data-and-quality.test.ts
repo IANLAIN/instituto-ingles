@@ -58,6 +58,12 @@ describe('official data, links and codebase hygiene', () => {
     expect(instagramHandle).toBe('@institutoinglescartago');
     expect(INSTITUTE.youtube).toBe('https://youtube.com/@institutodeingles3131');
     expect(mapsHref).toContain(encodeURIComponent('Calle 8 Bis # 3A - 52'));
+    expect(mapsHref).toBe(
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        'Instituto de Inglés, Calle 8 Bis # 3A - 52, Cartago, Valle del Cauca, Colombia',
+      )}`,
+    );
+    expect(mapsHref).not.toContain('Cra. 8 Bis #3b-50');
     expect(COURSES).toEqual(['A1', 'A2', 'B1', 'B2', 'C1']);
     expect(PROGRAMS.map((p) => p.id)).toEqual(['children', 'youthAdults']);
     expect(Object.values(GALLERIES).map((images) => images.length)).toEqual([2, 5, 3]);

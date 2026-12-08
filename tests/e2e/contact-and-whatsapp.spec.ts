@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { mapsHref } from '../../src/data/links';
 
 const WA_BASE = 'https://wa.me/573165365863?text=';
 const wa = (msg: string) => `${WA_BASE}${encodeURIComponent(msg)}`;
@@ -69,7 +70,10 @@ test.describe('courses programs/CEFR/enrollment, contact pyramid, footer and Wha
       expect(b2.x).toBeLessThan(b1.x - 20);
     }
 
-    await expect(page.locator('main a[href*="google.com/maps/search/"]')).toBeVisible();
+    await expect(page.locator('main a[href*="google.com/maps/search/"]')).toHaveAttribute(
+      'href',
+      mapsHref,
+    );
     await expect(page.locator('main a[href="tel:+573165365863"]')).toContainText('Celular');
     await expect(page.locator('main a[href="tel:+576022138596"]')).toContainText('Teléfono fijo');
     await expect(page.locator(`main a[href="${IG_URL}"]`)).toBeVisible();
@@ -82,9 +86,7 @@ test.describe('courses programs/CEFR/enrollment, contact pyramid, footer and Wha
     expect(new Set(navY).size).toBe(1);
     await expect(footer).toContainText('Inglés personalizado para tu vida desde 1994');
     await expect(footer.locator('a[href*="wa.me"]')).toHaveCount(0);
-    await expect(footer.locator('a[href*="google.com/maps/search/"]')).toContainText(
-      'Calle 8 Bis # 3A - 52',
-    );
+    await expect(footer.locator('a[href*="google.com/maps/search/"]')).toHaveAttribute('href', mapsHref);
     await expect(footer.locator('a[href="tel:+573165365863"]')).toBeVisible();
     await expect(footer.locator('a[href="tel:+576022138596"]')).toBeVisible();
     await expect(footer.locator('a[href="mailto:instituto.aeiweb@gmail.com"]')).toBeVisible();
