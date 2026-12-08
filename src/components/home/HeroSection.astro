@@ -17,45 +17,43 @@ const { lang } = Astro.props;
 const t = getDictionary(lang);
 ---
 
-<section aria-labelledby="hero-title" class="bg-white">
+<section aria-labelledby="hero-title" class="border-b border-blue/10 bg-blue/4">
   <h1 id="hero-title" class="sr-only">
     {INSTITUTE.name}
   </h1>
 
-  <div class="container-page pt-[var(--space-2)] sm:pt-6">
-    <div class="overflow-hidden rounded-card border border-blue">
-      <Picture
-        src={banner}
-        formats={['avif', 'webp']}
-        fallbackFormat="png"
-        width={1679}
-        height={440}
-        fit="cover"
-        position="center"
-        widths={[640, 960, 1280, 1679]}
-        sizes="(min-width: 78rem) 78rem, calc(100vw - 2.5rem)"
-        alt={t.images.banner}
-        loading="eager"
-        fetchpriority="high"
-        class="mx-auto block h-auto w-full object-contain"
-      />
+  <div class="w-full border-b border-blue/10 bg-white px-2.5 py-1 sm:px-6 sm:py-2" data-hero-banner>
+    <Picture
+      src={banner}
+      formats={['avif', 'webp']}
+      fallbackFormat="png"
+      width={1679}
+      height={440}
+      fit="cover"
+      position="center"
+      widths={[640, 960, 1280, 1679]}
+      sizes="(min-width: 56rem) 56rem, 100vw"
+      alt={t.images.banner}
+      loading="eager"
+      fetchpriority="high"
+      class="mx-auto block h-auto w-full max-w-4xl"
+    />
+  </div>
+
+  <div class="container-page flex flex-col items-center gap-3 py-3 sm:gap-5 sm:py-6">
+    <div class="w-full max-w-[19.25rem] sm:max-w-md lg:max-w-[33rem]">
+      <PhotoCarousel gallery="home" lang={lang} context="home" showControls={false} />
     </div>
-  </div>
 
-  <div class="mx-auto w-[96%] max-w-5xl pt-[var(--space-3)]">
-    <PhotoCarousel gallery="home" lang={lang} context="home" showControls={false} />
-  </div>
-
-  <div class="container-page reveal pt-[var(--space-2)] pb-6 sm:pt-5 sm:pb-10">
     <div
       data-home-cta
-      class="mx-auto flex max-w-3xl flex-col items-center gap-2 rounded-card border border-blue/16 bg-white p-2 text-center shadow-card sm:gap-6 sm:p-8"
+      class="flex w-full max-w-2xl flex-col items-center gap-3 rounded-card border border-blue/16 bg-white px-4 py-3.5 text-center shadow-card sm:gap-4 sm:px-7 sm:py-5"
     >
-      <h2 class="font-display text-card text-blue sm:text-title">{t.institute.motto}</h2>
-      <div class="flex w-full flex-col items-stretch justify-center gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
-        <WhatsAppButton lang={lang} message={t.whatsapp.messages.enrollment}>
-          {t.whatsapp.inquireScheduleFees}
-        </WhatsAppButton>
+      <h2 class="font-display text-card text-blue sm:text-subtitle lg:text-title">
+        {t.institute.motto}
+      </h2>
+      <div class="flex w-full flex-col items-stretch justify-center gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5">
+        <WhatsAppButton lang={lang} />
         <Button href={pathFor('courses', lang)} variant="secondary" icon="arrow-right">
           {t.home.hero.secondaryCta}
         </Button>

@@ -28,8 +28,9 @@ const {
 } = Astro.props;
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-wine text-white shadow-cta hover:bg-wine/90',
-  secondary: 'border-2 border-blue bg-white text-blue hover:bg-blue hover:text-white',
+  primary: 'bg-wine text-white shadow-cta hover:opacity-95 focus-visible:outline-blue',
+  secondary:
+    'border-2 border-blue bg-white text-blue hover:bg-blue hover:text-white focus-visible:outline-wine',
 };
 const external = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
@@ -40,8 +41,9 @@ const external = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
   lang={lang}
   data-locale-link={dataLocaleLink}
   class:list={[
-    'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pill px-6 py-3 text-center font-bold',
-    'transition duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+    'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-pill px-5 py-2.5 text-center font-bold sm:min-h-12 sm:px-6 sm:py-3',
+    'transition-[transform,opacity,background-color,color] duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:-translate-y-0.5 active:translate-y-0',
+    'motion-reduce:transition-none motion-reduce:hover:translate-y-0',
     variants[variant],
     className,
   ]}

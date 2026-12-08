@@ -5,6 +5,8 @@ test.describe('photo carousels', () => {
     await page.goto('/es/cursos/');
     const children = page.locator('[data-photo-carousel][data-gallery="children"]');
     const teens = page.locator('[data-photo-carousel][data-gallery="teens-adults"]');
+    await expect(children).toHaveAttribute('data-mode', 'coverflow');
+    await expect(teens).toHaveAttribute('data-mode', 'coverflow');
     await expect(children.locator('[data-carousel-slide]')).toHaveCount(5);
     await expect(teens.locator('[data-carousel-slide]')).toHaveCount(3);
     await expect(children.locator('picture source[type="image/avif"]').first()).toHaveAttribute(
@@ -13,12 +15,14 @@ test.describe('photo carousels', () => {
     );
     await expect(children.locator('img').first()).toHaveAttribute('srcset', /w/);
     await page.goto('/es/');
-    await expect(
-      page.locator('[data-photo-carousel][data-gallery="home"] [data-carousel-slide]'),
-    ).toHaveCount(2);
+    const home = page.locator('[data-photo-carousel][data-gallery="home"]');
+    await expect(home).toHaveAttribute('data-mode', 'duo');
+    await expect(home.locator('[data-carousel-slide]')).toHaveCount(2);
   });
 
-  test('keeps active coverflow frames at a 4:3 aspect ratio', async ({ page }) => {
+  test('keeps active frames at an exact 4:3 aspect ratio across mobile and desktop', async ({
+    page,
+  }) => {
     for (const viewport of [
       { width: 375, height: 667 },
       { width: 1440, height: 900 },
@@ -36,6 +40,7 @@ test.describe('photo carousels', () => {
   });
 
   test('eagerly loads only the active photo and its next slide when in view', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 680 });
     await page.goto('/es/cursos/');
     const children = page.locator('[data-photo-carousel][data-gallery="children"]');
     const teens = page.locator('[data-photo-carousel][data-gallery="teens-adults"]');
@@ -46,29 +51,43 @@ test.describe('photo carousels', () => {
     await expect(children.locator('img').nth(2)).toHaveAttribute('loading', 'lazy');
   });
 
-  test('advances on a 3-second cycle, pauses, and resumes on request', async ({ page }) => {
-    await page.goto('/es/cursos/');
-    const carousel = page.locator('[data-photo-carousel][data-gallery="children"]');
-    await carousel.scrollIntoViewIfNeeded();
+  test('cycles infinitely every 3 seconds with Playwright simulated clock on Home and Courses', async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/es/');
+
+    const home = page.locator('[data-photo-carousel][data-gallery="home"]');
+    await expect(home).toHaveAttribute('data-active-index', '0');
+
+    await page.clock.fastForward(2900);
+    await expect(home).toHaveAttribute('data-active-index', '0');
+    await page.clock.fastForward(150);
+    await expect(home).toHaveAttribute('data-active-index', '1');
+    await page.clock.fastForward(3000);
+    await expect(home).toHaveAttribute('data-active-index', '0');
+
+    // Discrete keyboard-accessible pause button on Home pauses and resumes
+    const homeToggle = home.locator('[data-carousel-toggle]');
+    await homeToggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(homeToggle).toHaveAttribute('aria-pressed', 'true');
+    await homeToggle.evaluate((btn: HTMLButtonElement) => btn.blur());
+    await page.clock.fastForward(6000);
+    await expect(home).toHaveAttribute('data-active-index', '0');
+
+    await homeToggle.click();
+    await expect(homeToggle).toHaveAttribute('aria-pressed', 'false');
+    await homeToggle.evaluate((btn: HTMLButtonElement) => btn.blur());
     await page.mouse.move(0, 0);
-    await expect.poll(() => carousel.getAttribute('data-active-index'), { timeout: 4500 }).not.toBe('0');
-    const toggle = carousel.locator('[data-carousel-toggle]');
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    const stoppedAt = await carousel.getAttribute('data-active-index');
-    if (stoppedAt === null) throw new Error('Carousel is missing its active slide index');
-    await page.waitForTimeout(3200);
-    await expect(carousel).toHaveAttribute('data-active-index', stoppedAt);
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    await toggle.evaluate((button: HTMLButtonElement) => button.blur());
-    await page.mouse.move(0, 0);
-    await expect
-      .poll(() => carousel.getAttribute('data-active-index'), { timeout: 5000 })
-      .not.toBe(stoppedAt);
+    await page.clock.fastForward(3000);
+    await expect(home).toHaveAttribute('data-active-index', '1');
   });
 
-  test('supports buttons, indicators and keyboard arrows', async ({ page }) => {
+  test('supports buttons, indicators, keyboard arrows and touch swipe without opening zoom', async ({
+    page,
+  }) => {
     await page.goto('/es/cursos/');
     const carousel = page.locator('[data-photo-carousel][data-gallery="children"]');
     await carousel.scrollIntoViewIfNeeded();
@@ -79,9 +98,28 @@ test.describe('photo carousels', () => {
     await carousel.focus();
     await page.keyboard.press('ArrowLeft');
     await expect(carousel).toHaveAttribute('data-active-index', '2');
+
+    // Horizontal touch swipe advances slide and does not accidentally open lightbox
+    await carousel.dispatchEvent('pointerdown', {
+      pointerType: 'touch',
+      pointerId: 3,
+      clientX: 260,
+      clientY: 120,
+    });
+    await carousel.dispatchEvent('pointerup', {
+      pointerType: 'touch',
+      pointerId: 3,
+      clientX: 160,
+      clientY: 124,
+    });
+    await expect(carousel).toHaveAttribute('data-active-index', '3');
+    await expect(carousel.locator('[data-carousel-dialog]')).toBeHidden();
   });
 
-  test('does not autoplay with reduced motion but keeps manual controls', async ({ page }) => {
+  test('does not autoplay or use 3D under prefers-reduced-motion with simulated clock', async ({
+    page,
+  }) => {
+    await page.clock.install();
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/es/cursos/');
     const carousel = page.locator('[data-photo-carousel][data-gallery="children"]');
@@ -89,7 +127,7 @@ test.describe('photo carousels', () => {
     await expect(carousel).toHaveAttribute('data-reduced-motion', 'true');
     await expect(carousel.locator('[data-carousel-toggle]')).toBeDisabled();
     await expect(carousel.locator('[data-carousel-track]')).toHaveCSS('perspective', 'none');
-    await page.waitForTimeout(3200);
+    await page.clock.fastForward(9000);
     await expect(carousel).toHaveAttribute('data-active-index', '0');
     await carousel.locator('[data-carousel-next]').click();
     await expect(carousel).toHaveAttribute('data-active-index', '1');
@@ -118,11 +156,11 @@ test.describe('photo carousels', () => {
   test.describe('with JavaScript disabled', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('keeps a horizontally scrollable photo row', async ({ page }) => {
+    test('keeps a horizontally scrollable photo row without hidden slides', async ({ page }) => {
       await page.goto('/es/');
       const carousel = page.locator('[data-photo-carousel][data-gallery="home"]');
       await expect(carousel.locator('[data-carousel-slide]')).toHaveCount(2);
-      await expect(carousel.locator('[data-carousel-controls]')).toBeHidden();
+      await expect(carousel.locator('[data-carousel-toggle]')).toBeHidden();
       await expect(carousel.locator('[data-carousel-track]')).toHaveCSS('overflow-x', 'auto');
     });
   });

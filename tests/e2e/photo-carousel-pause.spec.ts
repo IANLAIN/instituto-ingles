@@ -1,75 +1,89 @@
 import { expect, test } from '@playwright/test';
 
-declare global {
-  interface Window {
-    __carouselIntervals: Map<number, number>;
-  }
-}
-
-test('keeps one 3000 ms timer and clears it for interaction and visibility pauses', async ({ page }) => {
-  await page.addInitScript(() => {
-    const active = new Map<number, number>();
-    window.__carouselIntervals = active;
-    const setInterval = window.setInterval.bind(window);
-    const clearInterval = window.clearInterval.bind(window);
-
-    window.setInterval = ((handler: TimerHandler, timeout?: number) => {
-      const id = setInterval(handler, timeout);
-      active.set(id, timeout ?? 0);
-      return id;
-    }) as typeof window.setInterval;
-    window.clearInterval = ((id?: number) => {
-      if (id !== undefined) active.delete(id);
-      clearInterval(id);
-    }) as typeof window.clearInterval;
-  });
-
-  await page.setViewportSize({ width: 1280, height: 480 });
+test('pauses for pointer, focus, touch, zoom, off-screen and hidden tab, and always resumes (simulated clock)', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.setViewportSize({ width: 1280, height: 520 });
   await page.goto('/es/cursos/');
-  const carousel = page.locator('[data-photo-carousel][data-gallery="children"]');
-  const activeIntervals = () => page.evaluate(() => [...window.__carouselIntervals.values()]);
-  const expectIntervals = (intervals: number[]) => expect.poll(activeIntervals).toEqual(intervals);
 
+  const carousel = page.locator('[data-photo-carousel][data-gallery="children"]');
   await carousel.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
-  await expectIntervals([3000]);
+  await expect(carousel).toHaveAttribute('data-active-index', '0');
 
+  // 0. Baseline 3-second advance
+  await page.clock.fastForward(3000);
+  await expect(carousel).toHaveAttribute('data-active-index', '1');
+
+  // 1. Mouse hover pauses; pointerleave resumes
   await carousel.hover();
-  await expectIntervals([]);
+  await page.clock.fastForward(6000);
+  await expect(carousel).toHaveAttribute('data-active-index', '1');
   await page.mouse.move(0, 0);
-  await expectIntervals([3000]);
+  await page.clock.fastForward(3000);
+  await expect(carousel).toHaveAttribute('data-active-index', '2');
 
+  // 2. Focus pauses; blur resumes synchronously
   await carousel.focus();
-  await expectIntervals([]);
-  await carousel.evaluate((element) => (element as HTMLElement).blur());
-  await expectIntervals([3000]);
+  await page.clock.fastForward(6000);
+  await expect(carousel).toHaveAttribute('data-active-index', '2');
+  await carousel.evaluate((el) => (el as HTMLElement).blur());
+  await page.clock.fastForward(3000);
+  await expect(carousel).toHaveAttribute('data-active-index', '3');
 
+  // 3. Touch pauses (and touch pointerenter never sticks hover); pointerup resumes
+  await carousel.dispatchEvent('pointerenter', { pointerType: 'touch' });
   await carousel.dispatchEvent('pointerdown', {
     pointerType: 'touch',
     pointerId: 7,
     clientX: 120,
+    clientY: 100,
   });
-  await expectIntervals([]);
+  await page.clock.fastForward(6000);
+  await expect(carousel).toHaveAttribute('data-active-index', '3');
   await carousel.dispatchEvent('pointerup', {
     pointerType: 'touch',
     pointerId: 7,
     clientX: 120,
+    clientY: 100,
   });
-  await expectIntervals([3000]);
+  await page.clock.fastForward(3000);
+  await expect(carousel).toHaveAttribute('data-active-index', '4');
 
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expectIntervals([]);
+  // 4. Off-screen pauses; scrolling back into view resumes (wrapping 4 -> 0)
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
+  );
+  await expect
+    .poll(async () => {
+      const box = await carousel.boundingBox();
+      return (box?.y ?? 0) + (box?.height ?? 0) < 0;
+    })
+    .toBe(true);
+  await page.clock.fastForward(6000);
+  await expect(carousel).toHaveAttribute('data-active-index', '4');
   await carousel.scrollIntoViewIfNeeded();
-  await expectIntervals([3000]);
+  await expect
+    .poll(async () => {
+      const box = await carousel.boundingBox();
+      return (box?.y ?? 9999) < 520;
+    })
+    .toBe(true);
+  await page.clock.fastForward(3000);
+  await expect(carousel).toHaveAttribute('data-active-index', '0');
 
+  // 5. Hidden tab pauses; visible tab resumes
   await page.evaluate(() => {
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
     document.dispatchEvent(new Event('visibilitychange'));
   });
-  await expectIntervals([]);
+  await page.clock.fastForward(6000);
+  await expect(carousel).toHaveAttribute('data-active-index', '0');
   await page.evaluate(() => {
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
     document.dispatchEvent(new Event('visibilitychange'));
   });
-  await expectIntervals([3000]);
+  await page.clock.fastForward(3000);
+  await expect(carousel).toHaveAttribute('data-active-index', '1');
 });

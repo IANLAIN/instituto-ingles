@@ -53,6 +53,5 @@ export const coursesEs = {
       photo: 'Una foto a color tamaño carné.',
       form: 'Diligenciar el formulario de matrícula en el instituto.',
     },
-    cta: 'Consulta valores, horarios y formas de pago',
   },
 };

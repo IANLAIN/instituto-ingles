@@ -12,10 +12,15 @@ const { intro } = getDictionary(lang).home;
 
 <section aria-labelledby="intro-title" class="section-space reveal bg-blue text-white">
   <div class="container-page flex flex-col items-center gap-4 text-center">
-    <h2 id="intro-title" class="text-title text-white">
+    <span aria-hidden="true" data-reveal-item class="h-1 w-14 rounded-pill bg-white/35"></span>
+    <h2 id="intro-title" data-reveal-item class="text-title text-white">
       {intro.title}
     </h2>
-    <p class="font-display text-card text-white/90">{intro.subtitle}</p>
-    <p class="text-lead max-w-3xl pt-1 text-white/90">{intro.text}</p>
+    <p data-reveal-item class="font-display text-subtitle text-white/92">
+      {intro.subtitle}
+    </p>
+    <p data-reveal-item class="text-lead max-w-3xl pt-1 text-white/90">
+      {intro.text}
+    </p>
   </div>
 </section>

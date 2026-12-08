@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const t = getDictionary(lang);
 ---
 
-<section aria-labelledby="director-name" class="section-space reveal bg-blue text-white">
+<section aria-labelledby="director-name" class="section-space bg-blue text-white">
   <div class="container-page flex flex-col items-center justify-center gap-7 text-center md:flex-row md:gap-10 md:text-left">
     <Picture
       src={sandra}
@@ -24,10 +24,10 @@ const t = getDictionary(lang);
       loading="eager"
       fetchpriority="high"
       alt={t.images.director}
-      class="aspect-square w-44 shrink-0 rounded-card border-4 border-white/25 object-cover shadow-card md:w-52"
+      class="aspect-square w-44 shrink-0 rounded-card border-4 border-white/25 object-cover shadow-gallery md:w-52"
     />
     <div class="flex flex-col gap-2">
-      <p class="eyebrow text-white/80">{t.contact.directorRole}</p>
+      <p class="eyebrow text-white/85">{t.contact.directorRole}</p>
       <h1 id="director-name" class="text-hero text-white">
         {INSTITUTE.director}
       </h1>

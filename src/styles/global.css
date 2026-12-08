@@ -5,17 +5,10 @@
 
 @layer base {
   html {
-    font-size: clamp(100%, 0.6rem + 0.35vw, 137.5%);
-    scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    font-size: clamp(100%, 0.95rem + 0.16vw, 112.5%);
+    scroll-padding-top: 5.25rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 
   body {
@@ -47,7 +40,7 @@
 
 @utility container-page {
   width: 100%;
-  max-width: 78rem;
+  max-width: var(--container-max);
   margin-inline: auto;
   padding-left: max(var(--space-gutter), env(safe-area-inset-left));
   padding-right: max(var(--space-gutter), env(safe-area-inset-right));
@@ -63,19 +56,39 @@
 
 @utility reveal {
   transition:
-    opacity 480ms var(--ease-standard),
-    transform 480ms var(--ease-standard);
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+
+  & [data-reveal-item] {
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
+    transition-delay: calc(var(--reveal-index, 0) * 65ms);
+  }
+
   &[data-reveal='pending'] {
-    transform: translateY(0.75rem);
+    transform: translate3d(0, 0.85rem, 0);
     opacity: 0;
   }
-  &[data-reveal='visible'] {
-    transform: translateY(0);
+
+  &[data-reveal='pending'] [data-reveal-item] {
+    transform: translate3d(0, 0.65rem, 0);
+    opacity: 0;
+  }
+
+  &[data-reveal='visible'],
+  &[data-reveal='visible'] [data-reveal-item] {
+    transform: translate3d(0, 0, 0);
     opacity: 1;
   }
-  @media (prefers-reduced-motion: reduce) {
+
+  @media (prefers-reduced-motion: reduce), print {
     transition: none;
-    &[data-reveal='pending'] {
+    & [data-reveal-item] {
+      transition: none;
+    }
+    &[data-reveal='pending'],
+    &[data-reveal='pending'] [data-reveal-item] {
       transform: none;
       opacity: 1;
     }
@@ -83,18 +96,16 @@
 }
 
 @utility card-interactive {
-  transition:
-    transform var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) ease;
-  &:hover {
-    transform: translateY(-0.25rem);
-    box-shadow: var(--shadow-card);
-    border-color: color-mix(in oklab, var(--color-blue) 42%, transparent);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--duration-normal) var(--ease-standard);
+  &:hover,
+  &:focus-within {
+    transform: translate3d(0, -0.25rem, 0);
   }
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-    &:hover {
+    &:hover,
+    &:focus-within {
       transform: none;
     }
   }

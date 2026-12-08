@@ -20,6 +20,9 @@ const { lang, sectionLabel, description, alternates, noindex } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      document.documentElement.dataset.js = 'true';
+    </script>
     <SeoHead
       lang={lang}
       sectionLabel={sectionLabel}

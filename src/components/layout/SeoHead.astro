@@ -25,6 +25,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
 const canonical = absolute(Astro.url.pathname);
 const ogImage = await getImage({ src: banner, width: 1200, format: 'jpg' });
 const ogImageUrl = absolute(ogImage.src);
+const isRootRedirect = Astro.url.pathname === '/';
 ---
 
 <title>{fullTitle}</title>
@@ -54,7 +55,11 @@ const ogImageUrl = absolute(ogImage.src);
 <meta property="og:image:alt" content={t.images.banner} />
 <meta name="twitter:card" content="summary_large_image" />
 
-<link rel="preload" href={nunitoLatin} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+{!isRootRedirect && (
+  <>
+    <link rel="preload" href={nunitoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+  </>
+)}
 <Favicons />
 {!noindex && <StructuredData lang={lang} image={ogImageUrl} />}

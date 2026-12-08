@@ -2,6 +2,7 @@
 import { PROGRAMS } from '../../data/programs';
 import type { Locale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
+import Icon from '../ui/Icon.astro';
 import PhotoCarousel from '../ui/PhotoCarousel.astro';
 import WhatsAppButton from '../ui/WhatsAppButton.astro';
 
@@ -14,26 +15,31 @@ const t = getDictionary(lang);
 const { programs } = t.courses;
 ---
 
-<section aria-labelledby="programs-title" class="section-space reveal bg-white text-blue">
-  <div class="container-page flex flex-col gap-8 sm:gap-10">
+<section aria-labelledby="programs-title" class="section-space bg-white text-blue">
+  <div class="container-page flex flex-col gap-10 sm:gap-12">
     <h2 id="programs-title" class="text-title text-center text-blue">
       {programs.title}
     </h2>
 
-    <ul class="program-list mx-auto flex w-full max-w-6xl flex-col gap-10 md:gap-16">
+    <ul class="mx-auto flex w-full max-w-6xl flex-col gap-12 md:gap-16">
       {PROGRAMS.map((program, index) => {
         const name = programs.items[program.id];
         return (
-          <li class:list={['program-row', index === 1 && 'program-row--reverse']}>
-            <div class="program-copy flex flex-col items-start gap-5">
-              <h3 class="text-title text-blue">{name}</h3>
-              <p class="text-lead text-blue/85">{programs.descriptions[program.id]}</p>
+          <li class:list={['program-row reveal', index === 1 && 'program-row--reverse']}>
+            <div data-reveal-item class="program-copy flex flex-col items-start gap-4 sm:gap-5">
+              <div class="flex items-center gap-3.5">
+                <span class="grid size-11 shrink-0 place-items-center rounded-sm bg-blue text-white">
+                  <Icon name={program.icon} class="size-5.5" />
+                </span>
+                <h3 class="text-subtitle sm:text-title text-blue">{name}</h3>
+              </div>
+              <p class="text-lead text-blue/88">{programs.descriptions[program.id]}</p>
               <WhatsAppButton lang={lang} message={t.whatsapp.messages[program.messageKey]}>
                 {programs.cta}
                 <span class="sr-only"> ({name})</span>
               </WhatsAppButton>
             </div>
-            <div class="program-gallery">
+            <div data-reveal-item class="program-gallery">
               <PhotoCarousel
                 gallery={program.id === 'children' ? 'children' : 'teens-adults'}
                 lang={lang}
@@ -52,7 +58,7 @@ const { programs } = t.courses;
     grid-template-areas: 'copy' 'gallery';
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: clamp(1.5rem, 4vw, 3rem);
+    gap: clamp(1.5rem, 3.5vw, 2.75rem);
   }
 
   .program-copy {
@@ -67,11 +73,12 @@ const { programs } = t.courses;
   @media (min-width: 48rem) {
     .program-row {
       grid-template-areas: 'copy gallery';
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     }
 
     .program-row--reverse {
       grid-template-areas: 'gallery copy';
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     }
   }
 </style>

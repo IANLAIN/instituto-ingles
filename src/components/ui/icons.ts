@@ -8,6 +8,10 @@ export const ICONS = {
   menu: { paths: ['M4 6h16M4 12h16M4 18h16'] },
   close: { paths: ['M18 6 6 18M6 6l12 12'] },
   'arrow-right': { paths: ['M5 12h14M12 5l7 7-7 7'] },
+  'chevron-left': { paths: ['m15 18-6-6 6-6'] },
+  'chevron-right': { paths: ['m9 18 6-6-6-6'] },
+  pause: { paths: ['M9 5v14M15 5v14'] },
+  play: { fill: true, paths: ['m8 5 12 7-12 7z'] },
   globe: {
     paths: [
       'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z',

@@ -2,6 +2,10 @@ import type { ImageMetadata } from 'astro';
 
 export type GalleryId = 'home' | 'children' | 'teens-adults';
 
+/**
+ * Optional sharp crop gravity per photo stem (e.g. `'north'`, `'east'`, `'attention'`)
+ * when a non-4:3 photo needs off-center framing.
+ */
 const focalPoints: Readonly<Record<string, string>> = {};
 
 function sortedImages(modules: Record<string, { default: ImageMetadata }>): ImageMetadata[] {
@@ -11,8 +15,9 @@ function sortedImages(modules: Record<string, { default: ImageMetadata }>): Imag
 }
 
 export function focalPoint(image: ImageMetadata): string {
-  const filename = image.src.split('/').at(-1) ?? '';
-  return focalPoints[filename] ?? 'center';
+  const filename = (image.src.split('/').at(-1) ?? '').split('?')[0] ?? '';
+  const stem = /^([a-z]+(?:-[a-z]+)*-\d+)/.exec(filename)?.[1] ?? filename;
+  return focalPoints[stem] ?? 'center';
 }
 
 export const GALLERIES = {

@@ -35,7 +35,7 @@ test.describe('courses programs/CEFR/enrollment, contact pyramid, footer and Wha
     await expect(page.locator('main ol > li')).toHaveCount(3);
     await expect(
       page.locator(`main a[href="${wa('Hola, quiero consultar valores, horarios y formas de pago')}"]`),
-    ).toContainText('Consulta valores, horarios y formas de pago');
+    ).toContainText('Consulta valores y horarios por WhatsApp');
 
     await page.goto('/en/courses/');
     await expect(

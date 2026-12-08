@@ -55,6 +55,5 @@ export const coursesEn = {
       photo: 'One passport-size color photo.',
       form: 'Complete the enrollment form at the institute.',
     },
-    cta: 'Ask about fees, schedules and payment methods',
   },
 } satisfies Dictionary['courses'];

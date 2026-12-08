@@ -29,21 +29,26 @@ const ALL_ROUTES = [
   },
 ] as const;
 
-function trackConsoleErrors(page: Page): string[] {
-  const errors: string[] = [];
+function trackConsoleAndNetworkIssues(page: Page): string[] {
+  const issues: string[] = [];
   page.on('console', (msg) => {
-    if (msg.type() === 'error') errors.push(msg.text());
+    if (msg.type() === 'error' || msg.type() === 'warning') {
+      issues.push(`${msg.type()}: ${msg.text()}`);
+    }
   });
-  page.on('pageerror', (err) => errors.push(err.message));
-  return errors;
+  page.on('pageerror', (err) => issues.push(`pageerror: ${err.message}`));
+  page.on('response', (res) => {
+    if (res.status() >= 400) issues.push(`http ${String(res.status())}: ${res.url()}`);
+  });
+  return issues;
 }
 
 test.describe('routes, titles, favicons, structured data and i18n behavior', () => {
   for (const route of ALL_ROUTES) {
-    test(`renders ${route.path} with exact title, OG, favicons, JSON-LD and zero console errors`, async ({
+    test(`renders ${route.path} with exact title, OG, favicons, JSON-LD and zero console/network issues`, async ({
       page,
     }) => {
-      const errors = trackConsoleErrors(page);
+      const errors = trackConsoleAndNetworkIssues(page);
       await page.setViewportSize({ width: 1440, height: 900 });
       const response = await page.goto(route.path);
       expect(response?.status()).toBe(200);

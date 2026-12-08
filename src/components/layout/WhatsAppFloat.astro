@@ -19,22 +19,23 @@ const t = getDictionary(lang);
   class="wa-float group fixed z-50 flex items-center gap-2.5 font-bold sm:gap-3"
   data-whatsapp-float
 >
-  <span class="wa-label rounded-pill border-2 border-blue/18 bg-white px-3.5 py-1.5 text-xs text-blue shadow-card sm:px-4 sm:py-2 sm:text-sm">
+  <span class="wa-label hidden rounded-pill border border-blue/20 bg-white px-4 py-2 text-sm text-blue shadow-card sm:inline-block">
     {t.whatsapp.floatLabel}
   </span>
+  <span class="sr-only sm:hidden">{t.whatsapp.floatLabel}</span>
   <span class="sr-only">
     {' '}
     {t.whatsapp.channel} {t.a11y.newTab}
   </span>
   <span class="wa-icon relative grid size-13 shrink-0 place-items-center rounded-pill bg-wine text-white shadow-cta sm:size-14">
-    <Icon name="whatsapp" class="relative size-6.5 sm:size-7.5" />
+    <Icon name="whatsapp" class="relative size-6.5 sm:size-7" />
   </span>
 </a>
 
 <style>
   .wa-float {
-    right: max(1.15rem, calc(env(safe-area-inset-right) + 0.65rem));
-    bottom: max(1.15rem, calc(env(safe-area-inset-bottom) + 0.65rem));
+    right: max(1rem, calc(env(safe-area-inset-right) + 0.65rem));
+    bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.65rem));
     border-radius: var(--radius-pill);
   }
 
@@ -50,12 +51,12 @@ const t = getDictionary(lang);
     inset: 0;
     border-radius: inherit;
     background: var(--color-wine);
-    animation: wa-pulse 2.4s ease-out infinite;
+    animation: wa-pulse 2.4s var(--ease-out) infinite;
   }
 
   .wa-icon,
   .wa-label {
-    transition: transform 200ms ease;
+    transition: transform var(--duration-fast) var(--ease-standard);
   }
 
   .wa-label {
@@ -70,7 +71,7 @@ const t = getDictionary(lang);
   .wa-float:hover .wa-label,
   .wa-float:focus-visible .wa-label {
     animation: none;
-    transform: translateX(-0.2rem);
+    transform: translate3d(-0.2rem, 0, 0);
   }
 
   @keyframes wa-pulse {
@@ -89,13 +90,13 @@ const t = getDictionary(lang);
     0%,
     76%,
     100% {
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
     }
     84% {
-      transform: translateX(-0.25rem);
+      transform: translate3d(-0.25rem, 0, 0);
     }
     92% {
-      transform: translateX(0.08rem);
+      transform: translate3d(0.08rem, 0, 0);
     }
   }
 

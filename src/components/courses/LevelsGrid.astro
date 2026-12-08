@@ -17,16 +17,19 @@ const { cefr } = getDictionary(lang).courses;
   class="section-space reveal border-y border-blue/12 bg-blue/4 text-blue"
 >
   <div class="container-page flex flex-col gap-8 sm:gap-10">
-    <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
+    <div data-reveal-item class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
       <h2 id="levels-title" class="text-title text-blue">
         {cefr.title}
       </h2>
-      <p class="text-lead text-blue/85">{cefr.intro}</p>
+      <p class="text-lead text-blue/88">{cefr.intro}</p>
     </div>
 
     <ul class="grid gap-6 md:grid-cols-4 md:auto-rows-fr lg:grid-cols-6">
       {COURSES.map((level) => (
-        <li class="md:col-span-2 md:last:col-start-2 lg:last:col-start-auto lg:nth-[4]:col-start-2">
+        <li
+          data-reveal-item
+          class="md:col-span-2 md:last:col-start-2 lg:last:col-start-auto lg:nth-[4]:col-start-2"
+        >
           <CourseCard lang={lang} level={level} />
         </li>
       ))}

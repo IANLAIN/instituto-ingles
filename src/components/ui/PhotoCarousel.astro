@@ -17,15 +17,26 @@ interface Props {
 const { gallery, lang, context = 'program', showControls = true } = Astro.props;
 const t = getDictionary(lang);
 const images = GALLERIES[gallery];
-const isSimple = images.length < 3;
+const count = images.length;
+const mode = count >= 3 ? 'coverflow' : count === 2 ? 'duo' : 'single';
+const isSimple = count < 3;
 const imageWidths = [320, 480, 640, 800, 960];
+
 const slides = await Promise.all(
   images.map(async (image, index) => ({
     image,
     index,
+    position:
+      index === 0
+        ? 'active'
+        : count >= 3 && index === 1
+          ? 'right'
+          : count >= 3 && index === count - 1
+            ? 'left'
+            : 'hidden',
     alt: format(t.carousel.alts[gallery], {
       current: String(index + 1),
-      total: String(images.length),
+      total: String(count),
     }),
     zoomSrc: (
       await getImage({
@@ -42,86 +53,65 @@ const slides = await Promise.all(
 <section
   class:list={['photo-carousel', `photo-carousel--${context}`]}
   data-photo-carousel
-  data-enhanced="true"
   data-gallery={gallery}
   data-context={context}
-  data-simple={isSimple}
+  data-mode={mode}
+  data-simple={String(isSimple)}
   data-active-index="0"
   data-play-label={t.carousel.play}
   data-pause-label={t.carousel.pause}
-  tabindex="0"
+  tabindex={count > 1 ? '0' : undefined}
   aria-label={t.carousel.labels[gallery]}
   aria-roledescription={t.carousel.role}
 >
-  <ul class="photo-carousel__track" data-carousel-track>
-    {slides.map(({ image, index, alt, zoomSrc }) => (
-      <li
-        class="photo-carousel__slide"
-        data-carousel-slide
-        data-slide-index={index}
-        data-zoom-src={zoomSrc}
-        data-position={index === 0 ? 'active' : 'hidden'}
-        aria-roledescription={t.carousel.slide}
-        aria-label={`${index + 1} / ${images.length}`}
-      >
-        <a
-          href={zoomSrc}
-          class="photo-carousel__zoom-trigger"
-          data-carousel-zoom
-          aria-label={format(t.carousel.zoom, { alt })}
+  <div class="photo-carousel__viewport">
+    <ul class="photo-carousel__track" data-carousel-track>
+      {slides.map(({ image, index, position, alt, zoomSrc }) => (
+        <li
+          class="photo-carousel__slide"
+          data-carousel-slide
+          data-slide-index={index}
+          data-zoom-src={zoomSrc}
+          data-position={position}
+          aria-roledescription={t.carousel.slide}
+          aria-label={`${String(index + 1)} / ${String(count)}`}
         >
-          <Picture
-            src={image}
-            formats={['avif', 'webp']}
-            fallbackFormat="jpeg"
-            width={800}
-            height={600}
-            widths={imageWidths}
-            sizes="(max-width: 768px) 80vw, 40vw"
-            fit="cover"
-            position={focalPoint(image)}
-            alt={alt}
-            loading={context === 'home' && index === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-            class="photo-carousel__picture"
-          />
-        </a>
-      </li>
-    ))}
-  </ul>
+          <a
+            href={zoomSrc}
+            class="photo-carousel__zoom-trigger"
+            data-carousel-zoom
+            aria-label={format(t.carousel.zoom, { alt })}
+          >
+            <Picture
+              src={image}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpeg"
+              width={800}
+              height={600}
+              widths={imageWidths}
+              sizes={
+                context === 'home' ? '(max-width: 640px) 86vw, 34rem' : '(max-width: 768px) 78vw, 34vw'
+              }
+              fit="cover"
+              position={focalPoint(image)}
+              alt={alt}
+              loading={context === 'home' && index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="photo-carousel__picture"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
 
-  <PhotoCarouselControls lang={lang} count={images.length} showControls={showControls} />
+    {!showControls && count > 1 && (
+      <PhotoCarouselControls lang={lang} count={count} showControls={false} />
+    )}
+  </div>
+
+  {showControls && count > 1 && <PhotoCarouselControls lang={lang} count={count} showControls={true} />}
   <PhotoCarouselLightbox lang={lang} />
 </section>
-
-<noscript>
-  <style is:inline>
-    .photo-carousel[data-photo-carousel] .photo-carousel__track {
-      position: static;
-      display: flex;
-      height: auto;
-      overflow-x: auto;
-      padding: var(--space-3) 0.5rem;
-      perspective: none;
-    }
-
-    .photo-carousel[data-photo-carousel] .photo-carousel__slide[data-position] {
-      position: relative;
-      top: auto;
-      left: auto;
-      flex: 0 0 min(82vw, 38rem);
-      height: auto;
-      aspect-ratio: 4 / 3;
-      transform: none;
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .photo-carousel[data-photo-carousel] .photo-carousel__controls {
-      display: none;
-    }
-  </style>
-</noscript>
 
 <script>
   import '../../scripts/photo-carousel';

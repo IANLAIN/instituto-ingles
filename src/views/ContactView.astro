@@ -18,11 +18,11 @@ const cards = getContactCards(t);
 <PageLayout lang={lang} page="contact">
   <DirectorHero lang={lang} />
 
-  <section aria-label={t.pages.contact.label} class="section-space reveal bg-white text-blue">
+  <section aria-label={t.pages.contact.label} class="section-space reveal bg-blue/4 text-blue">
     <div class="container-page">
       <ul class="mx-auto grid max-w-5xl gap-6 md:grid-cols-4 md:auto-rows-fr">
         {cards.map((channel) => (
-          <li class="md:col-span-2 md:last:col-start-2">
+          <li data-reveal-item class="md:col-span-2 md:last:col-start-2">
             <ContactCard channel={channel} newTabLabel={t.a11y.newTab} />
           </li>
         ))}

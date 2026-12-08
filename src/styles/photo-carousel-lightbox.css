@@ -7,7 +7,6 @@
   color: inherit;
   background: transparent;
   cursor: default;
-  opacity: 1;
 }
 
 .photo-carousel__zoom-trigger[data-zoom-enabled='true'] {
@@ -22,24 +21,25 @@
 .photo-carousel__dialog {
   position: fixed;
   max-width: 96vw;
-  max-height: 96dvh;
+  max-height: 95dvh;
   margin: auto;
-  padding: 3.25rem 0.5rem 0.5rem;
+  padding: 3.25rem var(--space-2) var(--space-2);
   overflow: auto;
   border: 1px solid color-mix(in oklab, var(--color-blue) 24%, transparent);
   border-radius: var(--radius-card);
   color: var(--color-blue);
   background: var(--color-white);
+  box-shadow: var(--shadow-gallery);
 }
 
 .photo-carousel__dialog::backdrop {
-  background: color-mix(in oklab, var(--color-blue) 82%, transparent);
+  background: color-mix(in oklab, var(--color-blue) 84%, transparent);
 }
 
 .photo-carousel__dialog img {
   display: block;
   max-width: calc(96vw - 1rem);
-  max-height: calc(92dvh - 3.5rem);
+  max-height: calc(91dvh - 3.5rem);
   width: auto;
   height: auto;
   border-radius: var(--radius-sm);
@@ -48,18 +48,25 @@
 
 .photo-carousel__dialog-close {
   position: absolute;
-  top: 0.35rem;
-  right: 0.35rem;
+  top: var(--space-2);
+  right: var(--space-2);
   display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.65rem;
+  height: 2.65rem;
   place-items: center;
   border: 2px solid var(--color-blue);
   border-radius: var(--radius-pill);
   color: var(--color-blue);
   background: var(--color-white);
-  font-size: 1.75rem;
-  line-height: 1;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.photo-carousel__dialog-close:hover {
+  color: var(--color-white);
+  background: var(--color-blue);
 }
 
 .photo-carousel__dialog-close:focus-visible {

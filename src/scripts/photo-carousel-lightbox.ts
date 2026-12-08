@@ -1,13 +1,11 @@
 import { CAROUSEL_ZOOM_CLOSE_EVENT, CAROUSEL_ZOOM_OPEN_EVENT } from './photo-carousel-events';
 
-function initialize(root: HTMLElement): void {
+function initializeLightbox(root: HTMLElement): void {
   const dialog = root.querySelector<HTMLDialogElement>('[data-carousel-dialog]');
   const closeButton = root.querySelector<HTMLButtonElement>('[data-carousel-dialog-close]');
   const zoomImage = root.querySelector<HTMLImageElement>('[data-carousel-dialog-image]');
 
-  if (!dialog || !closeButton || !zoomImage) {
-    throw new Error('Photo carousel is missing its lightbox elements');
-  }
+  if (!dialog || !closeButton || !zoomImage) return;
 
   let opener: HTMLAnchorElement | undefined;
   const triggers = root.querySelectorAll<HTMLAnchorElement>('[data-carousel-zoom]');
@@ -16,12 +14,14 @@ function initialize(root: HTMLElement): void {
     trigger.dataset['zoomEnabled'] = 'true';
     trigger.addEventListener('click', (event) => {
       event.preventDefault();
+      if (root.dataset['justSwiped'] === 'true') {
+        delete root.dataset['justSwiped'];
+        return;
+      }
       const slide = trigger.closest<HTMLElement>('[data-carousel-slide]');
       const thumbnail = trigger.querySelector<HTMLImageElement>('img');
       const source = slide?.dataset['zoomSrc'];
-      if (!slide || !thumbnail || !source) {
-        throw new Error('Photo carousel slide is missing its zoom image');
-      }
+      if (!slide || !thumbnail || !source) return;
 
       opener = trigger;
       zoomImage.src = source;
@@ -49,4 +49,4 @@ function initialize(root: HTMLElement): void {
   });
 }
 
-document.querySelectorAll<HTMLElement>('[data-photo-carousel]').forEach(initialize);
+document.querySelectorAll<HTMLElement>('[data-photo-carousel]').forEach(initializeLightbox);

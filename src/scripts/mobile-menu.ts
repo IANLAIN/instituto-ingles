@@ -1,19 +1,14 @@
 // Mobile menu: progressive enhancement of the header navigation.
-// Without JavaScript the toggle stays hidden and the navigation links remain visible.
+// Without JavaScript `:root[data-js]` is absent, so the toggle stays hidden and links stay visible.
 const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 const menu = document.getElementById(toggle?.getAttribute('aria-controls') ?? '');
 
 if (toggle && menu) {
-  const list = menu.querySelector('ul');
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
   const setOpen = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
     menu.toggleAttribute('data-open', open);
   };
-
-  menu.toggleAttribute('data-collapsible', true);
-  list?.toggleAttribute('data-collapsible', true);
-  toggle.hidden = false;
 
   toggle.addEventListener('click', () => setOpen(!isOpen()));
 

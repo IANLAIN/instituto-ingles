@@ -16,9 +16,9 @@ Documento técnico sobre las tecnologías, la organización de módulos, el fluj
 | ESLint + `eslint-plugin-astro` + `typescript-eslint` | 10.16.0 / 3.2.3 / 8.74.0            | Análisis estático                                                                                  |
 | Prettier + `prettier-plugin-astro`                   | 3.10.2 / 1.1.2                      | Formato consistente                                                                                |
 | Vitest                                               | 5.1.2                               | Pruebas unitarias                                                                                  |
-| Playwright + `@axe-core/playwright`                  | 1.65.2 / 4.14.1                     | Pruebas E2E en Chromium y Firefox, responsive y auditoría WCAG 2.2 AA                              |
+| Playwright + `@axe-core/playwright`                  | 1.65.2 / 4.14.1                     | Pruebas E2E en Chromium y Firefox, reloj simulado, responsive y auditoría WCAG 2.2 AA              |
 
-No se incluye ningún framework de componentes de cliente (React, Vue, Svelte) ni backend.
+No se incluye ningún framework de cliente (React, Vue, Svelte), backend ni librería externa de interfaz, carrusel o animación.
 
 ## Árbol de directorios y responsabilidades
 
@@ -34,20 +34,20 @@ institutodeingles/
 │   ├── assets/images/       # Imágenes institucionales y galerías descubiertas por astro:assets/import.meta.glob
 │   ├── components/
 │   │   ├── layout/          # Cabecera, pie centrado, selector de idioma, metadatos SEO, JSON-LD, favicons y botón flotante
-│   │   ├── ui/              # Primitivas reutilizables: Button, Card, Icon, WhatsAppButton y piezas del PhotoCarousel
+│   │   ├── ui/              # Primitivas reutilizables: Button, Card, Icon, WhatsAppButton y PhotoCarousel (+ controles y zoom)
 │   │   ├── home/            # Bloques de Inicio (HeroSection, IntroSection, AboutSection)
 │   │   ├── courses/         # Bloques de Cursos (CoursesHero, ProgramsSection, CourseCard, LevelsGrid, EnrollmentSection)
 │   │   └── contact/         # Bloques de Contacto (DirectorHero y ContactCard en pirámide invertida)
 │   ├── data/                # Fuente única de datos oficiales, galerías, programas, niveles MCER, contactos y rutas
 │   ├── i18n/                # Configuración de idiomas, diccionarios tipados (es/en), detección, rutas y sitemap
-│   ├── layouts/             # BaseLayout (documento HTML + SEO + botón flotante) y PageLayout (Header + main + Footer)
+│   ├── layouts/             # BaseLayout (documento HTML + marca JS síncrona + SEO + botón flotante) y PageLayout
 │   ├── pages/               # Rutas delgadas de Astro (/index, /404, /robots.txt y /[lang]/*)
-│   ├── scripts/             # Módulos TypeScript de cliente mínimos; carrusel y zoom solo en sus páginas
-│   ├── styles/              # tokens.css, global.css y estilos aislados del carrusel y su diálogo
+│   ├── scripts/             # Módulos TypeScript mínimos de cliente (idioma, menú móvil, revelado escalonado, carrusel y zoom)
+│   ├── styles/              # tokens.css, global.css y hojas modulares del carrusel, controles y diálogo
 │   └── views/               # Composición por página: HomeView, CoursesView, ContactView, RootRedirectView, NotFoundView
 ├── tests/
 │   ├── unit/                # Pruebas unitarias de i18n, rutas, enlaces, íconos estables e higiene del código
-│   └── e2e/                 # Pruebas E2E, responsive y accesibilidad con Playwright y axe-core
+│   └── e2e/                 # Pruebas E2E, reloj simulado, responsive y accesibilidad con Playwright y axe-core
 ├── AGENTS.md                # Manual operativo para agentes de IA
 ├── README.md                # Identidad mínima del repositorio
 └── astro.config.ts, tsconfig.json, eslint.config.js, playwright.config.ts, package.json
@@ -65,31 +65,30 @@ flowchart LR
   Tokens["src/styles/tokens.css"] --> Components
 ```
 
-1. **Datos puros (`src/data/`):** `institute.ts` concentra nombre, año de fundación (`1994`), directora, licencias (`0857` y `699`), normas NTC (`5555` y `5580`), celular, teléfono fijo, correo electrónico, dirección, Instagram, YouTube y la función única de título `formatPageTitle`; `links.ts` deriva `tel:`, `mailto:`, la función única `whatsappHref` (`wa.me`), `@handle` y una búsqueda de Google Maps compuesta con el nombre oficial y la dirección, sin coordenadas; `programs.ts` y `courses.ts` enumeran programas oficiales y niveles MCER; `contact.ts` expone las tres tarjetas de Contacto (`getContactCards`) y los enlaces del pie (`getFooterContact`, `getFooterSocials`).
-2. **Textos (`src/i18n/`):** `es.ts` define la estructura canónica de `Dictionary` (`types.ts`) y `en.ts` la implementa con `satisfies Dictionary`. Si falta o sobra una clave en cualquier idioma, `astro check` falla en compilación.
+1. **Datos puros (`src/data/`):** `institute.ts` concentra nombre, año de fundación (`1994`), directora, licencias (`0857` y `699`), normas NTC (`5555` y `5580`), celular, teléfono fijo, correo electrónico, dirección, Instagram, YouTube y `formatPageTitle`; `links.ts` deriva `tel:`, `mailto:`, `whatsappHref` (`wa.me`), `@handle` y la búsqueda de Google Maps con nombre oficial y dirección exacta sin coordenadas; `programs.ts` y `courses.ts` enumeran programas oficiales y niveles MCER; `contact.ts` expone las tres tarjetas de Contacto (`getContactCards`) y los enlaces del pie (`getFooterContact`, `getFooterSocials`).
+2. **Textos (`src/i18n/`):** `es.ts` (junto con `courses-es.ts`) define la forma canónica de `Dictionary` (`types.ts`) y `en.ts` (`courses-en.ts`) la implementa con `satisfies Dictionary`. Si falta o sobra una clave, `astro check` falla en compilación; `tests/unit/data-and-quality.test.ts` verifica además que no queden claves, íconos ni componentes sin usar.
 3. **Páginas delgadas (`src/pages/`):** cada ruta obtiene `lang` mediante `staticPathsFor(page)` y delega toda la presentación a su vista en `src/views/`.
-4. **Galerías (`src/data/galleries.ts`):** tres `import.meta.glob` ordenan las fotos de Inicio, Niños y Jóvenes/Adultos por nombre. `PhotoCarousel.astro` procesa cada elemento con `astro:assets` (AVIF/WebP, srcset y dimensiones) sin mantener listas de archivos en código.
+4. **Galerías (`src/data/galleries.ts`):** tres `import.meta.glob` ordenan las fotos de `home`, `children` y `teens-adults` por nombre. `PhotoCarousel.astro` procesa cada foto con `astro:assets` (AVIF, WebP, `srcset` y miniatura de alta resolución WebP para zoom) sin listas manuales en código.
 
-`HomeView` compone Inicio en este orden: `HeroSection` (banner, carrusel y un único bloque con lema y CTA), `IntroSection` y `AboutSection`. El CTA de matrícula se presenta junto al enlace a Cursos; no hay una segunda llamada a WhatsApp más abajo en la página.
+`HomeView` compone Inicio en orden: `HeroSection` (banda de banner institucional a todo el ancho e íntegro, carrusel `home` `4:3` con pausa discreta y tarjeta del lema con _«Escríbenos por WhatsApp»_ y _«Ver cursos»_), `IntroSection` y `AboutSection`, sin duplicar llamados a WhatsApp en el cuerpo de la página.
 
 ## Enrutamiento, internacionalización y SEO técnico
 
-- **Mapa único de rutas (`src/data/routes.ts`):** `ROUTES` asocia cada `PageKey` (`home`, `courses`, `contact`) con su segmento por idioma (`''`, `cursos`/`courses`, `contacto`/`contact`). `pathFor`, `alternatesFor`, `matchPath` y `staticPathsFor` (`src/i18n/routing.ts`) derivan todas las URL internas, `hreflang` y el sitemap (incluido el clúster recíproco en la raíz `/`).
-- **Detección y persistencia:** solo la raíz `/` ejecuta `src/scripts/locale-redirect.ts`, que consulta primero `localStorage` (`locale-storage.ts`) y después `navigator.languages` (`detectLocale`), con español como respaldo. Sin JavaScript, `RootRedirectView.astro` muestra enlaces directos a `/es/` y `/en/`. Quien entra directamente a `/es/*` o `/en/*` nunca es redirigido.
-- **Títulos, íconos estables y datos estructurados:** `SeoHead.astro` genera `<title>` y `og:title` exclusivamente mediante `formatPageTitle` (`Instituto de Inglés | <Sección>`), declara en todas las páginas (incluida `/`) los favicons de URL estable generados por `scripts/generate-favicons.ts`, e inyecta `StructuredData.astro` (`WebSite` en `/` + `EducationalOrganization` con logo, dirección, ambos teléfonos, correo, año de fundación, lema, directora, Instagram y YouTube). `robots.txt` se genera dinámicamente desde `SITE_URL` permitiendo la raíz y todos los íconos.
+- **Mapa único de rutas (`src/data/routes.ts`):** `ROUTES` asocia `home`, `courses` y `contact` con su segmento por idioma (`''`, `cursos`/`courses`, `contacto`/`contact`). `pathFor`, `alternatesFor`, `matchPath` y `staticPathsFor` (`src/i18n/routing.ts`) derivan todas las URL internas, `hreflang` y el sitemap (incluido `x-default` en `/`).
+- **Detección y persistencia:** solo `/` ejecuta `src/scripts/locale-redirect.ts`, que consulta primero `localStorage` (`locale-storage.ts`) y después `navigator.languages` (`detectLocale`), con español como respaldo. Sin JavaScript, `RootRedirectView.astro` presenta enlaces directos a `/es/` y `/en/`.
+- **Títulos, fuentes, íconos y datos estructurados:** `SeoHead.astro` genera `<title>` y `og:title` con `formatPageTitle` (`Instituto de Inglés | <Sección>`), precarga las fuentes variables únicamente fuera de la ruta de redirección `/`, declara en todas las páginas los favicons estables generados por `scripts/generate-favicons.ts` e inyecta `StructuredData.astro` (`WebSite` en `/` + `EducationalOrganization`).
 
-## Estrategia de estilos y code splitting
+## Estrategia de estilos, mejora progresiva sin CLS y code splitting
 
-- **Paleta y sistema de tokens unificado:** `src/styles/tokens.css` reinicia colores, tipografías, radios y sombras de Tailwind CSS v4 y expone únicamente `white` (`#ffffff`), `blue` (`#052779`) y `wine` (`#7c091a`), junto con escalas tipográficas, radios (`--radius-*`), sombras (`--shadow-*`) y espaciados (`--space-*`). Las vistas alternan bloques sólidos azules (`bg-blue` con texto blanco), bandas suaves (`bg-blue/4`) y secciones blancas de alto contraste con acentos y llamadas a la acción en vinotinto (`bg-wine`).
-- **Contraste WCAG 2.2 AA y microanimaciones:** nunca se combina texto azul sobre vinotinto ni vinotinto sobre azul; todas las combinaciones superan ampliamente 4.5:1 (`blue` sobre `white`: 13.35:1; `wine` sobre `white`: 10.99:1). `reveal` usa IntersectionObserver y transiciones de opacidad/transformación; el carrusel desactiva autoplay y perspectiva 3D con movimiento reducido.
-- **Code splitting por ruta:** cada sección tiene su propio archivo en `src/pages/[lang]/` (`index.astro`, `[courses].astro`, `[contact].astro`) para que Astro aísle sus estilos y scripts. El módulo `photo-carousel.ts` se importa únicamente desde las páginas que renderizan el componente; no se usa biblioteca de carrusel ni de animación.
-- **Carrusel progresivo y accesible:** sin JavaScript las imágenes permanecen en una fila con desplazamiento horizontal. Con JavaScript se muestran la foto activa y, cuando hay al menos tres, sus vecinas; cada instancia avanza cada 3000 ms y anima solo `transform`/`opacity` durante 500 ms. El temporizador único se pausa al perder visibilidad, con foco, puntero, toque, cambio de pestaña o preferencia de movimiento reducido. Solo la foto activa y la siguiente se cargan con prioridad cuando el carrusel entra en pantalla; las fotos inactivas son `inert`/`aria-hidden` y no se anuncian automáticamente.
+- **Sistema único de tokens (`src/styles/tokens.css`):** reinicia los valores por defecto de Tailwind CSS v4 y define únicamente `white` (`#ffffff`), `blue` (`#052779`) y `wine` (`#7c091a`), junto con contenedor (`--container-max`), escala de espaciado (`--space-*`), escala tipográfica fluida (`--text-*`), radios (`--radius-*`), sombras (`--shadow-*`), duraciones (`--duration-*`) y curvas (`--ease-*`).
+- **Contraste WCAG 2.2 AA y animaciones de `transform`/`opacity`:** nunca se combina texto azul sobre vinotinto ni vinotinto sobre azul. Los héroes sobre el pliegue renderizan de inmediato para proteger el LCP; las secciones inferiores usan `.reveal` con entrada escalonada (`[data-reveal-item]`) una sola vez al desplazarse, animando exclusivamente `transform` y `opacity` y manteniéndose visibles si JavaScript falla, en impresión o bajo `prefers-reduced-motion: reduce`.
+- **Mejora progresiva con `CLS = 0`:** `BaseLayout.astro` marca `document.documentElement.dataset.js = 'true'` de forma síncrona en `<head>` antes del primer pintado. Así, con JavaScript activo, el menú móvil colapsado y el escenario CSS Grid `4:3` del carrusel adoptan su geometría definitiva desde el fotograma inicial (`CLS = 0`), mientras que sin JavaScript los enlaces del encabezado permanecen visibles y las galerías funcionan como filas horizontales con `scroll-snap`.
+- **Carrusel `4:3` unificado y accesible:** un solo componente (`PhotoCarousel.astro`) adapta su presentación según la cantidad de imágenes (`single` fija con 1 foto, `duo` con transición suave sin duplicados con 2, `coverflow` 3D con 3 o más) apilando las diapositivas en una celda CSS Grid (`grid-area: stage`) cuya altura deriva estrictamente del formato `4:3`, sin `vh` ni `position: absolute` fuera de flujo. En Inicio oculta flechas e indicadores pero mantiene un botón discreto de pausa/reanudación accesible por teclado; en Cursos muestra anterior, pausa, siguiente e indicadores. Un único temporizador de `3000 ms` se pausa con puntero de ratón, foco, toque/deslizamiento táctil, diálogo `<dialog>` de zoom, salida de pantalla, pestaña oculta o `prefers-reduced-motion`, y se reanuda siempre al cesar todas las causas.
 
 ## Decisiones técnicas principales
 
-1. **Rutas parametrizadas por sección (`[courses].astro`, `[contact].astro`) en lugar de un `[...slug].astro` único:** mantiene un único componente por sección para ambos idiomas sin sacrificar el code splitting por página.
-2. **Favicons en URL estables generados por `scripts/generate-favicons.ts` + Open Graph con `getImage()`:** garantiza URL fijas en la raíz (`/favicon.ico`, `/favicon-*.png`, `/apple-touch-icon.png`, `/site.webmanifest`) exigidas por rastreadores como Google Search sin ampliar `logo_instituto.png`, mientras las imágenes de contenido aprovechan `astro:assets`.
-3. **Configuración de Prettier en `package.json` con `--ignore-path .gitignore`:** reduce archivos de configuración en la raíz sin perder reglas explícitas para `.astro`.
-4. **Menú móvil con mejora progresiva (`data-collapsible` + `max-md:[&:not([hidden])]:inline-flex`):** en escritorio el botón permanece siempre oculto; en móvil con JavaScript colapsa en menú desplegable accesible por teclado (`Escape`, `aria-expanded`, clic exterior), y sin JavaScript los enlaces permanecen visibles.
-5. **Zoom de galerías con `<dialog>` nativo:** cada diapositiva expone una imagen WebP de resolución original para la vista ampliada. El diálogo bilingüe devuelve el foco a su activador y emite eventos que detienen/reanudan el temporizador; Escape y el fondo permiten cerrarlo. `PhotoCarouselControls.astro` deja ocultables los controles sin desactivar el autoplay.
-6. **Hoja de estilos crítica en línea y precarga de fuentes (`inlineStylesheets: 'always'` + `rel="preload"`):** elimina viajes de red bloqueantes de renderizado y sirve variantes `1x/2x/3x` del logo para pantallas de alta densidad.
+1. **Rutas parametrizadas por sección (`index.astro`, `[courses].astro`, `[contact].astro`):** conserva una sola vista por sección para ambos idiomas manteniendo code splitting independiente por página.
+2. **Escenario CSS Grid `4:3` en lugar de posicionamiento absoluto:** garantiza que la altura del carrusel coincida exactamente con su foto activa en cualquier pantalla (`320 px` a `3840 px`), evitando bandas blancas, solapamientos y cajas de puntero fuera de flujo.
+3. **Favicons en URL estables (`public/`) + imágenes de contenido con `astro:assets`:** ofrece rutas fijas en la raíz para buscadores y navegadores sin ampliar `logo_instituto.png`, mientras el banner, el retrato y las galerías se sirven en AVIF/WebP adaptativos.
+4. **Zoom nativo con `<dialog>`:** abre la foto en resolución completa con clic, `Enter` o `Espacio`, pausa el carrusel mientras está abierto, cierra con botón, fondo o `Escape` y restaura el foco al disparador.
+5. **Botón flotante adaptativo (`WhatsAppFloat.astro`):** muestra ícono circular animado en pantallas móviles estrechas para no cubrir botones de contenido y añade la pastilla _«¡Escríbenos!»_ a partir de `sm:`, respetando `prefers-reduced-motion` y márgenes seguros en el pie.
