@@ -131,4 +131,38 @@ test.describe('matte palette and children program styling', () => {
       expect(overlaps, `${route} at page end`).toEqual([]);
     }
   });
+
+  test('keeps the directions action horizontally clear of WhatsApp on narrow screens', async ({
+    page,
+  }) => {
+    for (const width of [320, 360]) {
+      await page.setViewportSize({ width, height: 800 });
+
+      for (const route of ['/es/contacto/', '/en/contact/']) {
+        await page.goto(withBase(route));
+        const bounds = await page.evaluate(() => {
+          const directions = document
+            .querySelector<HTMLAnchorElement>('a[href*="google.com/maps"]')
+            ?.getBoundingClientRect();
+          const whatsapp = document.querySelector('[data-whatsapp-float]')?.getBoundingClientRect();
+
+          return directions && whatsapp
+            ? {
+                directions: { left: directions.left, right: directions.right },
+                whatsapp: { left: whatsapp.left, right: whatsapp.right },
+              }
+            : null;
+        });
+
+        expect(bounds, `${route} at ${width}px`).not.toBeNull();
+        if (!bounds) throw new Error(`Missing directions or WhatsApp bounds on ${route}`);
+
+        expect(
+          bounds.directions.right <= bounds.whatsapp.left ||
+            bounds.directions.left >= bounds.whatsapp.right,
+          `${route} directions and WhatsApp should not overlap horizontally at ${width}px`,
+        ).toBe(true);
+      }
+    }
+  });
 });
