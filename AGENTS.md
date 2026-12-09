@@ -21,7 +21,7 @@ Guía operativa para modificar este repositorio sin romper su arquitectura, acce
 | Banner a todo el ancho, carrusel `home` y tarjeta del lema/CTA de Inicio        | `src/components/home/HeroSection.astro` + `src/views/HomeView.astro`                                           |
 | Colores, tipografías, contenedor, espaciados, sombras, radios y tiempos         | `src/styles/tokens.css`                                                                                        |
 | Estilos base, utilidades de layout y entrada escalonada (`reveal`)              | `src/styles/global.css` + `src/scripts/reveal-sections.ts`                                                     |
-| Espacio reservado para el botón flotante en contenido móvil                     | `src/styles/tokens.css` (`--space-wa-clearance*`) + `src/styles/global.css`                                    |
+| Contenedor compartido centrado y márgenes adaptables                            | `src/styles/global.css` + `src/styles/tokens.css`                                                              |
 | Carrusel `4:3`, controles opcionales/pausa discreta y zoom `<dialog>`           | `src/components/ui/PhotoCarousel*.astro` + `src/scripts/photo-carousel*.ts` + `src/styles/photo-carousel*.css` |
 | Logo, banner o fotografía de la directora                                       | `src/assets/images/` (`logo_instituto.png`, `banner_instituto.png`, `sandra.png`)                              |
 | Fotos de carruseles de Inicio y Cursos                                          | `src/assets/images/gallery/{home,children,teens-adults}/` + `src/data/galleries.ts`                            |
@@ -80,6 +80,7 @@ El bloque infantil se presenta con el token `--color-amber-light`, ondas SVG dec
 
 - **Prohibido publicar datos variables, obsoletos o inventados:** no publiques tarifas, matrícula, descuentos, devoluciones, medios de pago, cuentas bancarias, horarios, duración de niveles/programas, intensidad horaria, tamaño de grupos, la licencia `0858` ni referencias a Moodle o plataformas virtuales inactivas; tampoco inventes testimonios, biografías ni coordenadas geográficas.
 - **Prohibido romper contraste o paleta:** no escribas colores hexadecimales/RGB fuera de `src/styles/tokens.css`; nunca pongas texto vinotinto sobre fondo azul, azul sobre vinotinto ni amarillo sobre blanco. Evita degradados, brillos, desenfoques y sombras coloreadas.
+- **Contenedores y WhatsApp:** usa `.container-page` con relleno lateral simétrico y reserva para el botón flotante solo en vertical (`--space-wa-clearance` y espacio inferior del pie), nunca como carril lateral.
 - **Prohibido duplicar páginas por idioma:** una sola vista/componente sirve a `es` y `en` recibiendo `lang`.
 - **Prohibido ensuciar el proyecto:** no agregues frameworks UI ni librerías externas de carrusel o animación, no crees copias `*.bak` / `*_v2`, no modifiques `README.md` (debe contener únicamente la línea del logo y el nombre) y no dejes artefactos de compilación o capturas tras finalizar.
 - **Obligación documental:** cualquier cambio en estructura de carpetas, rutas, scripts o decisiones arquitectónicas **debe** reflejarse en el mismo cambio dentro de `AGENTS.md`, `docs/ARCHITECTURE.md` y `docs/CONTRIBUTING.md` sin duplicar texto entre ellos.

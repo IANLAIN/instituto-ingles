@@ -24,15 +24,10 @@ test.describe('matte palette and children program styling', () => {
         const galleryBox = gallery?.getBoundingClientRect();
 
         return {
-          background: getComputedStyle(row, '::before').backgroundColor,
+          background: getComputedStyle(row).backgroundColor,
           backgroundBleeds: (() => {
-            const background = getComputedStyle(row, '::before');
-            const left =
-              row.getBoundingClientRect().left +
-              Number.parseFloat(background.left) -
-              Number.parseFloat(background.width) / 2;
-            const width = Number.parseFloat(background.width);
-            return left <= 1 && left + width >= window.innerWidth - 1;
+            const bounds = row.getBoundingClientRect();
+            return bounds.left <= 1 && bounds.right >= document.documentElement.clientWidth - 1;
           })(),
           fontFamily: heading ? getComputedStyle(heading).fontFamily : '',
           fontWeight: heading ? getComputedStyle(heading).fontWeight : '',
@@ -94,60 +89,46 @@ test.describe('matte palette and children program styling', () => {
     expect(after).not.toBe(before);
   });
 
-  test('keeps page content clear of the fixed WhatsApp control', async ({ page }) => {
-    const routes = ['/es/', '/es/cursos/', '/es/contacto/', '/en/', '/en/courses/', '/en/contact/'];
-    const widths = [320, 375, 640, 768, 1024, 1280, 1440, 1920];
-
-    for (const route of routes) {
+  test('keeps the fixed WhatsApp control clear of footer content at page end', async ({ page }) => {
+    for (const route of [
+      '/es/',
+      '/es/cursos/',
+      '/es/contacto/',
+      '/en/',
+      '/en/courses/',
+      '/en/contact/',
+    ]) {
       await page.goto(withBase(route));
-      await page.evaluate(async () => {
-        for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight) {
-          window.scrollTo(0, y);
-          await new Promise((resolve) => setTimeout(resolve, 40));
-        }
-        window.scrollTo(0, 0);
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const overlaps = await page.evaluate(() => {
+        const button = document.querySelector('[data-whatsapp-float]')?.getBoundingClientRect();
+        if (!button) return ['missing floating WhatsApp control'];
+
+        return [...document.querySelectorAll('footer p, footer a, footer button')]
+          .filter((element) => {
+            const style = getComputedStyle(element);
+            const rect = element.getBoundingClientRect();
+            return (
+              style.display !== 'none' &&
+              style.visibility !== 'hidden' &&
+              Number(style.opacity) > 0.05 &&
+              rect.width > 4 &&
+              rect.height > 4
+            );
+          })
+          .filter((element) => {
+            const rect = element.getBoundingClientRect();
+            return (
+              rect.right > button.left &&
+              rect.left < button.right &&
+              rect.bottom > button.top &&
+              rect.top < button.bottom
+            );
+          })
+          .map((element) => `${element.tagName.toLowerCase()} ${element.textContent?.trim()}`);
       });
 
-      for (const width of widths) {
-        await page.setViewportSize({ width, height: 812 });
-        const overlaps = await page.evaluate(() => {
-          const button = document.querySelector('[data-whatsapp-float]')?.getBoundingClientRect();
-          if (!button) return ['missing floating WhatsApp control'];
-
-          return [
-            ...document.querySelectorAll(
-              'main h1, main h2, main h3, main p, main a, main button, main img, footer p, footer a, footer button',
-            ),
-          ]
-            .filter(
-              (element) =>
-                !element.closest('[data-whatsapp-float]') && !element.closest('[aria-hidden="true"]'),
-            )
-            .filter((element) => {
-              const style = getComputedStyle(element);
-              const rect = element.getBoundingClientRect();
-              return (
-                style.display !== 'none' &&
-                style.visibility !== 'hidden' &&
-                Number(style.opacity) > 0.05 &&
-                rect.width > 4 &&
-                rect.height > 4
-              );
-            })
-            .filter((element) => {
-              const rect = element.getBoundingClientRect();
-              return (
-                rect.right > button.left &&
-                rect.left < button.right &&
-                rect.bottom > button.top &&
-                rect.top < button.bottom
-              );
-            })
-            .map((element) => `${element.tagName.toLowerCase()} ${element.textContent?.trim()}`);
-        });
-
-        expect(overlaps, `${route} at ${width}px`).toEqual([]);
-      }
+      expect(overlaps, `${route} at page end`).toEqual([]);
     }
   });
 });

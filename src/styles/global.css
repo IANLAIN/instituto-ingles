@@ -7,6 +7,7 @@
   html {
     font-size: clamp(100%, 0.95rem + 0.16vw, 112.5%);
     scroll-padding-top: 5.25rem;
+    scroll-padding-bottom: var(--space-wa-clearance);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -47,30 +48,7 @@
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-left: max(var(--space-gutter), env(safe-area-inset-left));
-  padding-right: max(var(--space-gutter), env(safe-area-inset-right));
-}
-
-@media (max-width: 47.999rem) {
-  :root {
-    --space-wa-offset: 2.25rem;
-  }
-
-  main .container-page,
-  footer .container-page {
-    padding-right: calc(
-      max(var(--space-gutter), env(safe-area-inset-right)) + var(--space-wa-clearance)
-    );
-  }
-}
-
-@media (min-width: 48rem) and (max-width: 101rem) {
-  main .container-page,
-  footer .container-page {
-    padding-right: calc(
-      max(var(--space-gutter), env(safe-area-inset-right)) + var(--space-wa-clearance-labeled)
-    );
-  }
+  padding-inline: var(--space-gutter-safe);
 }
 
 @utility section-space {

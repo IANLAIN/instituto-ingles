@@ -50,7 +50,7 @@ npm run build && npm run preview -- --host 0.0.0.0 --port 4321
 - **Responsabilidad única y tamaño:** separa datos (`src/data/`), traducciones (`src/i18n/`), lógica de cliente (`src/scripts/`), estilos (`src/styles/`), vistas (`src/views/`) y componentes (`src/components/`). Ningún archivo en `src/` debe superar `150` líneas.
 - **Tipado estricto:** no uses `any` ni desactives reglas de TypeScript o ESLint sin justificación técnica documentada.
 - **Estilos por sección:** mantén los valores de color, radios, bordes, sombras y tiempos en `src/styles/tokens.css`. Las reglas específicas de los programas viven en `src/styles/programs-section.css`; limita el amarillo al acento y al bloque infantil, y verifica el contraste AA de sus combinaciones.
-- **WhatsApp flotante:** conserva su anclaje y función; ajusta el espacio reservado de los contenedores mediante `--space-wa-clearance*` antes de cambiar su posición.
+- **Contenedor y WhatsApp flotante:** usa `.container-page` para centrar secciones con padding lateral simétrico de `--space-gutter-safe`; reserva el control únicamente en vertical con `--space-wa-clearance` y el padding inferior del pie, nunca en los laterales.
 
 ## Galerías fotográficas y activos
 

@@ -1,4 +1,8 @@
 .program-row {
+  position: relative;
+}
+
+.program-row__inner {
   display: grid;
   grid-template-areas: 'copy' 'gallery';
   grid-template-columns: minmax(0, 1fr);
@@ -6,46 +10,34 @@
   gap: clamp(1.5rem, 3.5vw, 2.75rem);
 }
 
-.program-copy {
+.program-row__inner .program-copy {
   grid-area: copy;
 }
 
-.program-gallery {
+.program-row__inner .program-gallery {
   grid-area: gallery;
   min-width: 0;
 }
 
 @media (min-width: 48rem) {
-  .program-row {
+  .program-row__inner {
     grid-template-areas: 'copy gallery';
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   }
 
-  .program-row--reverse {
+  .program-row--reverse .program-row__inner {
     grid-template-areas: 'gallery copy';
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
 }
 
 .program-row--children {
-  position: relative;
   isolation: isolate;
   padding-block: var(--space-12);
-}
-
-.program-row--children::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  left: calc(50% + var(--space-wa-offset));
-  width: 100vw;
-  transform: translateX(-50%);
   background: var(--color-amber-light);
-  content: '';
 }
 
-.program-row--children .program-copy,
-.program-row--children .program-gallery {
+.program-row--children .program-row__inner {
   position: relative;
   z-index: 1;
 }
@@ -78,8 +70,8 @@
 .children-wave {
   position: absolute;
   z-index: 2;
-  left: calc(50% + var(--space-wa-offset));
-  width: 100vw;
+  left: 0;
+  width: 100%;
   height: 18px;
   transform: translateX(-50%);
   color: var(--color-white);
@@ -103,14 +95,14 @@
 
 .children-shape--star {
   top: var(--space-3);
-  right: var(--space-gutter);
+  right: var(--space-gutter-safe);
   width: 1rem;
   color: var(--color-blue);
 }
 
 .children-shape--dot {
   top: var(--space-3);
-  left: var(--space-gutter);
+  left: var(--space-gutter-safe);
   width: 0.75rem;
   height: 0.75rem;
   border-radius: var(--radius-circle);
@@ -119,7 +111,7 @@
 
 .children-shape--half {
   bottom: var(--space-3);
-  left: var(--space-gutter);
+  left: var(--space-gutter-safe);
   width: 1.25rem;
   height: 0.625rem;
   border-radius: var(--radius-circle) var(--radius-circle) 0 0;

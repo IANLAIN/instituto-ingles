@@ -17,57 +17,59 @@ const { programs } = t.courses;
 ---
 
 <section aria-labelledby="programs-title" class="section-space bg-white text-blue">
-  <div class="container-page flex flex-col gap-10 sm:gap-12">
+  <div class="container-page">
     <h2 id="programs-title" class="section-title text-title text-center text-blue">
       {programs.title}
     </h2>
+  </div>
 
-    <ul class="mx-auto flex w-full max-w-6xl flex-col gap-12 md:gap-16">
-      {PROGRAMS.map((program, index) => {
-        const name = programs.items[program.id];
-        return (
-          <li
-            class:list={[
-              'program-row reveal',
-              index === 1 && 'program-row--reverse',
-              program.id === 'children' && 'program-row--children',
-            ]}
-          >
-            {program.id === 'children' && (
-              <>
-                <svg
-                  class="children-wave children-wave--top"
-                  viewBox="0 0 1440 28"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M0 0H1440V12C1200 24 960 0 720 12C480 24 240 0 0 12Z" fill="currentColor" />
-                </svg>
-                <svg
-                  class="children-wave children-wave--bottom"
-                  viewBox="0 0 1440 28"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M0 0H1440V12C1200 24 960 0 720 12C480 24 240 0 0 12Z" fill="currentColor" />
-                </svg>
-                <svg
-                  class="children-shape children-shape--star"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="m12 1.5 2.7 6.1 6.6.6-5 4.4 1.5 6.5-5.8-3.4-5.8 3.4 1.5-6.5-5-4.4 6.6-.6z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <span class="children-shape children-shape--dot" aria-hidden="true"></span>
-                <span class="children-shape children-shape--half" aria-hidden="true"></span>
-              </>
-            )}
+  <ul class="mt-10 flex w-full flex-col gap-12 sm:mt-12 md:gap-16">
+    {PROGRAMS.map((program, index) => {
+      const name = programs.items[program.id];
+      return (
+        <li
+          class:list={[
+            'program-row reveal',
+            index === 1 && 'program-row--reverse',
+            program.id === 'children' && 'program-row--children',
+          ]}
+        >
+          {program.id === 'children' && (
+            <>
+              <svg
+                class="children-wave children-wave--top"
+                viewBox="0 0 1440 28"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M0 0H1440V12C1200 24 960 0 720 12C480 24 240 0 0 12Z" fill="currentColor" />
+              </svg>
+              <svg
+                class="children-wave children-wave--bottom"
+                viewBox="0 0 1440 28"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M0 0H1440V12C1200 24 960 0 720 12C480 24 240 0 0 12Z" fill="currentColor" />
+              </svg>
+              <svg
+                class="children-shape children-shape--star"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m12 1.5 2.7 6.1 6.6.6-5 4.4 1.5 6.5-5.8-3.4-5.8 3.4 1.5-6.5-5-4.4 6.6-.6z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span class="children-shape children-shape--dot" aria-hidden="true"></span>
+              <span class="children-shape children-shape--half" aria-hidden="true"></span>
+            </>
+          )}
+          <div class="program-row__inner container-page">
             <div data-reveal-item class="program-copy flex flex-col items-start gap-4 sm:gap-5">
               <div class="flex items-center gap-3.5">
                 <span class="grid size-11 shrink-0 place-items-center rounded-sm bg-blue text-white">
@@ -94,9 +96,9 @@ const { programs } = t.courses;
                 lang={lang}
               />
             </div>
-          </li>
-        );
-      })}
-    </ul>
-  </div>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
 </section>

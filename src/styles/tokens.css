@@ -69,18 +69,9 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-gutter: clamp(1.125rem, 0.7rem + 2vw, 2.75rem);
+  --space-gutter-safe: max(var(--space-gutter), env(safe-area-inset-left), env(safe-area-inset-right));
   --space-section: clamp(3rem, 2.15rem + 3vw, 4.85rem);
-  --space-wa-clearance: 4.5rem;
-  --space-wa-clearance-labeled: clamp(
-    0rem,
-    calc(50.5rem - 50vw - var(--space-gutter) + var(--space-3)),
-    14rem
-  );
-  --space-wa-offset: clamp(
-    0rem,
-    calc(25.25rem - 25vw - clamp(0.5625rem, calc(0.35rem + 1vw), 1.375rem) + 0.375rem),
-    7rem
-  );
+  --space-wa-clearance: 5rem;
   --border-width-focus: 2px;
   --border-width-default: 1px;
   --border-width-ring: 1px;
