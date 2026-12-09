@@ -22,13 +22,23 @@ test.describe('matte palette and children program styling', () => {
         const frameStyle = frame ? getComputedStyle(frame) : undefined;
         const copyBox = copy?.getBoundingClientRect();
         const galleryBox = gallery?.getBoundingClientRect();
+        const rowBox = row.getBoundingClientRect();
+        const waveBounds = [...row.querySelectorAll('.children-wave')].map((wave) => {
+          const bounds = wave.getBoundingClientRect();
+          return { left: bounds.left, right: bounds.right };
+        });
 
         return {
           background: getComputedStyle(row).backgroundColor,
           backgroundBleeds: (() => {
-            const bounds = row.getBoundingClientRect();
-            return bounds.left <= 1 && bounds.right >= document.documentElement.clientWidth - 1;
+            return rowBox.left <= 1 && rowBox.right >= document.documentElement.clientWidth - 1;
           })(),
+          wavesCoverRow:
+            waveBounds.length === 2 &&
+            waveBounds.every(
+              ({ left, right }) =>
+                Math.abs(left - rowBox.left) <= 1 && Math.abs(right - rowBox.right) <= 1,
+            ),
           fontFamily: heading ? getComputedStyle(heading).fontFamily : '',
           fontWeight: heading ? getComputedStyle(heading).fontWeight : '',
           frameBorder: frameStyle?.borderTopWidth,
@@ -41,6 +51,7 @@ test.describe('matte palette and children program styling', () => {
 
       expect(details.background).toBe('rgb(251, 239, 196)');
       expect(details.backgroundBleeds).toBe(true);
+      expect(details.wavesCoverRow).toBe(true);
       expect(details.fontFamily.toLowerCase()).toContain('nunito variable');
       expect(details.fontWeight).toBe('800');
       expect(details.frameBorder).toBe('8px');
