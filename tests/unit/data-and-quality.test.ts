@@ -90,7 +90,7 @@ describe('official data, links and codebase hygiene', () => {
 
     const tokens = readFileSync(join(ROOT, 'src/styles/tokens.css'), 'utf8');
     const hexes = [...tokens.matchAll(/#[0-9a-fA-F]{6}\b/g)].map((m) => m[0].toLowerCase()).sort();
-    expect(hexes).toEqual(['#052779', '#7c091a', '#ffffff']);
+    expect(hexes).toEqual(['#052779', '#7c091a', '#d6dae2', '#e6b422', '#f4f5f7', '#fbefc4', '#ffffff']);
 
     const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
     expect(readme).toBe(

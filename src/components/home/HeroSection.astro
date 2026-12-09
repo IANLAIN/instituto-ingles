@@ -17,12 +17,12 @@ const { lang } = Astro.props;
 const t = getDictionary(lang);
 ---
 
-<section aria-labelledby="hero-title" class="border-b border-blue/10 bg-blue/4">
+<section aria-labelledby="hero-title" class="border-b border-line bg-neutral">
   <h1 id="hero-title" class="sr-only">
     {INSTITUTE.name}
   </h1>
 
-  <div class="w-full border-b border-blue/10 bg-white px-2.5 py-1 sm:px-6 sm:py-2" data-hero-banner>
+  <div class="w-full border-b border-line bg-white px-2.5 py-1 sm:px-6 sm:py-2" data-hero-banner>
     <Picture
       src={banner}
       formats={['avif', 'webp']}
@@ -47,7 +47,7 @@ const t = getDictionary(lang);
 
     <div
       data-home-cta
-      class="flex w-full max-w-2xl flex-col items-center gap-3 rounded-card border border-blue/16 bg-white px-4 py-3.5 text-center shadow-card sm:gap-4 sm:px-7 sm:py-5"
+      class="flex w-full max-w-2xl flex-col items-center gap-3 rounded-card border border-line bg-white px-4 py-3.5 text-center sm:gap-4 sm:px-7 sm:py-5"
     >
       <h2 class="font-display text-card text-blue sm:text-subtitle lg:text-title">
         {t.institute.motto}

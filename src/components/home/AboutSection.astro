@@ -26,10 +26,10 @@ const licenses = [
 <section aria-labelledby="about-title" class="section-space reveal bg-white text-blue">
   <div class="container-page flex flex-col items-center gap-8 sm:gap-10">
     <div data-reveal-item class="flex max-w-3xl flex-col items-center gap-4 text-center">
-      <h2 id="about-title" class="text-title text-blue">
+      <h2 id="about-title" class="section-title text-title text-blue">
         {t.home.about.title}
       </h2>
-      <p class="text-lead text-blue/88">{aboutText}</p>
+      <p class="text-lead text-blue">{aboutText}</p>
     </div>
 
     <div class="flex w-full max-w-3xl flex-col gap-4">
@@ -37,15 +37,13 @@ const licenses = [
         {licenses.map((license) => (
           <li
             data-reveal-item
-            class="card-interactive flex items-center gap-4 rounded-card border border-blue/16 bg-white p-6"
+            class="card-interactive flex items-center gap-4 rounded-card border border-line bg-white p-6"
           >
-            <span class="grid size-13 shrink-0 place-items-center rounded-sm bg-wine text-white">
+            <span class="grid size-13 shrink-0 place-items-center rounded-sm bg-amber-light text-blue">
               <Icon name="award" class="size-6.5" />
             </span>
             <div class="flex min-w-0 flex-col">
-              <span class="text-xs font-extrabold tracking-wider text-blue/80 uppercase sm:text-sm">
-                {license.label}
-              </span>
+              <span class="text-xs font-bold text-blue sm:text-sm">{license.label}</span>
               <span class="font-display text-3xl font-bold text-blue">{license.number}</span>
             </div>
           </li>
@@ -54,9 +52,9 @@ const licenses = [
 
       <div
         data-reveal-item
-        class="flex flex-col items-center gap-1 rounded-card bg-blue px-6 py-4 text-center text-white shadow-sm"
+        class="flex flex-col items-center gap-1 rounded-card border-t-2 border-amber bg-blue px-6 py-4 text-center text-white"
       >
-        <span class="eyebrow text-white/85">{t.institute.issuedByLabel}</span>
+        <span class="eyebrow text-amber-light">{t.institute.issuedByLabel}</span>
         <p class="font-display text-xl font-semibold text-white">{t.institute.issuingAuthority}</p>
       </div>
     </div>

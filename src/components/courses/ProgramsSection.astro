@@ -2,6 +2,7 @@
 import { PROGRAMS } from '../../data/programs';
 import type { Locale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
+import '../../styles/programs-section.css';
 import Icon from '../ui/Icon.astro';
 import PhotoCarousel from '../ui/PhotoCarousel.astro';
 import WhatsAppButton from '../ui/WhatsAppButton.astro';
@@ -17,7 +18,7 @@ const { programs } = t.courses;
 
 <section aria-labelledby="programs-title" class="section-space bg-white text-blue">
   <div class="container-page flex flex-col gap-10 sm:gap-12">
-    <h2 id="programs-title" class="text-title text-center text-blue">
+    <h2 id="programs-title" class="section-title text-title text-center text-blue">
       {programs.title}
     </h2>
 
@@ -25,15 +26,63 @@ const { programs } = t.courses;
       {PROGRAMS.map((program, index) => {
         const name = programs.items[program.id];
         return (
-          <li class:list={['program-row reveal', index === 1 && 'program-row--reverse']}>
+          <li
+            class:list={[
+              'program-row reveal',
+              index === 1 && 'program-row--reverse',
+              program.id === 'children' && 'program-row--children',
+            ]}
+          >
+            {program.id === 'children' && (
+              <>
+                <svg
+                  class="children-wave children-wave--top"
+                  viewBox="0 0 1440 28"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M0 0H1440V12C1200 24 960 0 720 12C480 24 240 0 0 12Z" fill="currentColor" />
+                </svg>
+                <svg
+                  class="children-wave children-wave--bottom"
+                  viewBox="0 0 1440 28"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M0 0H1440V12C1200 24 960 0 720 12C480 24 240 0 0 12Z" fill="currentColor" />
+                </svg>
+                <svg
+                  class="children-shape children-shape--star"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="m12 1.5 2.7 6.1 6.6.6-5 4.4 1.5 6.5-5.8-3.4-5.8 3.4 1.5-6.5-5-4.4 6.6-.6z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span class="children-shape children-shape--dot" aria-hidden="true"></span>
+                <span class="children-shape children-shape--half" aria-hidden="true"></span>
+              </>
+            )}
             <div data-reveal-item class="program-copy flex flex-col items-start gap-4 sm:gap-5">
               <div class="flex items-center gap-3.5">
                 <span class="grid size-11 shrink-0 place-items-center rounded-sm bg-blue text-white">
                   <Icon name={program.icon} class="size-5.5" />
                 </span>
-                <h3 class="text-subtitle sm:text-title text-blue">{name}</h3>
+                <h3
+                  class:list={[
+                    'text-subtitle sm:text-title text-blue',
+                    program.id === 'children' && 'program-heading--children',
+                  ]}
+                >
+                  {name}
+                </h3>
               </div>
-              <p class="text-lead text-blue/88">{programs.descriptions[program.id]}</p>
+              <p class="text-lead text-blue">{programs.descriptions[program.id]}</p>
               <WhatsAppButton lang={lang} message={t.whatsapp.messages[program.messageKey]}>
                 {programs.cta}
                 <span class="sr-only"> ({name})</span>
@@ -51,34 +100,3 @@ const { programs } = t.courses;
     </ul>
   </div>
 </section>
-
-<style>
-  .program-row {
-    display: grid;
-    grid-template-areas: 'copy' 'gallery';
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(1.5rem, 3.5vw, 2.75rem);
-  }
-
-  .program-copy {
-    grid-area: copy;
-  }
-
-  .program-gallery {
-    grid-area: gallery;
-    min-width: 0;
-  }
-
-  @media (min-width: 48rem) {
-    .program-row {
-      grid-template-areas: 'copy gallery';
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    }
-
-    .program-row--reverse {
-      grid-template-areas: 'gallery copy';
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    }
-  }
-</style>

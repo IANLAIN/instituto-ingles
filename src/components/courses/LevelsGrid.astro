@@ -14,14 +14,14 @@ const { cefr } = getDictionary(lang).courses;
 
 <section
   aria-labelledby="levels-title"
-  class="section-space reveal border-y border-blue/12 bg-blue/4 text-blue"
+  class="section-space reveal border-y border-line bg-neutral text-blue"
 >
   <div class="container-page flex flex-col gap-8 sm:gap-10">
     <div data-reveal-item class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
-      <h2 id="levels-title" class="text-title text-blue">
+      <h2 id="levels-title" class="section-title text-title text-blue">
         {cefr.title}
       </h2>
-      <p class="text-lead text-blue/88">{cefr.intro}</p>
+      <p class="text-lead text-blue">{cefr.intro}</p>
     </div>
 
     <ul class="grid gap-6 md:grid-cols-4 md:auto-rows-fr lg:grid-cols-6">

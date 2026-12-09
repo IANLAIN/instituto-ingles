@@ -19,7 +19,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-semibold tracking-[-0.015em];
+    @apply font-display font-semibold;
     text-wrap: balance;
   }
 
@@ -28,9 +28,14 @@
   }
 
   :focus-visible {
-    outline: 3px solid currentColor;
+    outline: var(--border-width-focus) solid var(--color-blue);
     outline-offset: 3px;
     border-radius: var(--radius-sm);
+  }
+
+  :is(.bg-blue, .bg-wine, footer) :focus-visible,
+  :focus-visible:is(.bg-blue, .bg-wine) {
+    outline-color: var(--color-amber);
   }
 
   ::selection {
@@ -51,28 +56,39 @@
 }
 
 @utility eyebrow {
-  @apply text-xs font-extrabold tracking-[0.18em] uppercase sm:text-sm;
+  @apply text-xs font-bold tracking-[0.08em] uppercase sm:text-sm;
+}
+
+@utility section-title {
+  &::after {
+    display: block;
+    width: 2.5rem;
+    height: var(--border-width-focus);
+    margin: var(--space-3) auto 0;
+    background: var(--color-amber);
+    content: '';
+  }
 }
 
 @utility reveal {
   transition:
-    opacity var(--duration-reveal) var(--ease-out),
-    transform var(--duration-reveal) var(--ease-out);
+    opacity var(--duration-reveal) var(--ease-standard),
+    transform var(--duration-reveal) var(--ease-standard);
 
   & [data-reveal-item] {
     transition:
-      opacity var(--duration-reveal) var(--ease-out),
-      transform var(--duration-reveal) var(--ease-out);
-    transition-delay: calc(var(--reveal-index, 0) * 65ms);
+      opacity var(--duration-reveal) var(--ease-standard),
+      transform var(--duration-reveal) var(--ease-standard);
+    transition-delay: calc(var(--reveal-index, 0) * var(--duration-stagger));
   }
 
   &[data-reveal='pending'] {
-    transform: translate3d(0, 0.85rem, 0);
+    transform: translate3d(0, 8px, 0);
     opacity: 0;
   }
 
   &[data-reveal='pending'] [data-reveal-item] {
-    transform: translate3d(0, 0.65rem, 0);
+    transform: translate3d(0, 6px, 0);
     opacity: 0;
   }
 
@@ -96,17 +112,14 @@
 }
 
 @utility card-interactive {
-  box-shadow: var(--shadow-card);
-  transition: transform var(--duration-normal) var(--ease-standard);
+  transition:
+    border-color var(--duration-normal) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard);
   &:hover,
   &:focus-within {
-    transform: translate3d(0, -0.25rem, 0);
+    border-color: var(--color-amber);
   }
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-    &:hover,
-    &:focus-within {
-      transform: none;
-    }
   }
 }

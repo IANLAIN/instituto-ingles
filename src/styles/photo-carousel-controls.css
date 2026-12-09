@@ -21,33 +21,29 @@
   width: 2.35rem;
   height: 2.35rem;
   place-items: center;
-  border: 1px solid color-mix(in oklab, var(--color-blue) 26%, transparent);
-  border-radius: var(--radius-pill);
+  border: var(--border-width-default) solid var(--color-line);
+  border-radius: var(--radius-sm);
   color: var(--color-blue);
-  background: color-mix(in oklab, var(--color-white) 92%, transparent);
+  background: var(--color-white);
   box-shadow: var(--shadow-sm);
-  opacity: 0.86;
   transition:
-    transform var(--duration-fast) var(--ease-standard),
-    opacity var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
     background-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
 }
 
 .photo-carousel__pause-badge:hover:not(:disabled),
 .photo-carousel__pause-badge:focus-visible {
-  transform: scale(1.06);
-  opacity: 1;
-  color: var(--color-white);
-  background: var(--color-blue);
+  border-color: var(--color-amber);
+  background: var(--color-amber-light);
 }
 
 .photo-carousel__button,
 .photo-carousel__indicator {
   display: grid;
   place-items: center;
-  border: 1px solid color-mix(in oklab, var(--color-blue) 24%, transparent);
-  border-radius: var(--radius-pill);
+  border: var(--border-width-default) solid var(--color-line);
+  border-radius: var(--radius-sm);
   color: var(--color-blue);
   background: var(--color-white);
 }
@@ -56,15 +52,15 @@
   width: 2.65rem;
   height: 2.65rem;
   transition:
-    transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
     background-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
 }
 
 .photo-carousel__button:hover:not(:disabled) {
-  transform: translate3d(0, -2px, 0);
-  color: var(--color-white);
-  background: var(--color-blue);
+  border-color: var(--color-amber);
+  color: var(--color-blue);
+  background: var(--color-amber-light);
 }
 
 .photo-carousel__button:disabled,
@@ -91,20 +87,22 @@
 .photo-carousel__indicator::before {
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: var(--radius-pill);
-  background: color-mix(in oklab, var(--color-blue) 35%, transparent);
+  border-radius: var(--radius-circle);
+  background: var(--color-line);
   transition: transform var(--duration-fast) var(--ease-standard);
   content: '';
 }
 
 .photo-carousel__indicator[aria-current='true']::before {
   width: 1.3rem;
+  height: 0.5rem;
+  border-radius: var(--radius-xs);
   background: var(--color-wine);
 }
 
 .photo-carousel :is(button):focus-visible,
 .photo-carousel:focus-visible {
-  outline: 3px solid var(--color-wine);
+  outline: var(--border-width-focus) solid var(--color-blue);
   outline-offset: 3px;
 }
 

@@ -13,6 +13,7 @@ Guía operativa para modificar este repositorio sin romper su arquitectura, acce
 | Formato de enlaces `tel:`, `mailto:`, `wa.me`, `@handle` o Google Maps          | `src/data/links.ts`                                                                                            |
 | Tarjetas mostradas en Contacto y datos de contacto del pie de página            | `src/data/contact.ts`                                                                                          |
 | Programas académicos oficiales e íconos/mensajes asociados                      | `src/data/programs.ts` + `src/i18n/courses-{es,en}.ts`                                                         |
+| Estilo propio del Programa General Niños (sin alterar su contenido)             | `src/components/courses/ProgramsSection.astro` + `src/styles/programs-section.css` + `src/styles/tokens.css`   |
 | Lista u orden de niveles MCER                                                   | `src/data/courses.ts` + `src/i18n/courses-{es,en}.ts`                                                          |
 | Slugs de rutas por idioma (`/es/cursos/`, `/en/courses/`, etc.)                 | `src/data/routes.ts`                                                                                           |
 | Cualquier texto visible, mensaje de WhatsApp, `alt`, `aria` o metadato SEO      | `src/i18n/{es,en}.ts` y `src/i18n/courses-{es,en}.ts`                                                          |
@@ -54,8 +55,11 @@ Guía operativa para modificar este repositorio sin romper su arquitectura, acce
 
 ### 5. Cambiar un color de la paleta
 
-1. Edita únicamente las variables `--color-*` en `src/styles/tokens.css` y ejecuta `npm run icons` si cambió el color de tema o fondo del `site.webmanifest`.
-2. Comprueba el contraste WCAG 2.2 AA (>= 4.5:1 en texto normal, >= 3:1 en texto grande y controles) de todas las combinaciones donde participe el color antes de dar por bueno el cambio.
+1. Edita únicamente los tokens de color en `src/styles/tokens.css` y ejecuta `npm run icons` si cambió el color de tema o fondo del `site.webmanifest`.
+2. Conserva la paleta mate azul, vinotinto, blanco y ámbar; no añadas degradados, brillos, desenfoques ni sombras de color.
+3. Comprueba el contraste WCAG 2.2 AA de cada combinación nueva. Sobre amarillo usa texto azul o vinotinto; nunca texto amarillo sobre blanco ni blanco sobre amarillo.
+
+El bloque infantil se presenta con el token `--color-amber-light`, ondas SVG decorativas ocultas a tecnologías de asistencia y hasta tres formas geométricas. Su carrusel conserva sus controles y comportamiento; el marco blanco y la sombra azul sólida se limitan a ese bloque.
 
 ### 6. Agregar un componente
 
@@ -74,7 +78,7 @@ Guía operativa para modificar este repositorio sin romper su arquitectura, acce
 ## Reglas obligatorias y prohibiciones
 
 - **Prohibido publicar datos variables, obsoletos o inventados:** no publiques tarifas, matrícula, descuentos, devoluciones, medios de pago, cuentas bancarias, horarios, duración de niveles/programas, intensidad horaria, tamaño de grupos, la licencia `0858` ni referencias a Moodle o plataformas virtuales inactivas; tampoco inventes testimonios, biografías ni coordenadas geográficas.
-- **Prohibido romper contraste o paleta:** no escribas colores hexadecimales/RGB fuera de `src/styles/tokens.css` y **nunca** pongas texto vinotinto sobre fondo azul ni texto azul sobre fondo vinotinto.
+- **Prohibido romper contraste o paleta:** no escribas colores hexadecimales/RGB fuera de `src/styles/tokens.css`; nunca pongas texto vinotinto sobre fondo azul, azul sobre vinotinto ni amarillo sobre blanco. Evita degradados, brillos, desenfoques y sombras coloreadas.
 - **Prohibido duplicar páginas por idioma:** una sola vista/componente sirve a `es` y `en` recibiendo `lang`.
 - **Prohibido ensuciar el proyecto:** no agregues frameworks UI ni librerías externas de carrusel o animación, no crees copias `*.bak` / `*_v2`, no modifiques `README.md` (debe contener únicamente la línea del logo y el nombre) y no dejes artefactos de compilación o capturas tras finalizar.
 - **Obligación documental:** cualquier cambio en estructura de carpetas, rutas, scripts o decisiones arquitectónicas **debe** reflejarse en el mismo cambio dentro de `AGENTS.md`, `docs/ARCHITECTURE.md` y `docs/CONTRIBUTING.md` sin duplicar texto entre ellos.

@@ -49,6 +49,7 @@ npm run build && npm run preview -- --host 0.0.0.0 --port 4321
 - **Archivos y carpetas:** componentes Astro y vistas en `PascalCase.astro` (`CourseCard.astro`, `HomeView.astro`); módulos TypeScript, scripts y hojas de estilo en `kebab-case` (`locale-storage.ts`, `tokens.css`); rutas según las convenciones de `src/pages/`.
 - **Responsabilidad única y tamaño:** separa datos (`src/data/`), traducciones (`src/i18n/`), lógica de cliente (`src/scripts/`), estilos (`src/styles/`), vistas (`src/views/`) y componentes (`src/components/`). Ningún archivo en `src/` debe superar `150` líneas.
 - **Tipado estricto:** no uses `any` ni desactives reglas de TypeScript o ESLint sin justificación técnica documentada.
+- **Estilos por sección:** mantén los valores de color, radios, bordes, sombras y tiempos en `src/styles/tokens.css`. Las reglas específicas de los programas viven en `src/styles/programs-section.css`; limita el amarillo al acento y al bloque infantil, y verifica el contraste AA de sus combinaciones.
 
 ## Galerías fotográficas y activos
 
@@ -64,7 +65,7 @@ npm run build && npm run preview -- --host 0.0.0.0 --port 4321
 
 ## Pruebas
 
-- **Unitarias (`tests/unit/`):** validan detección de idioma, mapa de rutas, enlaces oficiales (`tel:`, `mailto:`, `wa.me`, Google Maps, redes), favicons binarios reproducibles, simetría y uso real del 100 % de claves/componentes/íconos, paleta exclusiva en `tokens.css` y límite de `<= 150` líneas por archivo.
+- **Unitarias (`tests/unit/`):** validan detección de idioma, mapa de rutas, enlaces oficiales (`tel:`, `mailto:`, `wa.me`, Google Maps, redes), favicons binarios reproducibles, simetría y uso real del 100 % de claves/componentes/íconos, tokens de paleta, contrastes WCAG AA y límite de `<= 150` líneas por archivo.
 - **Extremo a extremo (`tests/e2e/`):** validan en Chromium y Firefox las 6 rutas localizadas, `/`, `/404`, `robots.txt` y `sitemap-index.xml`; ausencia de errores o advertencias de consola y 404 de red; primera vista móvil integrada en `375×667` y separación armónica entre banner, carrusel `4:3` y tarjeta del lema; avance infinito de `3 s`, pausa y reanudación con el reloj simulado de Playwright (`page.clock`) con y sin `prefers-reduced-motion`; deslizamiento táctil y zoom `<dialog>` con retorno de foco; 9 resoluciones (`320×568`, `360×800`, `375×667`, `768×1024`, `844×390`, `1280×720`, `1440×900`, `1920×1080` y `3840×2160`); degradación si JavaScript está desactivado o falla; y cumplimiento WCAG 2.2 AA con `axe-core`.
 
 ## Formato de commits

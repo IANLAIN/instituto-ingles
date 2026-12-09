@@ -22,7 +22,7 @@ const { channel, newTabLabel } = Astro.props;
     </div>
 
     {channel.kind === 'cta' ? (
-      <div class="flex min-w-0 flex-col gap-1 text-lg text-blue/85 wrap-anywhere">
+      <div class="flex min-w-0 flex-col gap-1 text-lg text-blue wrap-anywhere">
         {channel.lines.map((line) => (
           <p>{line}</p>
         ))}
@@ -33,15 +33,13 @@ const { channel, newTabLabel } = Astro.props;
           <li>
             <a
               href={phone.href}
-              class="group flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-sm border-2 border-blue/16 bg-white px-4 py-2.5 transition-colors hover:border-blue hover:bg-blue/4 motion-reduce:transition-none"
+              class="group flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-sm border border-line bg-white px-4 py-2.5 transition-colors hover:border-amber hover:bg-amber-light motion-reduce:transition-none"
             >
               <span class="flex flex-col">
-                <span class="text-xs font-extrabold tracking-wider text-blue/75 uppercase">
-                  {phone.label}
-                </span>
+                <span class="text-xs font-bold text-blue">{phone.label}</span>
                 <span class="text-lg font-bold text-blue">{phone.display}</span>
               </span>
-              <span class="inline-flex items-center gap-1.5 rounded-pill bg-wine px-3.5 py-1.5 text-sm font-bold text-white transition-colors group-hover:bg-wine/90 motion-reduce:transition-none">
+              <span class="inline-flex items-center gap-1.5 rounded-sm bg-wine px-3.5 py-1.5 text-sm font-bold text-white transition-colors motion-reduce:transition-none">
                 <Icon name="phone" class="size-4 shrink-0" />
                 <span>{phone.action}</span>
               </span>

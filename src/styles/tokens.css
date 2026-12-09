@@ -1,6 +1,6 @@
 /*
  * Design tokens — single source of truth for palette, typography, radii,
- * shadows, layout container, spacing scale and motion curves/durations.
+ * borders, shadows, layout, spacing and motion.
  * Tailwind defaults are reset so only official tokens exist.
  */
 @theme {
@@ -8,41 +8,42 @@
   --color-white: #ffffff;
   --color-blue: #052779;
   --color-wine: #7c091a;
+  --color-amber: #e6b422;
+  --color-amber-light: #fbefc4;
+  --color-neutral: #f4f5f7;
+  --color-line: #d6dae2;
+  --color-shadow: rgb(0 0 0 / 8%);
 
   --font-*: initial;
   --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
 
   --radius-*: initial;
-  --radius-sm: 0.625rem;
-  --radius-md: 0.95rem;
-  --radius-card: 1.25rem;
-  --radius-pill: 9999px;
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-card: 0.5rem;
+  --radius-child: 14px;
+  --radius-circle: 50%;
 
   --shadow-*: initial;
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
   --text-shadow-*: initial;
-  --shadow-sm: 0 2px 8px -2px color-mix(in oklab, var(--color-blue) 12%, transparent);
-  --shadow-card:
-    0 2px 6px color-mix(in oklab, var(--color-blue) 6%, transparent),
-    0 18px 38px -22px color-mix(in oklab, var(--color-blue) 28%, transparent);
-  --shadow-card-hover:
-    0 6px 14px -4px color-mix(in oklab, var(--color-blue) 12%, transparent),
-    0 26px 48px -22px color-mix(in oklab, var(--color-blue) 36%, transparent);
-  --shadow-cta:
-    0 4px 10px -2px color-mix(in oklab, var(--color-wine) 28%, transparent),
-    0 14px 28px -12px color-mix(in oklab, var(--color-wine) 54%, transparent);
-  --shadow-gallery:
-    0 4px 12px -2px color-mix(in oklab, var(--color-blue) 12%, transparent),
-    0 24px 52px -24px color-mix(in oklab, var(--color-blue) 40%, transparent);
+  --shadow-sm: 0 1px 3px var(--color-shadow);
+  --shadow-gallery: var(--shadow-sm);
+  --shadow-child: 6px 6px 0 var(--color-blue);
 
-  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration-fast: 180ms;
-  --duration-normal: 280ms;
-  --duration-reveal: 520ms;
-  --duration-carousel: 520ms;
+  --duration-normal: 200ms;
+  --duration-reveal: 220ms;
+  --duration-carousel: 250ms;
+  --duration-stagger: 45ms;
+  --duration-wa-ring: 2.8s;
+
+  --text-child-title: clamp(1.45rem, 1.25rem + 0.8vw, 1.9rem);
+  --text-child-title--line-height: 1.15;
 
   --text-hero: clamp(2.05rem, 1.45rem + 2.9vw, 3.85rem);
   --text-hero--line-height: 1.07;
@@ -69,4 +70,8 @@
   --space-12: 3rem;
   --space-gutter: clamp(1.125rem, 0.7rem + 2vw, 2.75rem);
   --space-section: clamp(3rem, 2.15rem + 3vw, 4.85rem);
+  --border-width-focus: 2px;
+  --border-width-default: 1px;
+  --border-width-ring: 1px;
+  --border-width-child-frame: 8px;
 }

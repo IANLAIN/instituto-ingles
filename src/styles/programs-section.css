@@ -1,0 +1,133 @@
+.program-row {
+  display: grid;
+  grid-template-areas: 'copy' 'gallery';
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.program-copy {
+  grid-area: copy;
+}
+
+.program-gallery {
+  grid-area: gallery;
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .program-row {
+    grid-template-areas: 'copy gallery';
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .program-row--reverse {
+    grid-template-areas: 'gallery copy';
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.program-row--children {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--space-12);
+}
+
+.program-row--children::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--color-amber-light);
+  content: '';
+}
+
+.program-row--children .program-copy,
+.program-row--children .program-gallery {
+  position: relative;
+  z-index: 1;
+}
+
+.program-heading--children {
+  font-family: var(--font-sans);
+  font-size: var(--text-child-title);
+  font-weight: 800;
+  line-height: var(--text-child-title--line-height);
+}
+
+.program-row--children .program-copy > a {
+  border-radius: var(--radius-md);
+}
+
+.program-row--children .photo-carousel__slide {
+  border: var(--border-width-child-frame) solid var(--color-white);
+  border-radius: var(--radius-child);
+  box-shadow: none;
+}
+
+.program-row--children .photo-carousel__slide[data-position='active'] {
+  box-shadow: var(--shadow-child);
+}
+
+:root[data-js='true'] .program-row--children .photo-carousel__slide[data-position='active']:hover {
+  transform: translate3d(0, 0, 0) scale(1) rotate(-1deg);
+}
+
+.children-wave {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  width: 100vw;
+  height: 18px;
+  transform: translateX(-50%);
+  color: var(--color-white);
+  pointer-events: none;
+}
+
+.children-wave--top {
+  top: 0;
+}
+
+.children-wave--bottom {
+  bottom: 0;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.children-shape {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.children-shape--star {
+  top: var(--space-3);
+  right: var(--space-gutter);
+  width: 1rem;
+  color: var(--color-blue);
+}
+
+.children-shape--dot {
+  top: var(--space-3);
+  left: var(--space-gutter);
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-circle);
+  background: var(--color-wine);
+}
+
+.children-shape--half {
+  bottom: var(--space-3);
+  left: var(--space-gutter);
+  width: 1.25rem;
+  height: 0.625rem;
+  border-radius: var(--radius-circle) var(--radius-circle) 0 0;
+  background: var(--color-amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-js='true'] .program-row--children .photo-carousel__slide[data-position='active']:hover {
+    transform: none;
+  }
+}

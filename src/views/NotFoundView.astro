@@ -22,10 +22,10 @@ const es = getDictionary(DEFAULT_LOCALE);
     tabindex="-1"
     class="section-space container-page flex flex-1 items-center justify-center"
   >
-    <div class="flex w-full max-w-xl flex-col items-center gap-6 rounded-card border-2 border-blue/16 bg-white p-8 text-center shadow-card sm:p-10">
+    <div class="flex w-full max-w-xl flex-col items-center gap-6 rounded-card border border-line bg-white p-8 text-center sm:p-10">
       <p class="eyebrow text-wine">404</p>
       <h1 class="text-title text-blue">{es.notFound.title}</h1>
-      <div class="flex flex-col gap-2 text-blue/85">
+      <div class="flex flex-col gap-2 text-blue">
         {LOCALES.map((locale) => (
           <p lang={locale}>{getDictionary(locale).notFound.text}</p>
         ))}
