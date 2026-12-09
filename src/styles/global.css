@@ -51,6 +51,28 @@
   padding-right: max(var(--space-gutter), env(safe-area-inset-right));
 }
 
+@media (max-width: 47.999rem) {
+  :root {
+    --space-wa-offset: 2.25rem;
+  }
+
+  main .container-page,
+  footer .container-page {
+    padding-right: calc(
+      max(var(--space-gutter), env(safe-area-inset-right)) + var(--space-wa-clearance)
+    );
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 101rem) {
+  main .container-page,
+  footer .container-page {
+    padding-right: calc(
+      max(var(--space-gutter), env(safe-area-inset-right)) + var(--space-wa-clearance-labeled)
+    );
+  }
+}
+
 @utility section-space {
   padding-block: var(--space-section);
 }

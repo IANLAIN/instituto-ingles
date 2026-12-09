@@ -21,6 +21,7 @@ Guía operativa para modificar este repositorio sin romper su arquitectura, acce
 | Banner a todo el ancho, carrusel `home` y tarjeta del lema/CTA de Inicio        | `src/components/home/HeroSection.astro` + `src/views/HomeView.astro`                                           |
 | Colores, tipografías, contenedor, espaciados, sombras, radios y tiempos         | `src/styles/tokens.css`                                                                                        |
 | Estilos base, utilidades de layout y entrada escalonada (`reveal`)              | `src/styles/global.css` + `src/scripts/reveal-sections.ts`                                                     |
+| Espacio reservado para el botón flotante en contenido móvil                     | `src/styles/tokens.css` (`--space-wa-clearance*`) + `src/styles/global.css`                                    |
 | Carrusel `4:3`, controles opcionales/pausa discreta y zoom `<dialog>`           | `src/components/ui/PhotoCarousel*.astro` + `src/scripts/photo-carousel*.ts` + `src/styles/photo-carousel*.css` |
 | Logo, banner o fotografía de la directora                                       | `src/assets/images/` (`logo_instituto.png`, `banner_instituto.png`, `sandra.png`)                              |
 | Fotos de carruseles de Inicio y Cursos                                          | `src/assets/images/gallery/{home,children,teens-adults}/` + `src/data/galleries.ts`                            |

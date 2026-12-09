@@ -37,7 +37,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  left: 50%;
+  left: calc(50% + var(--space-wa-offset));
   width: 100vw;
   transform: translateX(-50%);
   background: var(--color-amber-light);
@@ -78,7 +78,7 @@
 .children-wave {
   position: absolute;
   z-index: 2;
-  left: 50%;
+  left: calc(50% + var(--space-wa-offset));
   width: 100vw;
   height: 18px;
   transform: translateX(-50%);

@@ -25,6 +25,15 @@ test.describe('matte palette and children program styling', () => {
 
         return {
           background: getComputedStyle(row, '::before').backgroundColor,
+          backgroundBleeds: (() => {
+            const background = getComputedStyle(row, '::before');
+            const left =
+              row.getBoundingClientRect().left +
+              Number.parseFloat(background.left) -
+              Number.parseFloat(background.width) / 2;
+            const width = Number.parseFloat(background.width);
+            return left <= 1 && left + width >= window.innerWidth - 1;
+          })(),
           fontFamily: heading ? getComputedStyle(heading).fontFamily : '',
           fontWeight: heading ? getComputedStyle(heading).fontWeight : '',
           frameBorder: frameStyle?.borderTopWidth,
@@ -36,6 +45,7 @@ test.describe('matte palette and children program styling', () => {
       });
 
       expect(details.background).toBe('rgb(251, 239, 196)');
+      expect(details.backgroundBleeds).toBe(true);
       expect(details.fontFamily.toLowerCase()).toContain('nunito variable');
       expect(details.fontWeight).toBe('800');
       expect(details.frameBorder).toBe('8px');
@@ -82,5 +92,62 @@ test.describe('matte palette and children program styling', () => {
     const after = await activeSlide.evaluate((slide) => getComputedStyle(slide).transform);
 
     expect(after).not.toBe(before);
+  });
+
+  test('keeps page content clear of the fixed WhatsApp control', async ({ page }) => {
+    const routes = ['/es/', '/es/cursos/', '/es/contacto/', '/en/', '/en/courses/', '/en/contact/'];
+    const widths = [320, 375, 640, 768, 1024, 1280, 1440, 1920];
+
+    for (const route of routes) {
+      await page.goto(withBase(route));
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight) {
+          window.scrollTo(0, y);
+          await new Promise((resolve) => setTimeout(resolve, 40));
+        }
+        window.scrollTo(0, 0);
+      });
+
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 812 });
+        const overlaps = await page.evaluate(() => {
+          const button = document.querySelector('[data-whatsapp-float]')?.getBoundingClientRect();
+          if (!button) return ['missing floating WhatsApp control'];
+
+          return [
+            ...document.querySelectorAll(
+              'main h1, main h2, main h3, main p, main a, main button, main img, footer p, footer a, footer button',
+            ),
+          ]
+            .filter(
+              (element) =>
+                !element.closest('[data-whatsapp-float]') && !element.closest('[aria-hidden="true"]'),
+            )
+            .filter((element) => {
+              const style = getComputedStyle(element);
+              const rect = element.getBoundingClientRect();
+              return (
+                style.display !== 'none' &&
+                style.visibility !== 'hidden' &&
+                Number(style.opacity) > 0.05 &&
+                rect.width > 4 &&
+                rect.height > 4
+              );
+            })
+            .filter((element) => {
+              const rect = element.getBoundingClientRect();
+              return (
+                rect.right > button.left &&
+                rect.left < button.right &&
+                rect.bottom > button.top &&
+                rect.top < button.bottom
+              );
+            })
+            .map((element) => `${element.tagName.toLowerCase()} ${element.textContent?.trim()}`);
+        });
+
+        expect(overlaps, `${route} at ${width}px`).toEqual([]);
+      }
+    }
   });
 });
