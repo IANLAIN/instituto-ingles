@@ -6,6 +6,7 @@ import banner from '../../assets/images/banner_instituto.png';
 import { formatPageTitle, INSTITUTE } from '../../data/institute';
 import { LOCALES, type Locale } from '../../i18n/config';
 import { getDictionary, otherLocales } from '../../i18n';
+import { BASE_PREFIX, isSiteRoot, withBase } from '../../i18n/routing';
 import Favicons from './Favicons.astro';
 import StructuredData from './StructuredData.astro';
 
@@ -24,8 +25,9 @@ const fullTitle = formatPageTitle(sectionLabel);
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const canonical = absolute(Astro.url.pathname);
 const ogImage = await getImage({ src: banner, width: 1200, format: 'jpg' });
-const ogImageUrl = absolute(ogImage.src);
-const isRootRedirect = Astro.url.pathname === '/';
+const ogSrc = BASE_PREFIX && !ogImage.src.startsWith(BASE_PREFIX) ? withBase(ogImage.src) : ogImage.src;
+const ogImageUrl = absolute(ogSrc);
+const isRootRedirect = isSiteRoot(Astro.url.pathname);
 ---
 
 <title>{fullTitle}</title>
@@ -36,7 +38,7 @@ const isRootRedirect = Astro.url.pathname === '/';
     {LOCALES.map((locale) => (
       <link rel="alternate" hreflang={locale} href={absolute(alternates[locale])} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={absolute('/')} />
+    <link rel="alternate" hreflang="x-default" href={absolute(withBase('/'))} />
   </>
 )}
 

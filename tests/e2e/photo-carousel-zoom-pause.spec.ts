@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { withBase } from '../../src/i18n/routing';
 
 declare global {
   interface Window {
@@ -26,7 +27,7 @@ test('pauses autoplay while zoomed, restores focus, and resumes after focus leav
   });
 
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/es/');
+  await page.goto(withBase('/es/'));
   const carousel = page.locator('[data-photo-carousel][data-gallery="home"]');
   await carousel.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);

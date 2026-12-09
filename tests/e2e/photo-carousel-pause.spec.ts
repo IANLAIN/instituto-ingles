@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
+import { withBase } from '../../src/i18n/routing';
 
 test('pauses for pointer, focus, touch, zoom, off-screen and hidden tab, and always resumes (simulated clock)', async ({
   page,
 }) => {
   await page.clock.install();
   await page.setViewportSize({ width: 1280, height: 520 });
-  await page.goto('/es/cursos/');
+  await page.goto(withBase('/es/cursos/'));
 
   const carousel = page.locator('[data-photo-carousel][data-gallery="children"]');
   await carousel.scrollIntoViewIfNeeded();

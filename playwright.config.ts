@@ -1,7 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
+import { withBase } from './src/i18n/routing';
 
 const PORT = 4390;
-const BASE_URL = `http://127.0.0.1:${PORT}`;
+const LIVE_ORIGIN = process.env['PLAYWRIGHT_ORIGIN']?.replace(/\/+$/, '');
+const LOCAL_ORIGIN = `http://127.0.0.1:${PORT}`;
+const ORIGIN = LIVE_ORIGIN ?? LOCAL_ORIGIN;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -10,7 +13,7 @@ export default defineConfig({
   retries: 0,
   reporter: 'list',
   use: {
-    baseURL: BASE_URL,
+    baseURL: ORIGIN,
     trace: 'off',
   },
   projects: [
@@ -23,9 +26,13 @@ export default defineConfig({
       use: { ...devices['Desktop Firefox'] },
     },
   ],
-  webServer: {
-    command: `npm run preview -- --no-background --ignore-lock --host 127.0.0.1 --port ${PORT}`,
-    url: BASE_URL,
-    reuseExistingServer: !process.env['CI'],
-  },
+  ...(LIVE_ORIGIN
+    ? {}
+    : {
+        webServer: {
+          command: `npm run preview -- --no-background --ignore-lock --host 127.0.0.1 --port ${PORT}`,
+          url: `${LOCAL_ORIGIN}${withBase('/')}`,
+          reuseExistingServer: !process.env['CI'],
+        },
+      }),
 });

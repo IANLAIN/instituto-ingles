@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { withBase } from '../../src/i18n/routing';
 
 test.describe('photo carousels', () => {
   test('loads each gallery from its folder with optimized responsive images', async ({ page }) => {
-    await page.goto('/es/cursos/');
+    await page.goto(withBase('/es/cursos/'));
     const children = page.locator('[data-photo-carousel][data-gallery="children"]');
     const teens = page.locator('[data-photo-carousel][data-gallery="teens-adults"]');
     await expect(children).toHaveAttribute('data-mode', 'coverflow');
@@ -14,7 +15,7 @@ test.describe('photo carousels', () => {
       /\/_astro\//,
     );
     await expect(children.locator('img').first()).toHaveAttribute('srcset', /w/);
-    await page.goto('/es/');
+    await page.goto(withBase('/es/'));
     const home = page.locator('[data-photo-carousel][data-gallery="home"]');
     await expect(home).toHaveAttribute('data-mode', 'duo');
     await expect(home.locator('[data-carousel-slide]')).toHaveCount(2);
@@ -28,7 +29,7 @@ test.describe('photo carousels', () => {
       { width: 1440, height: 900 },
     ]) {
       await page.setViewportSize(viewport);
-      await page.goto('/es/cursos/');
+      await page.goto(withBase('/es/cursos/'));
       const activeSlide = page.locator(
         '[data-photo-carousel][data-gallery="children"] [data-position="active"]',
       );
@@ -41,7 +42,7 @@ test.describe('photo carousels', () => {
 
   test('eagerly loads only the active photo and its next slide when in view', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 680 });
-    await page.goto('/es/cursos/');
+    await page.goto(withBase('/es/cursos/'));
     const children = page.locator('[data-photo-carousel][data-gallery="children"]');
     const teens = page.locator('[data-photo-carousel][data-gallery="teens-adults"]');
     await expect(teens.locator('img').first()).toHaveAttribute('loading', 'lazy');
@@ -56,7 +57,7 @@ test.describe('photo carousels', () => {
   }) => {
     await page.clock.install();
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/es/');
+    await page.goto(withBase('/es/'));
 
     const home = page.locator('[data-photo-carousel][data-gallery="home"]');
     await expect(home).toHaveAttribute('data-active-index', '0');
@@ -88,7 +89,7 @@ test.describe('photo carousels', () => {
   test('supports buttons, indicators, keyboard arrows and touch swipe without opening zoom', async ({
     page,
   }) => {
-    await page.goto('/es/cursos/');
+    await page.goto(withBase('/es/cursos/'));
     const carousel = page.locator('[data-photo-carousel][data-gallery="children"]');
     await carousel.scrollIntoViewIfNeeded();
     await carousel.locator('[data-carousel-next]').click();
@@ -121,7 +122,7 @@ test.describe('photo carousels', () => {
   }) => {
     await page.clock.install();
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/es/cursos/');
+    await page.goto(withBase('/es/cursos/'));
     const carousel = page.locator('[data-photo-carousel][data-gallery="children"]');
     await carousel.scrollIntoViewIfNeeded();
     await expect(carousel).toHaveAttribute('data-reduced-motion', 'true');
@@ -134,7 +135,7 @@ test.describe('photo carousels', () => {
   });
 
   test('exposes only the active slide and uses bilingual descriptive alt text', async ({ page }) => {
-    await page.goto('/es/cursos/');
+    await page.goto(withBase('/es/cursos/'));
     const carousel = page.locator('[data-photo-carousel][data-gallery="children"]');
     await carousel.scrollIntoViewIfNeeded();
     const slides = carousel.locator('[data-carousel-slide]');
@@ -147,7 +148,7 @@ test.describe('photo carousels', () => {
     await carousel.locator('[data-carousel-next]').click();
     await expect(slides.nth(1).locator('img')).toHaveAttribute('alt', 'Clase de niños, foto 2 de 5');
 
-    await page.goto('/en/courses/');
+    await page.goto(withBase('/en/courses/'));
     await expect(
       page.locator('[data-photo-carousel][data-gallery="children"] img').first(),
     ).toHaveAttribute('alt', "Children's class, photo 1 of 5");
@@ -157,7 +158,7 @@ test.describe('photo carousels', () => {
     test.use({ javaScriptEnabled: false });
 
     test('keeps a horizontally scrollable photo row without hidden slides', async ({ page }) => {
-      await page.goto('/es/');
+      await page.goto(withBase('/es/'));
       const carousel = page.locator('[data-photo-carousel][data-gallery="home"]');
       await expect(carousel.locator('[data-carousel-slide]')).toHaveCount(2);
       await expect(carousel.locator('[data-carousel-toggle]')).toBeHidden();

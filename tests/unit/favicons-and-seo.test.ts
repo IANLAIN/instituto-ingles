@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
+import { withBase } from '../../src/i18n/routing';
 
 const PUBLIC_DIR = join(process.cwd(), 'public');
 
@@ -50,9 +51,16 @@ describe('reproducible favicons and webmanifest in public/', () => {
 
     const manifest = JSON.parse(readFileSync(join(PUBLIC_DIR, 'site.webmanifest'), 'utf8')) as {
       name: string;
+      start_url: string;
+      scope: string;
       icons: { src: string; sizes: string }[];
     };
     expect(manifest.name).toBe('Instituto de Inglés');
-    expect(manifest.icons.map((i) => i.src)).toEqual(['/favicon-192x192.png', '/favicon-512x512.png']);
+    expect(manifest.start_url).toBe(withBase('/'));
+    expect(manifest.scope).toBe(withBase('/'));
+    expect(manifest.icons.map((i) => i.src)).toEqual([
+      withBase('/favicon-192x192.png'),
+      withBase('/favicon-512x512.png'),
+    ]);
   });
 });

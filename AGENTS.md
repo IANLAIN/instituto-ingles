@@ -6,7 +6,8 @@ Guía operativa para modificar este repositorio sin romper su arquitectura, acce
 
 | Quiero cambiar…                                                                 | Edita…                                                                                                         |
 | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Dominio público del sitio (`SITE_URL`)                                          | `astro.config.ts`                                                                                              |
+| Dominio público (`SITE_URL`) y subruta base (`SITE_BASE`) de GitHub Pages       | `src/data/site.ts` (consumido por `astro.config.ts`, `scripts/` y `tests/`)                                    |
+| Flujo de despliegue automático en GitHub Pages                                  | `.github/workflows/deploy.yml`                                                                                 |
 | Nombre, fundación, licencias, teléfonos, correo, dirección, Instagram o YouTube | `src/data/institute.ts`                                                                                        |
 | Formato único del título de pestaña y Open Graph (`formatPageTitle`)            | `src/data/institute.ts`                                                                                        |
 | Formato de enlaces `tel:`, `mailto:`, `wa.me`, `@handle` o Google Maps          | `src/data/links.ts`                                                                                            |

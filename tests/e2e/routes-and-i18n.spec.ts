@@ -1,28 +1,40 @@
 import { expect, test, type Page } from '@playwright/test';
+import { SITE_URL } from '../../src/data/site';
+import { withBase } from '../../src/i18n/routing';
 
 const ALL_ROUTES = [
-  { path: '/es/', lang: 'es', title: 'Instituto de Inglés | Inicio', h1: 'Instituto de Inglés' },
   {
-    path: '/es/cursos/',
+    path: withBase('/es/'),
+    lang: 'es',
+    title: 'Instituto de Inglés | Inicio',
+    h1: 'Instituto de Inglés',
+  },
+  {
+    path: withBase('/es/cursos/'),
     lang: 'es',
     title: 'Instituto de Inglés | Cursos',
     h1: 'Cursos de inglés desde el nivel básico (A1) hasta el avanzado (C1)',
   },
   {
-    path: '/es/contacto/',
+    path: withBase('/es/contacto/'),
     lang: 'es',
     title: 'Instituto de Inglés | Contacto',
     h1: 'Sandra Baldión Franco',
   },
-  { path: '/en/', lang: 'en', title: 'Instituto de Inglés | Home', h1: 'Instituto de Inglés' },
   {
-    path: '/en/courses/',
+    path: withBase('/en/'),
+    lang: 'en',
+    title: 'Instituto de Inglés | Home',
+    h1: 'Instituto de Inglés',
+  },
+  {
+    path: withBase('/en/courses/'),
     lang: 'en',
     title: 'Instituto de Inglés | Courses',
     h1: 'English courses from basic (A1) to advanced (C1) level',
   },
   {
-    path: '/en/contact/',
+    path: withBase('/en/contact/'),
     lang: 'en',
     title: 'Instituto de Inglés | Contact',
     h1: 'Sandra Baldión Franco',
@@ -61,13 +73,15 @@ test.describe('routes, titles, favicons, structured data and i18n behavior', () 
       await expect(page.locator('#site-menu')).toBeVisible();
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        `https://example.com${route.path}`,
+        `${SITE_URL}${route.path}`,
       );
-      await expect(page.locator('link[rel="icon"][href="/favicon.ico"]')).toHaveCount(1);
+      await expect(page.locator(`link[rel="icon"][href="${withBase('/favicon.ico')}"]`)).toHaveCount(1);
       await expect(
-        page.locator('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]'),
+        page.locator(`link[rel="apple-touch-icon"][href="${withBase('/apple-touch-icon.png')}"]`),
       ).toHaveCount(1);
-      await expect(page.locator('link[rel="manifest"][href="/site.webmanifest"]')).toHaveCount(1);
+      await expect(
+        page.locator(`link[rel="manifest"][href="${withBase('/site.webmanifest')}"]`),
+      ).toHaveCount(1);
 
       const jsonLd = JSON.parse(
         (await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}',
@@ -76,6 +90,7 @@ test.describe('routes, titles, favicons, structured data and i18n behavior', () 
       expect(jsonLd['foundingDate']).toBe('1994');
       expect(jsonLd['email']).toBe('instituto.aeiweb@gmail.com');
       expect(jsonLd['telephone']).toEqual(['+573165365863', '+576022138596']);
+      expect(jsonLd['logo']).toBe(`${SITE_URL}${withBase('/favicon-512x512.png')}`);
 
       await expect
         .poll(() =>
@@ -104,7 +119,7 @@ test.describe('routes, titles, favicons, structured data and i18n behavior', () 
   }
 
   test('renders Home introduction and official licenses', async ({ page }) => {
-    await page.goto('/es/');
+    await page.goto(withBase('/es/'));
     await expect(page.locator('main h1')).toHaveClass(/sr-only/);
     await expect(page.locator('main')).toContainText('¡Tu futuro empieza ya!');
     await expect(page.locator('main')).toContainText('Estudia inglés con nosotros');

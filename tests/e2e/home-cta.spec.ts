@@ -1,22 +1,23 @@
 import { expect, test } from '@playwright/test';
+import { withBase } from '../../src/i18n/routing';
 
 test('places one bilingual Home CTA below the carousel with exact motto and buttons', async ({
   page,
 }) => {
   const locales = [
     {
-      path: '/es/',
+      path: withBase('/es/'),
       motto: 'Inglés personalizado para tu vida desde 1994',
       primary: /Escríbenos por WhatsApp/,
       courses: 'Ver cursos',
-      coursePath: '/es/cursos/',
+      coursePath: withBase('/es/cursos/'),
     },
     {
-      path: '/en/',
+      path: withBase('/en/'),
       motto: 'Personalized English for your life since 1994',
       primary: /Message us on WhatsApp/,
       courses: 'View courses',
-      coursePath: '/en/courses/',
+      coursePath: withBase('/en/courses/'),
     },
   ] as const;
 

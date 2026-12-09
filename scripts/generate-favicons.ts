@@ -2,11 +2,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { INSTITUTE } from '../src/data/institute.ts';
+import { SITE_BASE } from '../src/data/site.ts';
 import { es } from '../src/i18n/es.ts';
 
 const ROOT = process.cwd();
 const LOGO_PATH = join(ROOT, 'src/assets/images/logo_instituto.png');
 const PUBLIC_DIR = join(ROOT, 'public');
+const BASE_PREFIX = SITE_BASE === '/' ? '' : SITE_BASE.replace(/\/+$/, '');
 
 const ICO_SIZES = [16, 32, 48] as const;
 const PNG_TARGETS = [
@@ -89,7 +91,7 @@ async function main(): Promise<void> {
     writeFileSync(join(PUBLIC_DIR, target.filename), png);
     if (target.size === 192 || target.size === 512) {
       generatedManifestIcons.push({
-        src: `/${target.filename}`,
+        src: `${BASE_PREFIX}/${target.filename}`,
         sizes: `${String(target.size)}x${String(target.size)}`,
         type: 'image/png',
       });
@@ -100,7 +102,8 @@ async function main(): Promise<void> {
     name: INSTITUTE.name,
     short_name: INSTITUTE.name,
     description: es.institute.motto,
-    start_url: '/',
+    start_url: `${BASE_PREFIX}/`,
+    scope: `${BASE_PREFIX}/`,
     display: 'standalone',
     background_color: readTokenColor('--color-white'),
     theme_color: readTokenColor('--color-blue'),

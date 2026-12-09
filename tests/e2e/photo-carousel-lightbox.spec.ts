@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { withBase } from '../../src/i18n/routing';
 
 test('opens each gallery in a high-resolution accessible zoom dialog', async ({ page }) => {
   const cases = [
     {
-      path: '/es/',
+      path: withBase('/es/'),
       gallery: 'home',
       width: 320,
       height: 720,
@@ -13,7 +14,7 @@ test('opens each gallery in a high-resolution accessible zoom dialog', async ({ 
       dialogLabel: 'Foto ampliada',
     },
     {
-      path: '/es/cursos/',
+      path: withBase('/es/cursos/'),
       gallery: 'children',
       width: 768,
       height: 1024,
@@ -23,7 +24,7 @@ test('opens each gallery in a high-resolution accessible zoom dialog', async ({ 
       dialogLabel: 'Foto ampliada',
     },
     {
-      path: '/en/courses/',
+      path: withBase('/en/courses/'),
       gallery: 'teens-adults',
       width: 1920,
       height: 1080,

@@ -2,18 +2,19 @@
   "name": "Instituto de Inglés",
   "short_name": "Instituto de Inglés",
   "description": "Inglés personalizado para tu vida desde 1994",
-  "start_url": "/",
+  "start_url": "/instituto-ingles/",
+  "scope": "/instituto-ingles/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#052779",
   "icons": [
     {
-      "src": "/favicon-192x192.png",
+      "src": "/instituto-ingles/favicon-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/favicon-512x512.png",
+      "src": "/instituto-ingles/favicon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

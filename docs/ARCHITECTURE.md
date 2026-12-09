@@ -24,6 +24,8 @@ No se incluye ningún framework de cliente (React, Vue, Svelte), backend ni libr
 
 ```text
 institutodeingles/
+├── .github/workflows/
+│   └── deploy.yml           # Construcción con Astro y despliegue automático a GitHub Pages al subir a main
 ├── docs/
 │   ├── ARCHITECTURE.md      # Diseño del sistema, flujo de datos y decisiones técnicas
 │   └── CONTRIBUTING.md      # Entorno en Fedora, comandos, convenciones y flujo de entrega
@@ -38,7 +40,7 @@ institutodeingles/
 │   │   ├── home/            # Bloques de Inicio (HeroSection, IntroSection, AboutSection)
 │   │   ├── courses/         # Bloques de Cursos (CoursesHero, ProgramsSection, CourseCard, LevelsGrid, EnrollmentSection)
 │   │   └── contact/         # Bloques de Contacto (DirectorHero y ContactCard en pirámide invertida)
-│   ├── data/                # Fuente única de datos oficiales, galerías, programas, niveles MCER, contactos y rutas
+│   ├── data/                # Fuente única de datos oficiales, sitio/base, galerías, programas, niveles MCER, contactos y rutas
 │   ├── i18n/                # Configuración de idiomas, diccionarios tipados (es/en), detección, rutas y sitemap
 │   ├── layouts/             # BaseLayout (documento HTML + marca JS síncrona + SEO + botón flotante) y PageLayout
 │   ├── pages/               # Rutas delgadas de Astro (/index, /404, /robots.txt y /[lang]/*)
@@ -74,7 +76,7 @@ flowchart LR
 
 ## Enrutamiento, internacionalización y SEO técnico
 
-- **Mapa único de rutas (`src/data/routes.ts`):** `ROUTES` asocia `home`, `courses` y `contact` con su segmento por idioma (`''`, `cursos`/`courses`, `contacto`/`contact`). `pathFor`, `alternatesFor`, `matchPath` y `staticPathsFor` (`src/i18n/routing.ts`) derivan todas las URL internas, `hreflang` y el sitemap (incluido `x-default` en `/`).
+- **Origen y subruta base únicos (`src/data/site.ts`) + mapa de rutas (`src/data/routes.ts`):** `SITE_URL` (`https://ianlain.github.io`) y `SITE_BASE` (`/instituto-ingles`) se definen exclusivamente en `src/data/site.ts` y alimentan `astro.config.ts`, `scripts/generate-favicons.ts` y las pruebas. `ROUTES` asocia `home`, `courses` y `contact` con su segmento por idioma (`''`, `cursos`/`courses`, `contacto`/`contact`); `withBase`, `isSiteRoot`, `pathFor`, `alternatesFor`, `matchPath` y `staticPathsFor` (`src/i18n/routing.ts`) derivan todas las URL internas respetando `import.meta.env.BASE_URL`, `hreflang` y el sitemap (incluido `x-default` en `/instituto-ingles/`).
 - **Detección y persistencia:** solo `/` ejecuta `src/scripts/locale-redirect.ts`, que consulta primero `localStorage` (`locale-storage.ts`) y después `navigator.languages` (`detectLocale`), con español como respaldo. Sin JavaScript, `RootRedirectView.astro` presenta enlaces directos a `/es/` y `/en/`.
 - **Títulos, fuentes, íconos y datos estructurados:** `SeoHead.astro` genera `<title>` y `og:title` con `formatPageTitle` (`Instituto de Inglés | <Sección>`), precarga las fuentes variables únicamente fuera de la ruta de redirección `/`, declara en todas las páginas los favicons estables generados por `scripts/generate-favicons.ts` e inyecta `StructuredData.astro` (`WebSite` en `/` + `EducationalOrganization`).
 

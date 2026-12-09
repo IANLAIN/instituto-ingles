@@ -77,6 +77,24 @@ Usa **Conventional Commits** en minúsculas y modo imperativo:
 
 Tipos habituales: `feat`, `fix`, `refactor`, `style`, `test`, `docs`, `chore`.
 
+## Despliegue y publicación de cambios en GitHub Pages
+
+El sitio se publica automáticamente mediante GitHub Actions (`.github/workflows/deploy.yml`: `actions/checkout@v7`, `withastro/action@v6` con Node.js 24 y `actions/deploy-pages@v5`) en `https://ianlain.github.io/instituto-ingles/` cada vez que llegan cambios a `main` (o manualmente con `workflow_dispatch`).
+
+Para publicar un cambio:
+
+1. Verifica y limpia localmente:
+   ```bash
+   npm run verify && npm run clean
+   ```
+2. Confirma tus cambios siguiendo Conventional Commits y súbelos a `main`:
+   ```bash
+   git add -A
+   git commit -m "feat: descripción breve del cambio"
+   git push origin main
+   ```
+3. Supervisa el flujo con `gh run watch` y comprueba la URL pública `https://ianlain.github.io/instituto-ingles/`. Si en el futuro el sitio pasa a un dominio propio en la raíz, actualiza únicamente `SITE_URL` y `SITE_BASE = '/'` en `src/data/site.ts` y ejecuta `npm run icons`.
+
 ## Lista de verificación antes de entregar un cambio
 
 - [ ] No se inventó ningún dato no oficial ni se duplicaron textos, rutas o colores.

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { withBase } from '../../src/i18n/routing';
 
 test('renders full-width intact banner, harmonious spacing and 4:3 Home carousel without bands', async ({
   page,
@@ -14,7 +15,7 @@ test('renders full-width intact banner, harmonious spacing and 4:3 Home carousel
     { width: 3840, height: 2160 },
   ]) {
     await page.setViewportSize(viewport);
-    await page.goto('/es/');
+    await page.goto(withBase('/es/'));
 
     const bannerBand = page.locator('[data-hero-banner]');
     const bannerImg = bannerBand.locator('img[fetchpriority="high"]');
@@ -73,7 +74,7 @@ test('integrates banner, 4:3 carousel and motto CTA card in the 375x667 mobile f
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 667 });
-  await page.goto('/es/');
+  await page.goto(withBase('/es/'));
 
   const bannerBox = await page.locator('[data-hero-banner]').boundingBox();
   const carouselBox = await page.locator('[data-photo-carousel][data-gallery="home"]').boundingBox();

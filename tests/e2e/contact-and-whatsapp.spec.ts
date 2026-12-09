@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { mapsHref } from '../../src/data/links';
+import { withBase } from '../../src/i18n/routing';
 
 const WA_BASE = 'https://wa.me/573165365863?text=';
 const wa = (msg: string) => `${WA_BASE}${encodeURIComponent(msg)}`;
@@ -10,7 +11,7 @@ test.describe('courses programs/CEFR/enrollment, contact pyramid, footer and Wha
   test('renders both official programs, five CEFR levels and three enrollment steps with exact WhatsApp links', async ({
     page,
   }) => {
-    await page.goto('/es/cursos/');
+    await page.goto(withBase('/es/cursos/'));
     await expect(page.locator('main')).toContainText('Programa General Niños');
     await expect(page.locator('main')).toContainText('Programa General Jóvenes y Adultos');
     await expect(
@@ -37,7 +38,7 @@ test.describe('courses programs/CEFR/enrollment, contact pyramid, footer and Wha
       page.locator(`main a[href="${wa('Hola, quiero consultar valores, horarios y formas de pago')}"]`),
     ).toContainText('Consulta valores y horarios por WhatsApp');
 
-    await page.goto('/en/courses/');
+    await page.goto(withBase('/en/courses/'));
     await expect(
       page.locator(
         `main a[href="${wa("Hello, I would like information about the children's program")}"]`,
@@ -52,7 +53,7 @@ test.describe('courses programs/CEFR/enrollment, contact pyramid, footer and Wha
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/es/contacto/');
+    await page.goto(withBase('/es/contacto/'));
     await expect(page.locator('main h1')).toHaveText('Sandra Baldión Franco');
     await expect(page.locator('main')).toContainText('Calle 8 Bis # 3A - 52');
 
@@ -105,7 +106,7 @@ test.describe('courses programs/CEFR/enrollment, contact pyramid, footer and Wha
   test('keeps floating WhatsApp button animated, reduced-motion safe and non-overlapping with footer', async ({
     page,
   }) => {
-    for (const path of ['/es/', '/en/']) {
+    for (const path of [withBase('/es/'), withBase('/en/')]) {
       for (const width of [320, 375, 768, 1024, 1440, 1920]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(path);

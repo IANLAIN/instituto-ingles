@@ -1,10 +1,29 @@
 import { PAGES, ROUTES, type PageKey } from '../data/routes';
+import { SITE_BASE } from '../data/site';
 import { LOCALES, type Locale } from './config';
 
-/** Root-relative URL of a page in a locale, always with a trailing slash. */
+const envBase = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL;
+const rawBase = envBase && envBase !== '/' ? envBase : SITE_BASE;
+
+/** Base path without trailing slash (`''` at root, `'/instituto-ingles'` on GitHub Pages). */
+export const BASE_PREFIX = rawBase === '/' ? '' : rawBase.replace(/\/+$/, '');
+
+/** Prepends the configured `base` (`import.meta.env.BASE_URL`) to a root-relative path. */
+export function withBase(path: string): string {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return `${BASE_PREFIX}${clean}`;
+}
+
+/** True when `pathname` is the site root (`/` or `/<base>/`). */
+export function isSiteRoot(pathname: string): boolean {
+  const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return normalized === withBase('/');
+}
+
+/** Public path of a localized page, including `base` and a trailing slash. */
 export function pathFor(page: PageKey, locale: Locale): string {
   const slug = ROUTES[page][locale];
-  return slug ? `/${locale}/${slug}/` : `/${locale}/`;
+  return withBase(slug ? `/${locale}/${slug}/` : `/${locale}/`);
 }
 
 /** Same page in every locale, used for hreflang and the language switcher. */
@@ -15,7 +34,7 @@ export function alternatesFor(page: PageKey): Record<Locale, string> {
   >;
 }
 
-/** Finds which page and locale a root-relative path belongs to. */
+/** Finds which page and locale a path (with `base`) belongs to. */
 export function matchPath(pathname: string): { page: PageKey; locale: Locale } | undefined {
   const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
   for (const page of PAGES) {

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { withBase } from '../../src/i18n/routing';
 
 const VIEWPORTS = [
   { name: '320x568', width: 320, height: 568 },
@@ -13,12 +14,12 @@ const VIEWPORTS = [
 ] as const;
 
 const LOCALIZED_ROUTES = [
-  '/es/',
-  '/es/cursos/',
-  '/es/contacto/',
-  '/en/',
-  '/en/courses/',
-  '/en/contact/',
+  withBase('/es/'),
+  withBase('/es/cursos/'),
+  withBase('/es/contacto/'),
+  withBase('/en/'),
+  withBase('/en/courses/'),
+  withBase('/en/contact/'),
 ] as const;
 
 test.describe('responsive viewports and WCAG 2.2 AA accessibility', () => {
@@ -36,7 +37,7 @@ test.describe('responsive viewports and WCAG 2.2 AA accessibility', () => {
     });
   }
 
-  for (const path of [...LOCALIZED_ROUTES, '/404']) {
+  for (const path of [...LOCALIZED_ROUTES, withBase('/404')]) {
     test(`passes axe-core WCAG 2.2 AA checks on ${path}`, async ({ page }) => {
       const { default: AxeBuilder } = await import('@axe-core/playwright');
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -54,15 +55,15 @@ test.describe('responsive viewports and WCAG 2.2 AA accessibility', () => {
     const { default: AxeBuilder } = await import('@axe-core/playwright');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.route('**/*.js', (route) => route.abort());
-    await page.goto('/');
-    await expect(page.locator('a[href="/es/"]')).toBeVisible();
-    await expect(page.locator('a[href="/en/"]')).toBeVisible();
+    await page.goto(withBase('/'));
+    await expect(page.locator(`a[href="${withBase('/es/')}"]`)).toBeVisible();
+    await expect(page.locator(`a[href="${withBase('/en/')}"]`)).toBeVisible();
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(results.violations).toEqual([]);
 
-    await page.goto('/es/');
+    await page.goto(withBase('/es/'));
     await expect(page.locator('#about-title')).toBeVisible();
   });
 });

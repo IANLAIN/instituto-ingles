@@ -2,7 +2,7 @@
 import { INSTITUTE } from '../../data/institute';
 import type { Locale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
-import { pathFor } from '../../i18n/routing';
+import { isSiteRoot, pathFor, withBase } from '../../i18n/routing';
 
 interface Props {
   lang: Locale;
@@ -13,13 +13,14 @@ interface Props {
 const { lang, image } = Astro.props;
 const t = getDictionary(lang);
 const site = Astro.site;
-const isRoot = Astro.url.pathname === '/';
+const isRoot = isSiteRoot(Astro.url.pathname);
+const rootUrl = new URL(withBase('/'), site).href;
 
 const webSiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: INSTITUTE.name,
-  url: new URL('/', site).href,
+  url: rootUrl,
 };
 
 const organizationSchema = {
@@ -29,8 +30,8 @@ const organizationSchema = {
   slogan: t.institute.motto,
   foundingDate: String(INSTITUTE.foundingYear),
   description: t.pages.home.description,
-  url: new URL(isRoot ? '/' : pathFor('home', lang), site).href,
-  logo: new URL('/favicon-512x512.png', site).href,
+  url: isRoot ? rootUrl : new URL(pathFor('home', lang), site).href,
+  logo: new URL(withBase('/favicon-512x512.png'), site).href,
   image,
   telephone: [INSTITUTE.phones.mobile.e164, INSTITUTE.phones.landline.e164],
   email: INSTITUTE.email,
