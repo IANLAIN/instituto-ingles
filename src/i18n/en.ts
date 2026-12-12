@@ -29,7 +29,6 @@ export const en = {
     logo: 'Instituto de Inglés logo',
     banner:
       'Instituto de Inglés emblem alongside the text: Institution for Teaching English as a Foreign Language, Operating License 0857 - Program License 699',
-    director: 'Photo of Sandra Baldión Franco, director of Instituto de Inglés',
   },
   carousel: {
     role: 'carousel',
@@ -102,7 +101,7 @@ export const en = {
   },
   courses: coursesEn,
   contact: {
-    directorRole: 'Director',
+    teamTitle: 'Our team',
     address: {
       title: 'Address',
       landmark: 'next to the Church of Guadalupe',

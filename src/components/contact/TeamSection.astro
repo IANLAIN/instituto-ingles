@@ -1,0 +1,29 @@
+---
+import { TEAM } from '../../data/team';
+import type { Locale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import TeamCard from './TeamCard.astro';
+import './team.css';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<section aria-labelledby="team-title" class="team-section section-space bg-white text-blue">
+  <div class="container-page">
+    <h1 id="team-title" class="team-title section-title text-title text-blue">
+      {t.contact.teamTitle}
+    </h1>
+    <ul class="team-grid">
+      {TEAM.map((member) => (
+        <li>
+          <TeamCard member={member} roleLabel={member.role?.[lang]} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -31,7 +31,6 @@ export const es = {
     logo: 'Logotipo del Instituto de Inglés',
     banner:
       'Emblema del Instituto de Inglés junto al texto: Institución de Enseñanza del Idioma Extranjero Inglés, Licencia de Funcionamiento 0857 - Licencia de Programa 699',
-    director: 'Fotografía de Sandra Baldión Franco, directora del Instituto de Inglés',
   },
   carousel: {
     role: 'carrusel',
@@ -104,7 +103,7 @@ export const es = {
   },
   courses: coursesEs,
   contact: {
-    directorRole: 'Directora',
+    teamTitle: 'Nuestro equipo',
     address: {
       title: 'Dirección',
       landmark: 'al lado de la Iglesia de Guadalupe',

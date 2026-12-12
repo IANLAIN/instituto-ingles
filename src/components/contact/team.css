@@ -1,0 +1,84 @@
+.team-section {
+  overflow: clip;
+}
+
+.team-title {
+  margin: 0 0 var(--space-6);
+  text-align: center;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-grid > li {
+  min-width: 0;
+}
+
+.team-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+}
+
+.team-photo,
+.team-placeholder {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.team-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--color-amber-light);
+  color: var(--color-blue);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 12vw, 4.5rem);
+  font-weight: 800;
+}
+
+.team-card-copy {
+  display: flex;
+  height: 7.5rem;
+  min-height: 7.5rem;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-3);
+  text-align: center;
+}
+
+.team-name,
+.team-role {
+  margin: 0;
+}
+
+.team-name {
+  font-family: var(--font-display);
+  font-size: var(--text-card);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.team-role {
+  margin-top: var(--space-1);
+  color: var(--color-wine);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .team-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}

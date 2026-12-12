@@ -49,12 +49,32 @@ test.describe('courses programs/CEFR/enrollment, contact pyramid, footer and Wha
     ).toBeVisible();
   });
 
-  test('renders director header, inverted pyramid with mobile + landline phones and centered footer', async ({
+  test('renders the team, inverted pyramid with mobile + landline phones and centered footer', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(withBase('/es/'));
+
+    const teamCards = page.locator('[data-team-card]');
+    await expect(teamCards).toHaveCount(4);
+    await expect(page.locator('[data-team-card="sandra-baldion-franco"]')).toContainText('Directora');
+    await expect(page.locator('[data-team-card="sara"]')).toContainText('Profesora');
+    await expect(page.locator('[data-team-card="santiago"]')).toContainText('Profesor');
+    await expect(page.locator('[data-team-card="felipe-ochoa"]')).not.toContainText(/Director|Profesor/);
+    const teamBoxes = await teamCards.evaluateAll((cards) =>
+      cards.map((card) => {
+        const box = card.getBoundingClientRect();
+        return { width: box.width, height: box.height };
+      }),
+    );
+    const [referenceBox] = teamBoxes;
+    expect(referenceBox).toBeDefined();
+    if (!referenceBox) throw new Error('Expected team cards to render');
+    expect(teamBoxes.every((box) => Math.abs(box.width - referenceBox.width) < 2)).toBe(true);
+    expect(teamBoxes.every((box) => Math.abs(box.height - referenceBox.height) < 2)).toBe(true);
+    await expect(page.locator('[data-team-card="felipe-ochoa"]')).toContainText('FO');
+
     await page.goto(withBase('/es/contacto/'));
-    await expect(page.locator('main h1')).toHaveText('Sandra Baldión Franco');
     await expect(page.locator('main')).toContainText('Calle 8 Bis # 3A - 52');
 
     const cards = page.locator('main section[aria-label] > div > ul > li');
@@ -101,6 +121,35 @@ test.describe('courses programs/CEFR/enrollment, contact pyramid, footer and Wha
       els.map((el) => Math.round(el.getBoundingClientRect().top)),
     );
     expect(new Set(mobileNavY).size).toBe(1);
+  });
+
+  test('keeps equal team cards in two columns on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 900 });
+    await page.goto(withBase('/es/'));
+
+    const teamCards = page.locator('[data-team-card]');
+    await expect(teamCards).toHaveCount(4);
+    const layout = await teamCards.evaluateAll((cards) => {
+      const boxes = cards.map((card) => card.getBoundingClientRect());
+      const firstCard = cards[0];
+      if (!firstCard) throw new Error('Expected team cards to render');
+      const grid = firstCard.parentElement?.parentElement;
+      if (!grid) throw new Error('Expected team grid to render');
+      const photo = firstCard.querySelector('img')?.getBoundingClientRect();
+      const referenceBox = boxes[0];
+      if (!referenceBox) throw new Error('Expected team card dimensions');
+      return {
+        columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+        equalWidths: boxes.every((box) => Math.abs(box.width - referenceBox.width) < 2),
+        equalHeights: boxes.every((box) => Math.abs(box.height - referenceBox.height) < 2),
+        portraitRatio: photo ? photo.width / photo.height : 0,
+      };
+    });
+
+    expect(layout.columns).toBe(2);
+    expect(layout.equalWidths).toBe(true);
+    expect(layout.equalHeights).toBe(true);
+    expect(layout.portraitRatio).toBeCloseTo(0.8, 2);
   });
 
   test('keeps floating WhatsApp button animated, reduced-motion safe and non-overlapping with footer', async ({

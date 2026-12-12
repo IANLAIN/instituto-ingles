@@ -1,5 +1,6 @@
 ---
 import { INSTITUTE } from '../../data/institute';
+import { TEAM } from '../../data/team';
 import type { Locale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
 import { isSiteRoot, pathFor, withBase } from '../../i18n/routing';
@@ -15,6 +16,7 @@ const t = getDictionary(lang);
 const site = Astro.site;
 const isRoot = isSiteRoot(Astro.url.pathname);
 const rootUrl = new URL(withBase('/'), site).href;
+const director = TEAM.find((member) => member.id === 'sandra-baldion-franco');
 
 const webSiteSchema = {
   '@context': 'https://schema.org',
@@ -45,7 +47,7 @@ const organizationSchema = {
   employee: {
     '@type': 'Person',
     name: INSTITUTE.director,
-    jobTitle: t.contact.directorRole,
+    jobTitle: director?.role?.[lang] ?? '',
   },
   sameAs: [INSTITUTE.instagram, INSTITUTE.youtube],
 };

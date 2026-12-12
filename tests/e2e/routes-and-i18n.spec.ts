@@ -19,7 +19,7 @@ const ALL_ROUTES = [
     path: withBase('/es/contacto/'),
     lang: 'es',
     title: 'Instituto de Inglés | Contacto',
-    h1: 'Sandra Baldión Franco',
+    h1: null,
   },
   {
     path: withBase('/en/'),
@@ -37,7 +37,7 @@ const ALL_ROUTES = [
     path: withBase('/en/contact/'),
     lang: 'en',
     title: 'Instituto de Inglés | Contact',
-    h1: 'Sandra Baldión Franco',
+    h1: null,
   },
 ] as const;
 
@@ -67,7 +67,13 @@ test.describe('routes, titles, favicons, structured data and i18n behavior', () 
       await expect(page).toHaveTitle(route.title);
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', route.title);
       await expect(page.locator('html')).toHaveAttribute('lang', route.lang);
-      await expect(page.locator('h1')).toHaveText(route.h1);
+      if (route.h1) {
+        const headingSelector =
+          route.path === withBase('/es/') || route.path === withBase('/en/') ? '#hero-title' : 'h1';
+        await expect(page.locator(headingSelector)).toHaveText(route.h1);
+      } else {
+        await expect(page.locator('h1')).toHaveCount(0);
+      }
 
       await expect(page.locator('[data-menu-toggle]')).toBeHidden();
       await expect(page.locator('#site-menu')).toBeVisible();
@@ -120,7 +126,7 @@ test.describe('routes, titles, favicons, structured data and i18n behavior', () 
 
   test('renders Home introduction and official licenses', async ({ page }) => {
     await page.goto(withBase('/es/'));
-    await expect(page.locator('main h1')).toHaveClass(/sr-only/);
+    await expect(page.locator('#hero-title')).toHaveClass(/sr-only/);
     await expect(page.locator('main')).toContainText('¡Tu futuro empieza ya!');
     await expect(page.locator('main')).toContainText('Estudia inglés con nosotros');
     await expect(page.locator('main')).toContainText('¿Quiénes somos?');
